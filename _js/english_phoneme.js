@@ -194,7 +194,10 @@ async function quickPlay(dataKeyName, dataKeyNameIndex) {
 
     if (!selectedLink) return;
 
-    const targetSrc = `${window.location.origin}${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`;
+    let targetSrc;
+    IS_ONLINE
+            ? targetSrc = `${PRJ_ROOT}${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`
+            : targetSrc = `${window.location.origin}${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`;
 
     // Handle audio state transitions seamlessly
     HIDDEN_VIDEO_PLAYER.loadAndPlay(targetSrc);
