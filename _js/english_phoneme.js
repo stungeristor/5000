@@ -1,10 +1,11 @@
 let APP_DATA = {};
+const ENGLISH_PHONEME_JSON_URL = '_data/english_phoneme.json';
 const resources = [
     {
         key: 'ENGLISH_PHONEME_JSON',
         url: IS_ONLINE
-            ? '...'
-            : new URL('../_data/english_phoneme.json', import.meta.url)
+            ? PRJ_ROOT + ENGLISH_PHONEME_JSON_URL
+            : new URL('../' + ENGLISH_PHONEME_JSON_URL, import.meta.url)
     }
 ];
 

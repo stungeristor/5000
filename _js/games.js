@@ -2,33 +2,37 @@
  * Fetch JSON
  */
 let APP_DATA = {};
-
+const DICTATION_JSON_URL = '_data/dictation.json';
+const MATCHUP_JSON_URL = '_data/matchup.json';
+const REORDERING_JSON_URL = '_data/reordering.json';
+const SORTING_JSON_URL = '_data/sorting.json';
 const resources = [
     {
         key: 'DICTATION_JSON',
         url: IS_ONLINE
-            ? '...'
-            : new URL('../_data/dictation.json', import.meta.url)
+            ? PRJ_ROOT + DICTATION_JSON_URL
+            : new URL('../' + DICTATION_JSON_URL, import.meta.url)
     },
     {
         key: 'MATCHUP_JSON',
         url: IS_ONLINE
-            ? '...'
-            : new URL('../_data/matchup.json', import.meta.url)
+            ? PRJ_ROOT + MATCHUP_JSON_URL
+            : new URL('../' + MATCHUP_JSON_URL, import.meta.url)
     },
     {
         key: 'REORDERING_JSON',
         url: IS_ONLINE
-            ? '...'
-            : new URL('../_data/reordering.json', import.meta.url)
+            ? PRJ_ROOT + REORDERING_JSON_URL
+            : new URL('../' + REORDERING_JSON_URL, import.meta.url)
     },
     {
         key: 'SORTING_JSON',
         url: IS_ONLINE
-            ? '...'
-            : new URL('../_data/sorting.json', import.meta.url)
+            ? PRJ_ROOT + SORTING_JSON_URL
+            : new URL('../' + SORTING_JSON_URL, import.meta.url)
     }
 ];
+
 
 async function fetchResources() {
     const results = await Promise.allSettled(resources.map(async (res) => {
@@ -1222,7 +1226,7 @@ function initSliders() {
 const init = () => {
     createHiddenElements();
     fetchResources().then(() => {
-        console.log('All resources loaded:', APP_DATA);
+        // console.log('All resources loaded:', APP_DATA);
         initSelectorGame();
     });
     initDragAndDropSystem();

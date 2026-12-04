@@ -1,23 +1,25 @@
 /**
  * Fetch JSON
  */
+let APP_DATA = {};
+const TERM_DATA_JSON_URL = '_data/term_data.json';
+const AUDIO_DATA_JSON_URL = '_data/audio_data.json';
 const resources = [
     {
         key: 'TERM_DATA_JSON',
         url: IS_ONLINE
-            ? '...'
-            : new URL('../_data/term_data.json', import.meta.url)
+            ? PRJ_ROOT + TERM_DATA_JSON_URL
+            : new URL('../' + TERM_DATA_JSON_URL, import.meta.url)
     },
     {
         key: 'AUDIO_DATA_JSON',
         url: IS_ONLINE
-            ? '...'
-            : new URL('../_data/audio_data.json', import.meta.url)
+            ? PRJ_ROOT + AUDIO_DATA_JSON_URL
+            : new URL('../' + AUDIO_DATA_JSON_URL, import.meta.url)
     }
 ];
 
-// Global data store
-let APP_DATA = {};
+
 
 async function fetchResources() {
     const results = await Promise.allSettled(resources.map(async (res) => {

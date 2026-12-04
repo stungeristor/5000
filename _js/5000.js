@@ -2,13 +2,13 @@
  * Fetch JSON
  */
 let APP_DATA = {};
-
+const JSON_5000_DATA_URL = '_data/5000.json';
 const resources = [
     {
         key: 'JSON_5000_DATA',
         url: IS_ONLINE
-            ? PRJ_ROOT + 'data/5000.json'
-            : new URL('../_data/5000.json', import.meta.url)
+            ? PRJ_ROOT + JSON_5000_DATA_URL
+            : new URL('../' + JSON_5000_DATA_URL, import.meta.url)
     }
 ];
 
