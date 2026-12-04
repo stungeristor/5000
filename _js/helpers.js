@@ -1,5 +1,5 @@
 const IS_ONLINE = !isOffline();
-const PRJ_ROOT = IS_ONLINE ? 'https://thamwtomw.github.io/quanbwa/' : '/';
+const PRJ_ROOT = IS_ONLINE ? 'https://stungeristor.github.io/5000/' : '/';
 
 const AUDIO_PREFIX = PRJ_ROOT + 'asset/0/';
 const AUDIO_FILE_TYPE = '.ogg';
