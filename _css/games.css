@@ -1,0 +1,392 @@
+#hidden-audio,
+.audio-link,
+.dict-details.un-active {
+    display: none;
+}
+
+a:focus {
+    outline: none;
+}
+
+
+.sound.audio_play_button.pron-uk.icon-audio,
+.sound.audio_play_button.pron-us.icon-audio,
+.sound.audio_play_button.define-word {
+    height: 2.5rem;
+    width: 2.5rem;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: left top !important;
+    background-size: 80%;
+    vertical-align: -6px;
+    margin-bottom: -8px;
+    font-size: unset;
+}
+
+.pron-a-tts {
+    filter: hue-rotate(275deg);
+}
+
+.pron-b-tts {
+    filter: hue-rotate(310deg);
+}
+
+
+
+
+.custom-dropdown {
+    position: relative;
+    width: 250px;
+    color: var(--color-base);
+}
+
+.dropdown-header {
+    background-color: var(--background-color-base);
+    border: 1px solid var(--border-color-base);
+    padding: 10px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropdown-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--background-color-base);
+    border: 1px solid var(--border-color-base);
+    border-top: none;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    max-height: 70vh;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: var(--box-shadow);
+}
+
+/* Open display toggle rule */
+.custom-dropdown.open .dropdown-list {
+    display: block;
+}
+
+.custom-dropdown.open .arrow {
+    transform: rotate(180deg);
+}
+
+.arrow {
+    transition: transform 0.2s ease;
+    font-size: 0.8rem;
+    color: var(--color-subtle);
+}
+
+.dropdown-item {
+    padding: 10px;
+    cursor: pointer;
+    display: block;
+    color: var(--color-base);
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--background-color-interactive--hover);
+}
+
+/* Indent specific interactive list items under categories */
+.dynamic-item {
+    padding-left: 20px;
+}
+
+.checkbox-item {
+    border-bottom: 1px solid var(--border-color-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-item input {
+    cursor: pointer;
+    accent-color: var(--accent-color-base);
+}
+
+.dropdown-group-header {
+    background-color: var(--background-color-neutral-subtle);
+    color: var(--color-subtle);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-color-muted);
+    border-top: 1px solid var(--border-color-muted);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.nav-links {
+    background-color: var(--background-color-base);
+    border-top: 1px solid var(--border-color-muted);
+    /* Maps to #d9e4e6 */
+    padding-top: 16px;
+}
+
+.nav-links__list {
+    align-items: center;
+    border-bottom: 3px solid var(--color-progressive--active);
+    /* Maps to dark blue #0e357f */
+    display: flex;
+    justify-content: space-between;
+}
+
+a.nav-links__item {
+    align-items: center;
+    color: var(--color-progressive--hover);
+    /* Maps to dark blue #133881 */
+    font-size: 12px;
+    font-weight: 600;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.5;
+    height: 40px !important;
+    box-sizing: border-box;
+    text-decoration: none;
+    text-align: center;
+}
+
+.nav-links__item:hover,
+.nav-links__item:focus {
+    outline: none;
+    outline-offset: 0;
+}
+
+.slick-current.nav-links__item {
+    background-color: var(--background-color-progressive--hover);
+    /* Maps to dark blue #133881 */
+    color: var(--color-inverted);
+    border-radius: 6px 6px 0 0;
+}
+
+.tab-content--slider {
+    padding-bottom: 45px;
+}
+
+.tab-content--slider .slick-arrow {
+    background-color: var(--background-color-transparent);
+    border: 0;
+    border-radius: 50%;
+    color: var(--color-neutral);
+    /* Maps to gray #707070 */
+    cursor: pointer;
+    font-size: 0;
+    height: 24px;
+    padding: 0;
+    position: absolute;
+    text-align: center;
+    bottom: 15px;
+    width: 24px;
+    line-height: 24px;
+    z-index: 99;
+}
+
+.tab-content--slider .slick-prev {
+    left: 15px;
+}
+
+.tab-content--slider .slick-next {
+    right: 15px;
+}
+
+.tab-content--slider .slick-dots li {
+    margin: 0 5px;
+}
+
+.tab-content--slider .slick-dots button {
+    display: block;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 100%;
+    background-color: var(--color-neutral);
+    /* Maps to gray #707070 */
+    text-indent: -9999px;
+}
+
+.tab-content--slider .slick-dots .slick-active button {
+    background-color: var(--background-color-progressive--active);
+    /* Maps to dark blue #0e357f */
+}
+
+.tab-content--slider .slick-dots {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 23px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    list-style-type: none;
+}
+
+.tab-info {
+    display: flex;
+    min-height: 430px;
+    align-content: center;
+    justify-content: center;
+}
+
+.slick-slide {
+    height: auto !important;
+}
+
+.slick-slide * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure the text box doesn't break pointer tracking while dragging */
+.slick-loading .dictation-textbox {
+    pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+
+.game-word {
+    display: inline-block;
+    min-width: 45px;
+    padding: 0.25em;
+    background-color: var(--background-color-interactive);
+    user-select: none;
+    /* Prevents text selection during long presses */
+    -webkit-user-select: none;
+    touch-action: none;
+    /* Prevents default browser panning gestures */
+}
+
+.game-word.dragging {
+    opacity: 0.5;
+    background-color: var(--background-color-interactive--active);
+}
+
+
+
+.game-word,
+.dictation-textbox {
+    border: 1.5px solid var(--border-color-interactive);
+}
+
+
+.check-dictation-btn,
+.check-matchup-btn,
+.check-reordering-btn,
+.check-sorting-btn,
+.game-word,
+.dictation-text,
+.dictation-textbox {
+    border-radius: var(--border-radius);
+    margin: auto 10px;
+    font-size: 1.25em;
+}
+
+.check-dictation-btn,
+.check-matchup-btn,
+.check-reordering-btn,
+.check-sorting-btn {
+    font-size: 1em;
+    margin: auto;
+}
+
+.dictation-textbox {
+    display: inline-block;
+    padding: 0.25em 0.45em;
+    text-align: center;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    width: 100%;
+}
+
+.dictation-textbox:focus {
+    border: auto;
+    outline: none;
+}
+
+.table-reordering td {
+    display: inline-block;
+}
+
+.table-reordering td .game-word {
+    margin: 0;
+}
+
+tr,
+td {
+    text-align: center;
+}
+
+.table-sorting td.column-words span {
+    display: flex;
+    flex-direction: column;
+    min-width: 170px;
+    margin: 5px;
+}
+
+
+
+
+
+
+
+
+
+/* Container positioning context */
+.tab-info {
+    position: relative;
+}
+
+/* Base bookmark button style */
+.tab-info .bookmark-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 42px;
+    background-color: var(--color-notice);
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    z-index: 10;
+    
+    /* Cutout notch at bottom using clip-path */
+    clip-path: polygon(20% 0, 80% 0, 80% 60%, 50% 48%, 20% 60%);
+}
+
+/* Active bookmark state */
+.tab-info .bookmark-btn.is-active {
+    background-color: var(--color-warning);
+}

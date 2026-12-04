@@ -1,0 +1,1913 @@
+{
+  "con_voiceless": [
+    {
+      "c": "con_voiceless_1",
+      "b": {
+        "phoneme": "p",
+        "link": "OALD_UK_Pron_p_2H264_big",
+        "initial": {
+          "text": "<b>p</b>en",
+          "phoneme": "pen",
+          "link": "OALD_UK_Pron_p_3H264_big"
+        },
+        "medial": {
+          "text": "ha<b>pp</b>en",
+          "phoneme": "'hæpən",
+          "link": "OALD_UK_Pron_p_4H264_big"
+        },
+        "final": {
+          "text": "ta<b>p</b>",
+          "phoneme": "tæp",
+          "link": "OALD_UK_Pron_p_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "p",
+        "phoneme": "p",
+        "link": "OALD_US_Pron_p_2_H264_big",
+        "initial": {
+          "text": "<b>p</b>en",
+          "phoneme": "pen",
+          "link": "OALD_US_Pron_p_3_H264_big"
+        },
+        "medial": {
+          "text": "ha<b>pp</b>en",
+          "phoneme": "'hæpən",
+          "link": "OALD_US_Pron_p_4_H264_big"
+        },
+        "final": {
+          "text": "ta<b>p</b>",
+          "phoneme": "tæp",
+          "link": "OALD_US_Pron_p_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiceless_5",
+      "b": {
+        "phoneme": "f",
+        "link": "OALD_UK_Pron_f_2H264_big",
+        "initial": {
+          "text": "<b>f</b>un",
+          "phoneme": "fʌn",
+          "link": "OALD_UK_Pron_f_3H264_big"
+        },
+        "medial": {
+          "text": "tra<b>ff</b>ic",
+          "phoneme": "'træfɪk",
+          "link": "OALD_UK_Pron_f_4H264_big"
+        },
+        "final": {
+          "text": "o<b>ff</b>",
+          "phoneme": "ɒf",
+          "link": "OALD_UK_Pron_f_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "f",
+        "phoneme": "f",
+        "link": "OALD_US_Pron_f_2_H264_big",
+        "initial": {
+          "text": "<b>f</b>un",
+          "phoneme": "fʌn",
+          "link": "OALD_US_Pron_f_3_H264_big"
+        },
+        "medial": {
+          "text": "tra<b>ff</b>ic",
+          "phoneme": "'træfɪk",
+          "link": "OALD_US_Pron_f_4_H264_big"
+        },
+        "final": {
+          "text": "o<b>ff</b>",
+          "phoneme": "ɔ:f",
+          "link": "OALD_US_Pron_f_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiceless_2",
+      "b": {
+        "phoneme": "t",
+        "link": "OALD_UK_Pron_t_2H264_big",
+        "initial": {
+          "text": "<b>t</b>ea",
+          "phoneme": "ti:",
+          "link": "OALD_UK_Pron_t_3H264_big"
+        },
+        "medial": {
+          "text": "be<b>tt</b>er",
+          "phoneme": "'betə",
+          "link": "OALD_UK_Pron_t_4H264_big"
+        },
+        "final": {
+          "text": "cu<b>t</b>",
+          "phoneme": "kʌt",
+          "link": "OALD_UK_Pron_t_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "t",
+        "phoneme": "t",
+        "link": "OALD_US_Pron_t_2_H264_big",
+        "initial": {
+          "text": "<b>t</b>ea",
+          "phoneme": "ti:",
+          "link": "OALD_US_Pron_t_3_H264_big"
+        },
+        "medial": {
+          "text": "be<b>tt</b>er",
+          "phoneme": "'betər",
+          "link": "OALD_US_Pron_t_4_H264_big"
+        },
+        "final": {
+          "text": "cu<b>t</b>",
+          "phoneme": "kʌt",
+          "link": "OALD_US_Pron_t_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiceless_6",
+      "b": {
+        "phoneme": "θ",
+        "link": "OALD_UK_Pron_TH_unvoiced_2H264_big",
+        "initial": {
+          "text": "<b>th</b>in",
+          "phoneme": "θɪn",
+          "link": "OALD_UK_Pron_TH_unvoiced_3H264_big"
+        },
+        "medial": {
+          "text": "bir<b>th</b>day",
+          "phoneme": "ˈbɜːθdeɪ",
+          "link": "OALD_UK_Pron_TH_unvoiced_4H264_big"
+        },
+        "final": {
+          "text": "nor<b>th</b>",
+          "phoneme": "nɔ:θ",
+          "link": "OALD_UK_Pron_TH_unvoiced_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ᴛʜ",
+        "phoneme": "θ",
+        "link": "OALD_US_Pron_TH_unvoiced_2_H264_big",
+        "initial": {
+          "text": "<b>th</b>in",
+          "phoneme": "θɪn",
+          "link": "OALD_US_Pron_TH_unvoiced_3_H264_big"
+        },
+        "medial": {
+          "text": "bir<b>th</b>day",
+          "phoneme": "ˈbɜːrθdeɪ",
+          "link": "OALD_US_Pron_TH_unvoiced_4_H264_big"
+        },
+        "final": {
+          "text": "nor<b>th</b>",
+          "phoneme": "nɔːrθ",
+          "link": "OALD_US_Pron_TH_unvoiced_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiceless_3",
+      "b": {
+        "phoneme": "tʃ",
+        "link": "OALD_UK_Pron_ch_2H264_big",
+        "initial": {
+          "text": "<b>ch</b>at",
+          "phoneme": "tʃæt",
+          "link": "OALD_UK_Pron_ch_3H264_big"
+        },
+        "medial": {
+          "text": "tea<b>ch</b>er",
+          "phoneme": "ˈtiːtʃə",
+          "link": "OALD_UK_Pron_ch_4H264_big"
+        },
+        "final": {
+          "text": "lun<b>ch</b>",
+          "phoneme": "lʌntʃ",
+          "link": "OALD_UK_Pron_ch_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ᴄʜ",
+        "phoneme": "tʃ",
+        "link": "OALD_US_Pron_ch_2_H264_big",
+        "initial": {
+          "text": "<b>ch</b>at",
+          "phoneme": "tʃæt",
+          "link": "OALD_US_Pron_ch_3_H264_big"
+        },
+        "medial": {
+          "text": "tea<b>ch</b>er",
+          "phoneme": "ˈtiːtʃər",
+          "link": "OALD_US_Pron_ch_4_H264_big"
+        },
+        "final": {
+          "text": "lun<b>ch</b>",
+          "phoneme": "lʌntʃ",
+          "link": "OALD_US_Pron_ch_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiceless_7",
+      "b": {
+        "phoneme": "s",
+        "link": "OALD_UK_Pron_s_2_altH264_big",
+        "initial": {
+          "text": "<b>s</b>it",
+          "phoneme": "sɪt",
+          "link": "OALD_UK_Pron_s_3H264_big"
+        },
+        "medial": {
+          "text": "me<b>ss</b>y",
+          "phoneme": "'mesi",
+          "link": "OALD_UK_Pron_s_4H264_big"
+        },
+        "final": {
+          "text": "ga<b>s</b>",
+          "phoneme": "gæs",
+          "link": "OALD_UK_Pron_s_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "s",
+        "phoneme": "s",
+        "link": "OALD_US_Pron_s_2_H264_big",
+        "initial": {
+          "text": "<b>s</b>it",
+          "phoneme": "sɪt",
+          "link": "OALD_US_Pron_s_3_H264_big"
+        },
+        "medial": {
+          "text": "me<b>ss</b>y",
+          "phoneme": "'mesi",
+          "link": "OALD_US_Pron_s_4_H264_big"
+        },
+        "final": {
+          "text": "ga<b>s</b>",
+          "phoneme": "gæs",
+          "link": "OALD_US_Pron_s_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiceless_8",
+      "b": {
+        "phoneme": "ʃ",
+        "link": "OALD_UK_Pron_sh_2H264_big",
+        "initial": {
+          "text": "<b>sh</b>ut",
+          "phoneme": "ʃʌt",
+          "link": "OALD_UK_Pron_sh_3H264_big"
+        },
+        "medial": {
+          "text": "fa<b>sh</b>ion",
+          "phoneme": "'fæʃn",
+          "link": "OALD_UK_Pron_sh_4H264_big"
+        },
+        "final": {
+          "text": "fi<b>sh</b>",
+          "phoneme": "fɪʃ",
+          "link": "OALD_UK_Pron_sh_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ꜱʜ",
+        "phoneme": "ʃ",
+        "link": "OALD_US_Pron_sh_2_H264_big",
+        "initial": {
+          "text": "<b>sh</b>ut",
+          "phoneme": "ʃʌt",
+          "link": "OALD_US_Pron_sh_3_H264_big"
+        },
+        "medial": {
+          "text": "fa<b>sh</b>ion",
+          "phoneme": "'fæʃn",
+          "link": "OALD_US_Pron_sh_4_H264_big"
+        },
+        "final": {
+          "text": "fi<b>sh</b>",
+          "phoneme": "fɪʃ",
+          "link": "OALD_US_Pron_sh_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiceless_4",
+      "b": {
+        "phoneme": "k",
+        "link": "OALD_UK_Pron_k_2H264_big",
+        "initial": {
+          "text": "<b>c</b>at",
+          "phoneme": "kæt",
+          "link": "OALD_UK_Pron_k_3H264_big"
+        },
+        "medial": {
+          "text": "lu<b>ck</b>y",
+          "phoneme": "'lʌki",
+          "link": "OALD_UK_Pron_k_4H264_big"
+        },
+        "final": {
+          "text": "pi<b>ck</b>",
+          "phoneme": "pɪk",
+          "link": "OALD_UK_Pron_k_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "k",
+        "phoneme": "k",
+        "link": "OALD_US_Pron_k_2_H264_big",
+        "initial": {
+          "text": "<b>c</b>at",
+          "phoneme": "kæt",
+          "link": "OALD_US_Pron_k_3_H264_big"
+        },
+        "medial": {
+          "text": "lu<b>ck</b>y",
+          "phoneme": "'lʌki",
+          "link": "OALD_US_Pron_k_4_H264_big"
+        },
+        "final": {
+          "text": "pi<b>ck</b>",
+          "phoneme": "pɪk",
+          "link": "OALD_US_Pron_k_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": null,
+      "b": {
+        "phoneme": "x",
+        "link": "OALD_UK_Pron_chanukah_2H264_big",
+        "initial": {
+          "text": "<b>ch</b>anukah",
+          "phoneme": "'xænʊkə",
+          "link": "OALD_UK_Pron_chanukah_3H264_big"
+        },
+        "medial": null,
+        "final": {
+          "text": "lo<b>ch</b>",
+          "phoneme": "lɒx",
+          "link": "OALD_UK_Pron_chanukah_4H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ᴋʜ",
+        "phoneme": "x",
+        "link": "OALD_US_Pron_chanukah_2_H264_big",
+        "initial": {
+          "text": "<b>ch</b>anukah",
+          "phoneme": "'xænʊkə",
+          "link": "OALD_US_Pron_chanukah_3_H264_big"
+        },
+        "medial": null,
+        "final": {
+          "text": "lo<b>ch</b>",
+          "phoneme": "lɑ:x",
+          "link": "OALD_US_Pron_chanukah_4_H264_big"
+        }
+      }
+    }
+  ],
+  "con_voiced": [
+    {
+      "c": "con_voiced_1",
+      "b": {
+        "phoneme": "b",
+        "link": "OALD_UK_Pron_b_2H264_big",
+        "initial": {
+          "text": "<b>b</b>ad",
+          "phoneme": "bæd",
+          "link": "OALD_UK_Pron_b_3H264_big"
+        },
+        "medial": {
+          "text": "ta<b>b</b>le",
+          "phoneme": "'teɪbl",
+          "link": "OALD_UK_Pron_b_4H264_big"
+        },
+        "final": {
+          "text": "we<b>b</b>",
+          "phoneme": "web",
+          "link": "OALD_UK_Pron_b_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "b",
+        "phoneme": "b",
+        "link": "OALD_US_Pron_b_2_H264_big",
+        "initial": {
+          "text": "<b>b</b>ad",
+          "phoneme": "bæd",
+          "link": "OALD_US_Pron_b_3_H264_big"
+        },
+        "medial": {
+          "text": "ta<b>b</b>le",
+          "phoneme": "'teɪbl",
+          "link": "OALD_US_Pron_b_4_H264_big"
+        },
+        "final": {
+          "text": "we<b>b</b>",
+          "phoneme": "web",
+          "link": "OALD_US_Pron_b_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiced_5",
+      "b": {
+        "phoneme": "v",
+        "link": "OALD_UK_Pron_v_2H264_big",
+        "initial": {
+          "text": "<b>v</b>an",
+          "phoneme": "væn",
+          "link": "OALD_UK_Pron_v_3H264_big"
+        },
+        "medial": {
+          "text": "se<b>v</b>en",
+          "phoneme": "'sevn",
+          "link": "OALD_UK_Pron_v_4H264_big"
+        },
+        "final": {
+          "text": "lo<b>ve</b>",
+          "phoneme": "lʌv",
+          "link": "OALD_UK_Pron_v_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "v",
+        "phoneme": "v",
+        "link": "OALD_US_Pron_v_2_H264_big",
+        "initial": {
+          "text": "<b>v</b>an",
+          "phoneme": "væn",
+          "link": "OALD_US_Pron_v_3_H264_big"
+        },
+        "medial": {
+          "text": "se<b>v</b>en",
+          "phoneme": "'sevn",
+          "link": "OALD_US_Pron_v_4_H264_big"
+        },
+        "final": {
+          "text": "lo<b>ve</b>",
+          "phoneme": "lʌv",
+          "link": "OALD_US_Pron_v_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiced_2",
+      "b": {
+        "phoneme": "d",
+        "link": "OALD_UK_Pron_d_2H264_big",
+        "initial": {
+          "text": "<b>d</b>o",
+          "phoneme": "du:",
+          "link": "OALD_UK_Pron_d_3H264_big"
+        },
+        "medial": {
+          "text": "su<b>dd</b>en",
+          "phoneme": "'sʌdn",
+          "link": "OALD_UK_Pron_d_4H264_big"
+        },
+        "final": {
+          "text": "a<b>dd</b>",
+          "phoneme": "æd",
+          "link": "OALD_UK_Pron_d_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "d",
+        "phoneme": "d",
+        "link": "OALD_US_Pron_d_2_H264_big",
+        "initial": {
+          "text": "<b>d</b>o",
+          "phoneme": "du:",
+          "link": "OALD_US_Pron_d_3_H264_big"
+        },
+        "medial": {
+          "text": "su<b>dd</b>en",
+          "phoneme": "'sʌdn",
+          "link": "OALD_US_Pron_d_4_H264_big"
+        },
+        "final": {
+          "text": "a<b>dd</b>",
+          "phoneme": "æd",
+          "link": "OALD_US_Pron_d_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiced_6",
+      "b": {
+        "phoneme": "ð",
+        "link": "OALD_UK_Pron_TH_voiced_2H264_big",
+        "initial": {
+          "text": "<b>th</b>is",
+          "phoneme": "ðɪs",
+          "link": "OALD_UK_Pron_TH_voiced_3H264_big"
+        },
+        "medial": {
+          "text": "mo<b>th</b>er",
+          "phoneme": "'mʌðə",
+          "link": "OALD_UK_Pron_TH_voiced_4H264_big"
+        },
+        "final": {
+          "text": "brea<b>the</b>",
+          "phoneme": "bri:ð",
+          "link": "OALD_UK_Pron_TH_voiced_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ᴛ͟ʜ",
+        "phoneme": "ð",
+        "link": "OALD_US_Pron_TH_voiced_2_H264_big",
+        "initial": {
+          "text": "<b>th</b>is",
+          "phoneme": "ðɪs",
+          "link": "OALD_US_Pron_TH_voiced_3_H264_big"
+        },
+        "medial": {
+          "text": "mo<b>th</b>er",
+          "phoneme": "'mʌðər",
+          "link": "OALD_US_Pron_TH_voiced_4_H264_big"
+        },
+        "final": {
+          "text": "brea<b>the</b>",
+          "phoneme": "bri:ð",
+          "link": "OALD_US_Pron_TH_voiced_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiced_3",
+      "b": {
+        "phoneme": "dʒ",
+        "link": "OALD_UK_Pron_j_2H264_big",
+        "initial": {
+          "text": "<b>j</b>oke",
+          "phoneme": "dʒəʊk",
+          "link": "OALD_UK_Pron_j_3H264_big"
+        },
+        "medial": {
+          "text": "en<b>j</b>oy",
+          "phoneme": "ɪn'dʒɔɪ",
+          "link": "OALD_UK_Pron_j_4H264_big"
+        },
+        "final": {
+          "text": "bri<b>dge</b>",
+          "phoneme": "brɪdʒ",
+          "link": "OALD_UK_Pron_j_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "j",
+        "phoneme": "dʒ",
+        "link": "OALD_US_Pron_j_2_H264_big",
+        "initial": {
+          "text": "<b>j</b>oke",
+          "phoneme": "dʒoʊk",
+          "link": "OALD_US_Pron_j_3_H264_big"
+        },
+        "medial": {
+          "text": "en<b>j</b>oy",
+          "phoneme": "ɪn'dʒɔɪ",
+          "link": "OALD_US_Pron_j_4_H264_big"
+        },
+        "final": {
+          "text": "bri<b>dge</b>",
+          "phoneme": "brɪdʒ",
+          "link": "OALD_US_Pron_j_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiced_7",
+      "b": {
+        "phoneme": "z",
+        "link": "OALD_UK_Pron_z_zone_2_altH264_big",
+        "initial": {
+          "text": "<b>z</b>one",
+          "phoneme": "zəʊn",
+          "link": "OALD_UK_Pron_z_zone_3H264_big"
+        },
+        "medial": {
+          "text": "cra<b>z</b>y",
+          "phoneme": "'kreɪzi",
+          "link": "OALD_UK_Pron_z_zone_4H264_big"
+        },
+        "final": {
+          "text": "pri<b>ze</b>",
+          "phoneme": "praɪz",
+          "link": "OALD_UK_Pron_z_zone_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "z",
+        "phoneme": "z",
+        "link": "OALD_US_Pron_z_zone_2_alt_H264_big",
+        "initial": {
+          "text": "<b>z</b>one",
+          "phoneme": "zoʊn",
+          "link": "OALD_US_Pron_z_zone_3_H264_big"
+        },
+        "medial": {
+          "text": "cra<b>z</b>y",
+          "phoneme": "'kreɪzi",
+          "link": "OALD_US_Pron_z_zone_4_H264_big"
+        },
+        "final": {
+          "text": "pri<b>ze</b>",
+          "phoneme": "praɪz",
+          "link": "OALD_US_Pron_z_zone_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiced_8",
+      "b": {
+        "phoneme": "ʒ",
+        "link": "OALD_UK_Pron_Z_gilet_2H264_big",
+        "initial": {
+          "text": "<b>g</b>ilet",
+          "phoneme": "'ʒɪleɪ",
+          "link": "OALD_UK_Pron_Z_gilet_3H264_big"
+        },
+        "medial": {
+          "text": "vi<b>s</b>ion",
+          "phoneme": "'vɪʒn",
+          "link": "OALD_UK_Pron_Z_gilet_4H264_big"
+        },
+        "final": {
+          "text": "lu<b>ge</b>",
+          "phoneme": "lu:ʒ",
+          "link": "OALD_UK_Pron_Z_gilet_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ᴢʜ",
+        "phoneme": "ʒ",
+        "link": "OALD_US_Pron_Z_gilet_2_alt_H264_big",
+        "initial": {
+          "text": "<b>g</b>ilet",
+          "phoneme": "'ʒɪleɪ",
+          "link": "OALD_US_Pron_Z_gilet_3_H264_big"
+        },
+        "medial": {
+          "text": "vi<b>s</b>ion",
+          "phoneme": "'vɪʒn",
+          "link": "OALD_US_Pron_Z_gilet_4_H264_big"
+        },
+        "final": {
+          "text": "lu<b>ge</b>",
+          "phoneme": "lu:ʒ",
+          "link": "OALD_US_Pron_Z_gilet_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_voiced_4",
+      "b": {
+        "phoneme": "g",
+        "link": "OALD_UK_Pron_g_2H264_big",
+        "initial": {
+          "text": "<b>g</b>et",
+          "phoneme": "get",
+          "link": "OALD_UK_Pron_g_3H264_big"
+        },
+        "medial": {
+          "text": "be<b>g</b>in",
+          "phoneme": "bɪ'gɪn",
+          "link": "OALD_UK_Pron_g_4H264_big"
+        },
+        "final": {
+          "text": "bi<b>g</b>",
+          "phoneme": "bɪg",
+          "link": "OALD_UK_Pron_g_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "g",
+        "phoneme": "g",
+        "link": "OALD_US_Pron_g_2_H264_big",
+        "initial": {
+          "text": "<b>g</b>et",
+          "phoneme": "get",
+          "link": "OALD_US_Pron_g_3_H264_big"
+        },
+        "medial": {
+          "text": "be<b>g</b>in",
+          "phoneme": "bɪ'gɪn",
+          "link": "OALD_US_Pron_g_4_H264_big"
+        },
+        "final": {
+          "text": "bi<b>g</b>",
+          "phoneme": "bɪg",
+          "link": "OALD_US_Pron_g_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": null,
+      "b": null,
+      "a": {
+        "noad_phoneme": null,
+        "phoneme": "t̬",
+        "link": "OALD_US_Pron_t_flapped_1_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "ci<b>t</b>y",
+          "phoneme": "'sɪt̬i",
+          "link": "OALD_US_Pron_t_flapped_1_H264_big"
+        },
+        "final": null
+      }
+    }
+  ],
+  "con_other": [
+    {
+      "c": "con_other_4",
+      "b": {
+        "phoneme": "h",
+        "link": "OALD_UK_Pron_h_2H264_big",
+        "initial": {
+          "text": "<b>h</b>at",
+          "phoneme": "hæt",
+          "link": "OALD_UK_Pron_h_3H264_big"
+        },
+        "medial": {
+          "text": "be<b>h</b>ind",
+          "phoneme": "bɪ'haɪnd",
+          "link": "OALD_UK_Pron_h_4H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": "h",
+        "phoneme": "h",
+        "link": "OALD_US_Pron_h_2_H264_big",
+        "initial": {
+          "text": "<b>h</b>at",
+          "phoneme": "hæt",
+          "link": "OALD_US_Pron_h_3_H264_big"
+        },
+        "medial": {
+          "text": "be<b>h</b>ind",
+          "phoneme": "bɪ'haɪnd",
+          "link": "OALD_US_Pron_h_4_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "con_other_1",
+      "b": {
+        "phoneme": "m",
+        "link": "OALD_UK_Pron_m_2H264_big",
+        "initial": {
+          "text": "<b>m</b>ap",
+          "phoneme": "mæp",
+          "link": "OALD_UK_Pron_m_3H264_big"
+        },
+        "medial": {
+          "text": "e<b>m</b>ail",
+          "phoneme": "'i:meɪl",
+          "link": "OALD_UK_Pron_m_4H264_big"
+        },
+        "final": {
+          "text": "ar<b>m</b>",
+          "phoneme": "ɑ:m",
+          "link": "OALD_UK_Pron_m_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "m",
+        "phoneme": "m",
+        "link": "OALD_US_Pron_m_2_H264_big",
+        "initial": {
+          "text": "<b>m</b>ap",
+          "phoneme": "mæp",
+          "link": "OALD_US_Pron_m_3_H264_big"
+        },
+        "medial": {
+          "text": "e<b>m</b>ail",
+          "phoneme": "'i:meɪl",
+          "link": "OALD_US_Pron_m_4_H264_big"
+        },
+        "final": {
+          "text": "ar<b>m</b>",
+          "phoneme": "ɑ:rm",
+          "link": "OALD_US_Pron_m_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_other_2",
+      "b": {
+        "phoneme": "n",
+        "link": "OALD_UK_Pron_n_2H264_big",
+        "initial": {
+          "text": "<b>n</b>ow",
+          "phoneme": "naʊ",
+          "link": "OALD_UK_Pron_n_3H264_big"
+        },
+        "medial": {
+          "text": "u<b>n</b>it",
+          "phoneme": "'ju:nɪt",
+          "link": "OALD_UK_Pron_n_4H264_big"
+        },
+        "final": {
+          "text": "su<b>n</b>",
+          "phoneme": "sʌn",
+          "link": "OALD_UK_Pron_n_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "n",
+        "phoneme": "n",
+        "link": "OALD_US_Pron_n_2_H264_big",
+        "initial": {
+          "text": "<b>n</b>ow",
+          "phoneme": "naʊ",
+          "link": "OALD_US_Pron_n_3_H264_big"
+        },
+        "medial": {
+          "text": "u<b>n</b>it",
+          "phoneme": "'ju:nɪt",
+          "link": "OALD_US_Pron_n_4_H264_big"
+        },
+        "final": {
+          "text": "su<b>n</b>",
+          "phoneme": "sʌn",
+          "link": "OALD_US_Pron_n_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_other_3",
+      "b": {
+        "phoneme": "ŋ",
+        "link": "OALD_UK_Pron_ng_2H264_big",
+        "initial": null,
+        "medial": {
+          "text": "si<b>ng</b>er",
+          "phoneme": "'sɪŋə",
+          "link": "OALD_UK_Pron_ng_3H264_big"
+        },
+        "final": {
+          "text": "ha<b>ng</b>",
+          "phoneme": "hæŋ",
+          "link": "OALD_UK_Pron_ng_4H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ɴɢ",
+        "phoneme": "ŋ",
+        "link": "OALD_US_Pron_ng_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "si<b>ng</b>er",
+          "phoneme": "'sɪŋər",
+          "link": "OALD_US_Pron_ng_3_H264_big"
+        },
+        "final": {
+          "text": "ha<b>ng</b>",
+          "phoneme": "hæŋ",
+          "link": "OALD_US_Pron_ng_4_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_other_6",
+      "b": {
+        "phoneme": "r",
+        "link": "OALD_UK_Pron_r_2H264_big",
+        "initial": {
+          "text": "<b>r</b>ed",
+          "phoneme": "red",
+          "link": "OALD_UK_Pron_r_3H264_big"
+        },
+        "medial": {
+          "text": "a<b>rr</b>ive",
+          "phoneme": "ə'raɪv",
+          "link": "OALD_UK_Pron_r_4H264_big"
+        },
+        "final": {
+          "text": "c<b>ar</b>",
+          "phoneme": "kɑ:",
+          "link": "OALD_UK_Pron_ar_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "r",
+        "phoneme": "r",
+        "link": "OALD_US_Pron_r_2_H264_big",
+        "initial": {
+          "text": "<b>r</b>ed",
+          "phoneme": "red",
+          "link": "OALD_US_Pron_r_3_H264_big"
+        },
+        "medial": {
+          "text": "a<b>rr</b>ive",
+          "phoneme": "ə'raɪv",
+          "link": "OALD_US_Pron_r_4_H264_big"
+        },
+        "final": {
+          "text": "ca<b>r</b>",
+          "phoneme": "kɑ:r",
+          "link": "OALD_US_Pron_r_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_other_5",
+      "b": {
+        "phoneme": "l",
+        "link": "OALD_UK_Pron_L_2H264_big",
+        "initial": {
+          "text": "<b>l</b>eg",
+          "phoneme": "leg",
+          "link": "OALD_UK_Pron_L_3H264_big"
+        },
+        "medial": {
+          "text": "co<b>l</b>our",
+          "phoneme": "'kʌlə",
+          "link": "OALD_UK_Pron_L_4H264_big"
+        },
+        "final": {
+          "text": "ba<b>ll</b>",
+          "phoneme": "bɔ:l",
+          "link": "OALD_UK_Pron_L_5H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "l",
+        "phoneme": "l",
+        "link": "OALD_US_Pron_L_2_H264_big",
+        "initial": {
+          "text": "<b>l</b>eg",
+          "phoneme": "leg",
+          "link": "OALD_US_Pron_L_3_H264_big"
+        },
+        "medial": {
+          "text": "co<b>l</b>our",
+          "phoneme": "'kʌlər",
+          "link": "OALD_US_Pron_L_4_H264_big"
+        },
+        "final": {
+          "text": "ba<b>ll</b>",
+          "phoneme": "bɔ:l",
+          "link": "OALD_US_Pron_L_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "con_other_7",
+      "b": {
+        "phoneme": "w",
+        "link": "OALD_UK_Pron_w_2H264_big",
+        "initial": {
+          "text": "<b>w</b>et",
+          "phoneme": "wet",
+          "link": "OALD_UK_Pron_w_3H264_big"
+        },
+        "medial": {
+          "text": "a<b>w</b>ay",
+          "phoneme": "ə'weɪ",
+          "link": "OALD_UK_Pron_w_4H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": "w",
+        "phoneme": "w",
+        "link": "OALD_US_Pron_w_2_H264_big",
+        "initial": {
+          "text": "<b>w</b>et",
+          "phoneme": "wet",
+          "link": "OALD_US_Pron_w_3_H264_big"
+        },
+        "medial": {
+          "text": "a<b>w</b>ay",
+          "phoneme": "ə'weɪ",
+          "link": "OALD_US_Pron_w_4_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "con_other_8",
+      "b": {
+        "phoneme": "j",
+        "link": "OALD_UK_Pron_y_2H264_big",
+        "initial": {
+          "text": "<b>y</b>es",
+          "phoneme": "jes",
+          "link": "OALD_UK_Pron_y_3H264_big"
+        },
+        "medial": {
+          "text": "n<b>e</b>w",
+          "phoneme": "nju:",
+          "link": "OALD_UK_Pron_y_4H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": "y",
+        "phoneme": "j",
+        "link": "OALD_US_Pron_y_2_H264_big",
+        "initial": {
+          "text": "<b>y</b>es",
+          "phoneme": "jes",
+          "link": "OALD_US_Pron_y_3_H264_big"
+        },
+        "medial": {
+          "text": "n<b>ew</b>",
+          "phoneme": "nu:",
+          "link": "OALD_US_Pron_oo_5_H264_big"
+        },
+        "other": {
+          "text": "can<b>y</b>on",
+          "phoneme": "'kænjən",
+          "link": "OALD_US_Pron_y_4_H264_big"
+        }
+      }
+    }
+  ],
+  "vowel_long": [
+    {
+      "c": "vowel_long_1",
+      "b": {
+        "phoneme": "iː",
+        "link": "OALD_UK_Pron_ee_2_H264_big",
+        "initial": {
+          "text": "<b>ea</b>t",
+          "phoneme": "i:t",
+          "link": "OALD_UK_Pron_ee_3_H264_big"
+        },
+        "medial": {
+          "text": "w<b>ee</b>k",
+          "phoneme": "wi:k",
+          "link": "OALD_UK_Pron_ee_4_H264_big"
+        },
+        "final": {
+          "text": "s<b>ee</b>",
+          "phoneme": "si:",
+          "link": "OALD_UK_Pron_ee_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ē",
+        "phoneme": "iː",
+        "link": "OALD_US_Pron_ee_2_H264_big",
+        "initial": {
+          "text": "<b>ea</b>t",
+          "phoneme": "i:t",
+          "link": "OALD_US_Pron_ee_3_H264_big"
+        },
+        "medial": {
+          "text": "w<b>ee</b>k",
+          "phoneme": "wi:k",
+          "link": "OALD_US_Pron_ee_4_H264_big"
+        },
+        "final": {
+          "text": "s<b>ee</b>",
+          "phoneme": "si:",
+          "link": "OALD_US_Pron_ee_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_long_2",
+      "b": {
+        "phoneme": "uː",
+        "link": "OALD_UK_Pron_oo_2_H264_big",
+        "initial": {
+          "text": "<b>oo</b>ze",
+          "phoneme": "u:z",
+          "link": "OALD_UK_Pron_oo_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>oo</b>t",
+          "phoneme": "bu:t",
+          "link": "OALD_UK_Pron_oo_4_H264_big"
+        },
+        "final": {
+          "text": "n<b>ew</b>",
+          "phoneme": "nju:",
+          "link": "OALD_UK_Pron_oo_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "o͞o",
+        "phoneme": "uː",
+        "link": "OALD_US_Pron_oo_2_H264_big",
+        "initial": {
+          "text": "<b>oo</b>ze",
+          "phoneme": "u:z",
+          "link": "OALD_Us_Pron_oo_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>oo</b>t",
+          "phoneme": "bu:t",
+          "link": "OALD_US_Pron_oo_4_H264_big"
+        },
+        "final": {
+          "text": "n<b>ew</b>",
+          "phoneme": "nu:",
+          "link": "OALD_US_Pron_oo_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_long_3",
+      "b": {
+        "phoneme": "ɑː",
+        "link": "OALD_UK_Pron_ar_2_H264_big",
+        "initial": {
+          "text": "<b>ar</b>m",
+          "phoneme": "ɑ:m",
+          "link": "OALD_UK_Pron_ar_3_H264_big"
+        },
+        "medial": {
+          "text": "f<b>a</b>ther",
+          "phoneme": "'fɑ:ðə",
+          "link": "OALD_UK_Pron_ar_4_H264_big"
+        },
+        "final": {
+          "text": "c<b>ar</b>",
+          "phoneme": "kɑ:",
+          "link": "OALD_UK_Pron_ar_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ä",
+        "phoneme": "ɑː",
+        "link": "OALD_US_Pron_ah_2_H264_big",
+        "initial": {
+          "text": "<b>ar</b>m",
+          "phoneme": "ɑ:rm",
+          "link": "OALD_US_Pron_ah_3_H264_big"
+        },
+        "medial": {
+          "text": "f<b>a</b>ther",
+          "phoneme": "'fɑ:ðər",
+          "link": "OALD_US_Pron_ah_4_H264_big"
+        },
+        "final": {
+          "text": "ca<b>r</b>",
+          "phoneme": "kɑ:r",
+          "link": "OALD_US_Pron_r_5_H264_big"
+        },
+        "other": {
+          "text": "hurr<b>ah</b>",
+          "phoneme": "hə'rɑ:",
+          "link": "OALD_US_Pron_ah_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_long_4",
+      "b": {
+        "phoneme": "ɔː",
+        "link": "OALD_UK_Pron_awe_2_H264_big",
+        "initial": {
+          "text": "<b>aw</b>ful",
+          "phoneme": "'ɔ:fl",
+          "link": "OALD_UK_Pron_awe_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>ough</b>t",
+          "phoneme": "bɔ:t",
+          "link": "OALD_UK_Pron_awe_4_H264_big"
+        },
+        "final": {
+          "text": "s<b>aw</b>",
+          "phoneme": "sɔ:",
+          "link": "OALD_UK_Pron_awe_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ô",
+        "phoneme": "ɔː",
+        "link": "OALD_US_Pron_awe_2_H264_big",
+        "initial": {
+          "text": "<b>aw</b>ful",
+          "phoneme": "'ɔ:fl",
+          "link": "OALD_US_Pron_awe_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>ough</b>t",
+          "phoneme": "bɔ:t",
+          "link": "OALD_US_Pron_awe_4_H264_big"
+        },
+        "final": {
+          "text": "s<b>aw</b>",
+          "phoneme": "sɔ:",
+          "link": "OALD_US_Pron_awe_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_long_5",
+      "b": {
+        "phoneme": "ɜː",
+        "link": "OALD_UK_Pron_er_2_H264_big",
+        "initial": {
+          "text": "<b>ear</b>th",
+          "phoneme": "ɜ:θ",
+          "link": "OALD_UK_Pron_er_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>ir</b>d",
+          "phoneme": "bɜ:d",
+          "link": "OALD_UK_Pron_er_4_H264_big"
+        },
+        "final": {
+          "text": "f<b>ur</b>",
+          "phoneme": "fɜ:",
+          "link": "OALD_UK_Pron_er_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ər",
+        "phoneme": "ɜ:r",
+        "link": "OALD_US_Pron_er_2_H264_big",
+        "initial": {
+          "text": "<b>ear</b>th",
+          "phoneme": "ɜ:rθ",
+          "link": "OALD_US_Pron_er_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>ir</b>d",
+          "phoneme": "bɜ:rd",
+          "link": "OALD_US_Pron_er_4_H264_big"
+        },
+        "final": null
+      }
+    }
+  ],
+  "vowel_short_1": [
+    {
+      "c": null,
+      "b": {
+        "phoneme": "i",
+        "link": "OALD_UK_Pron_i_medium_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "med<b>i</b>um",
+          "phoneme": "'mi:diəm",
+          "link": "OALD_UK_Pron_i_medium_3_H264_big"
+        },
+        "final": {
+          "text": "happ<b>y</b>",
+          "phoneme": "'hæpi",
+          "link": "OALD_UK_Pron_i_medium_4_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": null,
+        "phoneme": "i",
+        "link": "OALD_US_Pron_i_medium_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "med<b>i</b>um",
+          "phoneme": "'mi:diəm",
+          "link": "OALD_US_Pron_i_medium_3_H264_big"
+        },
+        "final": {
+          "text": "happ<b>y</b>",
+          "phoneme": "'hæpi",
+          "link": "OALD_US_Pron_i_medium_4_H264_big"
+        }
+      }
+    },
+    {
+      "c": null,
+      "b": {
+        "phoneme": "u",
+        "link": "OALD_UK_Pron_u_actual_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "act<b>u</b>al",
+          "phoneme": "'æktʃuəl",
+          "link": "OALD_UK_Pron_u_actual_3_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": null,
+        "phoneme": "u",
+        "link": "OALD_US_Pron_u_actual_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "act<b>u</b>al",
+          "phoneme": "'æktʃuəl",
+          "link": "OALD_US_Pron_u_actual_3_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "vowel_short_7",
+      "b": {
+        "phoneme": "æ",
+        "link": "OALD_UK_Pron_a_2_H264_big",
+        "initial": {
+          "text": "<b>a</b>dd",
+          "phoneme": "æd",
+          "link": "OALD_UK_Pron_a_3_H264_big"
+        },
+        "medial": {
+          "text": "c<b>a</b>t",
+          "phoneme": "kæt",
+          "link": "OALD_UK_Pron_a_4_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": "a",
+        "phoneme": "æ",
+        "link": "OALD_US_Pron_a_add_2_H264_big",
+        "initial": {
+          "text": "<b>a</b>dd",
+          "phoneme": "æd",
+          "link": "OALD_US_Pron_a_add_3_H264_big"
+        },
+        "medial": {
+          "text": "c<b>a</b>t",
+          "phoneme": "kæt",
+          "link": "OALD_US_Pron_a_add_4_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "vowel_short_4",
+      "b": {
+        "phoneme": "ɒ",
+        "link": "OALD_UK_Pron_o_2_H264_big",
+        "initial": {
+          "text": "<b>o</b>ff",
+          "phoneme": "ɒf",
+          "link": "OALD_UK_Pron_o_3_H264_big"
+        },
+        "medial": {
+          "text": "g<b>o</b>t",
+          "phoneme": "gɒt",
+          "link": "OALD_UK_Pron_o_4_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": null,
+        "phoneme": null,
+        "link": null,
+        "initial": {
+          "text": "<b>o</b>ff",
+          "phoneme": "ɔ:f",
+          "link": "OALD_US_Pron_f_5_H264_big"
+        },
+        "medial": {
+          "text": "b<b>ough</b>t",
+          "phoneme": "bɔ:t",
+          "link": "OALD_US_Pron_awe_4_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "vowel_short_5",
+      "b": {
+        "phoneme": "ə",
+        "link": "OALD_UK_Pron_a_about_2_H264_big",
+        "initial": {
+          "text": "<b>a</b>bout",
+          "phoneme": "ə'baʊt",
+          "link": "OALD_UK_Pron_a_about_3_H264_big"
+        },
+        "medial": {
+          "text": "tabl<b>e</b>t",
+          "phoneme": "'tæblət",
+          "link": "OALD_UK_Pron_a_about_4_H264_big"
+        },
+        "final": {
+          "text": "pizz<b>a</b>",
+          "phoneme": "'pi:tsə",
+          "link": "OALD_UK_Pron_a_about_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ə",
+        "phoneme": "ə",
+        "link": "OALD_US_Pron_a_about_2_H264_big",
+        "initial": {
+          "text": "<b>a</b>bout",
+          "phoneme": "ə'baʊt",
+          "link": "OALD_US_Pron_a_about_3_H264_big"
+        },
+        "medial": {
+          "text": "tabl<b>e</b>t",
+          "phoneme": "'tæblət",
+          "link": "OALD_US_Pron_a_about_4_H264_big"
+        },
+        "final": {
+          "text": "pizz<b>a</b>",
+          "phoneme": "'pi:tsə",
+          "link": "OALD_US_Pron_a_about_5_H264_big"
+        }
+      }
+    }
+  ],
+  "vowel_short_2": [
+    {
+      "c": "vowel_short_1",
+      "b": {
+        "phoneme": "ɪ",
+        "link": "OALD_UK_Pron_i_if_2_H264_big",
+        "initial": {
+          "text": "<b>i</b>f",
+          "phoneme": "ɪf",
+          "link": "OALD_UK_Pron_i_if_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>i</b>g",
+          "phoneme": "bɪg",
+          "link": "OALD_UK_Pron_i_if_4_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": "i",
+        "phoneme": "ɪ",
+        "link": "OALD_US_Pron_i_if_2_H264_big",
+        "initial": {
+          "text": "<b>i</b>f",
+          "phoneme": "ɪf",
+          "link": "OALD_US_Pron_i_if_3_H264_big"
+        },
+        "medial": {
+          "text": "b<b>i</b>g",
+          "phoneme": "bɪg",
+          "link": "OALD_US_Pron_i_if_4_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "vowel_short_2",
+      "b": {
+        "phoneme": "ʊ",
+        "link": "OALD_UK_Pron_u_book_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "b<b>oo</b>k",
+          "phoneme": "bʊk",
+          "link": "OALD_UK_Pron_u_book_3_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": "o͝o",
+        "phoneme": "ʊ",
+        "link": "OALD_US_Pron_u_book_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "b<b>oo</b>k",
+          "phoneme": "bʊk",
+          "link": "OALD_US_Pron_u_book_3_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "vowel_short_6",
+      "b": {
+        "phoneme": "e",
+        "link": "OALD_UK_Pron_e_2_H264_big",
+        "initial": {
+          "text": "<b>e</b>gg",
+          "phoneme": "eg",
+          "link": "OALD_UK_Pron_e_3_H264_big"
+        },
+        "medial": {
+          "text": "t<b>e</b>n",
+          "phoneme": "ten",
+          "link": "OALD_UK_Pron_e_4_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": "e",
+        "phoneme": "e",
+        "link": "OALD_US_Pron_e_2_H264_big",
+        "initial": {
+          "text": "<b>e</b>gg",
+          "phoneme": "eg",
+          "link": "OALD_US_Pron_e_3_H264_big"
+        },
+        "medial": {
+          "text": "t<b>e</b>n",
+          "phoneme": "ten",
+          "link": "OALD_US_Pron_e_4_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": null,
+      "b": {
+        "phoneme": "ɑ̃",
+        "link": "OALD_UK_Pron_en_2_H264_big",
+        "initial": {
+          "text": "<b>en</b>suite",
+          "phoneme": "ˌɒ̃'swi:t",
+          "link": "OALD_UK_Pron_en_3_H264_big"
+        },
+        "medial": {
+          "text": "p<b>en</b>ch<b>ant</b>",
+          "phoneme": "'pɒ̃ʃɒ̃",
+          "link": "OALD_UK_Pron_en_4_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": null,
+        "phoneme": "ɑ̃",
+        "link": "OALD_US_Pron_en_2_H264_big",
+        "initial": {
+          "text": "<b>en</b>suite",
+          "phoneme": "ˌɑ̃:'swi:t",
+          "link": "OALD_US_Pron_en_3_H264_big"
+        },
+        "medial": {
+          "text": "p<b>en</b>ch<b>ant</b>",
+          "phoneme": "'pɒ̃ʃɒ̃",
+          "link": "OALD_US_Pron_en_4_H264_big"
+        },
+        "final": null
+      }
+    },
+    {
+      "c": "vowel_short_3",
+      "b": {
+        "phoneme": "ʌ",
+        "link": "OALD_UK_Pron_u_up_2_H264_big",
+        "initial": {
+          "text": "<b>u</b>p",
+          "phoneme": "ʌp",
+          "link": "OALD_UK_Pron_u_up_3_H264_big"
+        },
+        "medial": {
+          "text": "d<b>o</b>ne",
+          "phoneme": "dʌn",
+          "link": "OALD_UK_Pron_u_up_4_H264_big"
+        },
+        "final": null
+      },
+      "a": {
+        "noad_phoneme": null,
+        "phoneme": "ʌ",
+        "link": "OALD_US_Pron_u_up_2_H264_big",
+        "initial": {
+          "text": "<b>u</b>p",
+          "phoneme": "ʌp",
+          "link": "OALD_US_Pron_u_up_3_H264_big"
+        },
+        "medial": {
+          "text": "d<b>o</b>ne",
+          "phoneme": "dʌn",
+          "link": "OALD_US_Pron_u_up_4_H264_big"
+        },
+        "final": null
+      }
+    }
+  ],
+  "vowel_dip": [
+    {
+      "c": "vowel_dip_1",
+      "b": {
+        "phoneme": "ɪə",
+        "link": "OALD_UK_Pron_ear_2_H264_big",
+        "initial": {
+          "text": "<b>ear</b>",
+          "phoneme": "ɪə",
+          "link": "OALD_UK_Pron_ear_3_H264_big"
+        },
+        "medial": null,
+        "final": {
+          "text": "n<b>ear</b>",
+          "phoneme": "nɪə",
+          "link": "OALD_UK_Pron_ear_4_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ir",
+        "phoneme": "ɪr",
+        "link": "OALD_US_Pron_ear_2_H264_big",
+        "initial": {
+          "text": "<b>ear</b>",
+          "phoneme": "ɪr",
+          "link": "OALD_US_Pron_ear_3_H264_big"
+        },
+        "medial": {
+          "text": "ch<b>eer</b>ful",
+          "phoneme": "'tʃɪrfl",
+          "link": "OALD_US_Pron_ear_4_H264_big"
+        },
+        "final": {
+          "text": "n<b>ear</b>",
+          "phoneme": "nɪr",
+          "link": "OALD_US_Pron_ear_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_dip_2",
+      "b": {
+        "phoneme": "ʊə",
+        "link": "OALD_UK_Pron_ur_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "j<b>u</b>ry",
+          "phoneme": "'dʒʊəri",
+          "link": "OALD_UK_Pron_ur_3_H264_big"
+        },
+        "final": {
+          "text": "t<b>our</b>",
+          "phoneme": "tʊə",
+          "link": "OALD_UK_Pron_ur_4_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "o͝or",
+        "phoneme": "ʊr",
+        "link": "OALD_US_Pron_ur_2_H264_big",
+        "initial": null,
+        "medial": {
+          "text": "j<b>ur</b>y",
+          "phoneme": "'dʒʊri",
+          "link": "OALD_US_Pron_ur_3_H264_big"
+        },
+        "final": {
+          "text": "t<b>our</b>",
+          "phoneme": "tʊr",
+          "link": "OALD_US_Pron_ur_4_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_dip_5",
+      "b": {
+        "phoneme": "əʊ",
+        "link": "OALD_UK_Pron_oh_2_H264_big",
+        "initial": {
+          "text": "<b>o</b>pen",
+          "phoneme": "'əʊpən",
+          "link": "OALD_UK_Pron_oh_3_H264_big"
+        },
+        "medial": {
+          "text": "c<b>oa</b>t",
+          "phoneme": "kəʊt",
+          "link": "OALD_UK_Pron_oh_4_H264_big"
+        },
+        "final": {
+          "text": "kn<b>ow</b>",
+          "phoneme": "nəʊ",
+          "link": "OALD_UK_Pron_oh_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ō",
+        "phoneme": "oʊ",
+        "link": "OALD_US_Pron_oh_2_H264_big",
+        "initial": {
+          "text": "<b>o</b>pen",
+          "phoneme": "'oʊpən",
+          "link": "OALD_US_Pron_oh_3_H264_big"
+        },
+        "medial": {
+          "text": "c<b>oa</b>t",
+          "phoneme": "koʊt",
+          "link": "OALD_US_Pron_oh_4_H264_big"
+        },
+        "final": {
+          "text": "kn<b>ow</b>",
+          "phoneme": "noʊ",
+          "link": "OALD_US_Pron_oh_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_dip_6",
+      "b": {
+        "phoneme": "eə",
+        "link": "OALD_UK_Pron_air_2_H264_big",
+        "initial": {
+          "text": "<b>air</b>",
+          "phoneme": "eə",
+          "link": "OALD_UK_Pron_air_3_H264_big"
+        },
+        "medial": {
+          "text": "sh<b>a</b>ring",
+          "phoneme": "'ʃeərɪŋ",
+          "link": "OALD_UK_Pron_air_4_H264_big"
+        },
+        "final": {
+          "text": "h<b>air</b>",
+          "phoneme": "heə",
+          "link": "OALD_UK_Pron_air_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "er",
+        "phoneme": "er",
+        "link": "OALD_US_Pron_air_2_H264_big",
+        "initial": {
+          "text": "<b>air</b>",
+          "phoneme": "er",
+          "link": "OALD_US_Pron_air_3_H264_big"
+        },
+        "medial": {
+          "text": "sh<b>ar</b>ing",
+          "phoneme": "'ʃerɪŋ",
+          "link": "OALD_US_Pron_air_4_H264_big"
+        },
+        "final": {
+          "text": "h<b>air</b>",
+          "phoneme": "her",
+          "link": "OALD_Us_Pron_air_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_dip_7",
+      "b": {
+        "phoneme": "aʊ",
+        "link": "OALD_UK_Pron_ow_2_H264_big",
+        "initial": {
+          "text": "<b>ou</b>t",
+          "phoneme": "aʊt",
+          "link": "OALD_UK_Pron_ow_3_H264_big"
+        },
+        "medial": {
+          "text": "n<b>ou</b>n",
+          "phoneme": "naʊn",
+          "link": "OALD_UK_Pron_ow_4_H264_big"
+        },
+        "final": {
+          "text": "n<b>ow</b>",
+          "phoneme": "naʊ",
+          "link": "OALD_UK_Pron_ow_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ou",
+        "phoneme": "aʊ",
+        "link": "OALD_US_Pron_ow_2_H264_big",
+        "initial": {
+          "text": "<b>ou</b>t",
+          "phoneme": "aʊt",
+          "link": "OALD_US_Pron_ow_3_H264_big"
+        },
+        "medial": {
+          "text": "n<b>ou</b>n",
+          "phoneme": "naʊn",
+          "link": "OALD_US_Pron_ow_4_H264_big"
+        },
+        "final": {
+          "text": "n<b>ow</b>",
+          "phoneme": "naʊ",
+          "link": "OALD_US_Pron_ow_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_dip_3",
+      "b": {
+        "phoneme": "aɪ",
+        "link": "OALD_UK_Pron_eye_2_H264_big",
+        "initial": {
+          "text": "<b>i</b>ce",
+          "phoneme": "aɪs",
+          "link": "OALD_UK_Pron_eye_3_H264_big"
+        },
+        "medial": {
+          "text": "l<b>i</b>ne",
+          "phoneme": "laɪn",
+          "link": "OALD_UK_Pron_eye_4_H264_big"
+        },
+        "final": {
+          "text": "sk<b>y</b>",
+          "phoneme": "skaɪ",
+          "link": "OALD_UK_Pron_eye_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ī",
+        "phoneme": "aɪ",
+        "link": "OALD_US_Pron_eye_2_H264_big",
+        "initial": {
+          "text": "<b>i</b>ce",
+          "phoneme": "aɪs",
+          "link": "OALD_US_Pron_eye_3_H264_big"
+        },
+        "medial": {
+          "text": "l<b>i</b>ne",
+          "phoneme": "laɪn",
+          "link": "OALD_US_Pron_eye_4_H264_big"
+        },
+        "final": {
+          "text": "sk<b>y</b>",
+          "phoneme": "skaɪ",
+          "link": "OALD_US_Pron_eye_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_dip_4",
+      "b": {
+        "phoneme": "ɔɪ",
+        "link": "OALD_UK_Pron_oy_2_H264_big",
+        "initial": {
+          "text": "<b>oi</b>l",
+          "phoneme": "ɔɪl",
+          "link": "OALD_UK_Pron_oy_3_H264_big"
+        },
+        "medial": {
+          "text": "n<b>oi</b>se",
+          "phoneme": "nɔɪz",
+          "link": "OALD_UK_Pron_oy_4_H264_big"
+        },
+        "final": {
+          "text": "b<b>oy</b>",
+          "phoneme": "bɔɪ",
+          "link": "OALD_UK_Pron_oy_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "oi",
+        "phoneme": "ɔɪ",
+        "link": "OALD_US_Pron_oy_2_H264_big",
+        "initial": {
+          "text": "<b>oi</b>l",
+          "phoneme": "ɔɪl",
+          "link": "OALD_US_Pron_oy_3_H264_big"
+        },
+        "medial": {
+          "text": "n<b>oi</b>se",
+          "phoneme": "nɔɪz",
+          "link": "OALD_US_Pron_oy_4_H264_big"
+        },
+        "final": {
+          "text": "b<b>oy</b>",
+          "phoneme": "bɔɪ",
+          "link": "OALD_US_Pron_oy_5_H264_big"
+        }
+      }
+    },
+    {
+      "c": "vowel_dip_8",
+      "b": {
+        "phoneme": "eɪ",
+        "link": "OALD_UK_Pron_ay_2_H264_big",
+        "initial": {
+          "text": "<b>a</b>ce",
+          "phoneme": "eɪs",
+          "link": "OALD_UK_Pron_ay_3_H264_big"
+        },
+        "medial": {
+          "text": "t<b>a</b>ke",
+          "phoneme": "teɪk",
+          "link": "OALD_UK_Pron_ay_4_H264_big"
+        },
+        "final": {
+          "text": "s<b>ay</b>",
+          "phoneme": "seɪ",
+          "link": "OALD_UK_Pron_ay_5_H264_big"
+        }
+      },
+      "a": {
+        "noad_phoneme": "ā",
+        "phoneme": "eɪ",
+        "link": "OALD_US_Pron_ay_2_H264_big",
+        "initial": {
+          "text": "<b>a</b>ce",
+          "phoneme": "eɪs",
+          "link": "OALD_US_Pron_ay_3_H264_big"
+        },
+        "medial": {
+          "text": "t<b>a</b>ke",
+          "phoneme": "teɪk",
+          "link": "OALD_US_Pron_ay_4_H264_big"
+        },
+        "final": {
+          "text": "s<b>ay</b>",
+          "phoneme": "seɪ",
+          "link": "OALD_US_Pron_ay_5_H264_big"
+        }
+      }
+    }
+  ]
+}

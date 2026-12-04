@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="33px" height="30px" viewBox="0 0 33 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48 (47235) - http://www.bohemiancoding.com/sketch -->
+    <title>audio_world_playing</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="entry-icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-209.000000, -368.000000)">
+        <g id="audio_world_playing" transform="translate(210.000000, 369.000000)">
+            <g id="OLDWEaudioACTIVE">
+                <path d="M29.8928571,28 L1.10714286,28 C0.498214286,28 0,27.496 0,26.88 L0,1.12 C0,0.504 0.498214286,0 1.10714286,0 L29.8928571,0 C30.5017857,0 31,0.504 31,1.12 L31,26.88 C31,27.496 30.5017857,28 29.8928571,28 Z" id="Shape" stroke="#6F6F6F" stroke-width="1.12" fill="#6F6F6F" fill-rule="nonzero"></path>
+                <g id="Group" transform="translate(4.705357, 2.800000)">
+                    <ellipse id="Oval" stroke="#FFFFFF" stroke-width="1.12" cx="11.1544643" cy="11.144" rx="11.0160714" ry="11.144"></ellipse>
+                    <ellipse id="Oval" stroke="#FFFFFF" stroke-width="1.12" cx="11.04375" cy="11.144" rx="6.69821429" ry="11.144"></ellipse>
+                    <path d="M10.5944643,11.704 L0.0276785714,11.704 L0.0276785714,10.584 L10.5944643,10.584 L10.5944643,0.084 L11.7144643,0.084 L11.7144643,10.584 L22.0875,10.584 L22.0875,11.704 L11.7144643,11.704 L11.7144643,22.4 L10.5944643,22.4 L10.5944643,11.704 Z" id="Combined-Shape" fill="#FFFFFF"></path>
+                    <path d="M2.74017857,3.696 C2.74017857,3.696 6.00625,5.768 11.1544643,5.768 C16.3026786,5.768 19.2089286,3.612 19.2089286,3.612" id="Shape" stroke="#FFFFFF" stroke-width="1.12"></path>
+                    <path d="M2.93392857,18.508 C2.93392857,18.508 6.2,16.436 11.3482143,16.436 C16.4964286,16.436 19.375,18.592 19.375,18.592" id="Shape" stroke="#FFFFFF" stroke-width="1.12"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

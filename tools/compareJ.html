@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Word Fixer & Validator</title>
+    <style>
+        body { font-family: monospace; padding: 20px; line-height: 1.6; }
+        .error { color: #d9534f; background: #fdf7f7; padding: 10px; border: 1px solid #d9534f; border-radius: 4px; white-space: pre-wrap; margin-bottom: 20px; }
+        .success { color: #5cb85c; background: #f7fdf7; padding: 10px; border: 1px solid #5cb85c; border-radius: 4px; margin-bottom: 20px; }
+        .warning { color: #f0ad4e; background: #fcf8e3; padding: 10px; border: 1px solid #f0ad4e; border-radius: 4px; white-space: pre-wrap; margin-bottom: 20px; }
+        textarea { width: 100%; height: 400px; font-family: monospace; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Execution Log (Mismatches & Fixes)</h2>
+    <div id="log" class="error">Loading files...</div>
+
+    <h2>Length Validation Log (#log2)</h2>
+    <div id="log2" class="warning">Awaiting validation...</div>
+
+    <h2>Updated e_3000.json Output</h2>
+    <textarea id="output" readonly placeholder="Fixed JSON will appear here..."></textarea>
+
+    <script>
+        async function processJsonFiles() {
+            const logDiv = document.getElementById('log');
+            const log2Div = document.getElementById('log2');
+            const outputTextarea = document.getElementById('output');
+            
+            try {
+                const [resE3000, res3000] = await Promise.all([
+                    fetch('1_OALD10/e_3000.json'),
+                    fetch('1_OALD10/3000.json')
+                ]);
+
+                if (!resE3000.ok || !res3000.ok) {
+                    throw new Error(`Failed to fetch files. Statuses: e_3000 (${resE3000.status}), 3000 (${res3000.status})`);
+                }
+
+                const e3000Data = await resE3000.json();
+                const data3000 = await res3000.json();
+
+                // Map 3000.json entries for positional lookup using a composite key
+                const words3000Map = {};
+                data3000.forEach(item => {
+                    const category = item.category;
+                    const level = item.level;
+                    if (Array.isArray(item.words)) {
+                        item.words.forEach((wordArr, index) => {
+                            const key = `${category}_${level}_${index}`;
+                            words3000Map[key] = wordArr;
+                        });
+                    }
+                });
+
+                let fixedCount = 0;
+                let logMessages = [];
+                let lengthLogMessages = [];
+                let lengthMismatchCount = 0;
+
+                // Iterate directly through e3000Data structural hierarchy to mutate values inside it
+                e3000Data.forEach(item => {
+                    const category = item.category;
+                    const level = item.level;
+                    const declaredLength = item.length;
+                    const actualLength = Array.isArray(item.words) ? item.words.length : 0;
+
+                    // Validate length value against words.length for each object block
+                    if (declaredLength !== actualLength) {
+                        lengthMismatchCount++;
+                        lengthLogMessages.push(`Mismatch in Category: ${category}, Level: ${level} -> Declared length: ${declaredLength}, Actual words.length: ${actualLength}`);
+                    }
+                    
+                    if (Array.isArray(item.words)) {
+                        item.words.forEach((wordArr, index) => {
+                            const key = `${category}_${level}_${index}`;
+                            const word3k = words3000Map[key];
+
+                            if (!word3k) return; // Skip if no matching sequence position in base reference file
+
+                            let cleanedWordE = wordArr[0].replace(/‧/g, '');
+                            const baseWord3k = word3k[0];
+
+                            // Conditional mutation evaluation criteria
+                            if (cleanedWordE !== baseWord3k || cleanedWordE === '') {
+                                const oldVal = wordArr[0];
+                                wordArr[0] = baseWord3k; // Replace value directly inside object array
+                                fixedCount++;
+                                logMessages.push(`Fixed [${key}]: "${oldVal}" (cleaned: "${cleanedWordE}") -> set to "${baseWord3k}"`);
+                            }
+                        });
+                    }
+                });
+
+                // Render operational summaries for log 1
+                if (fixedCount === 0) {
+                    logDiv.className = 'success';
+                    logDiv.textContent = 'No mismatches or empty entries found. Structure maps identically.';
+                } else {
+                    logDiv.className = 'success';
+                    logDiv.textContent = `Completed processing. Modified ${fixedCount} entries.\n\n` + logMessages.join('\n');
+                }
+
+                // Render length validation summaries for log 2
+                if (lengthMismatchCount === 0) {
+                    log2Div.className = 'success';
+                    log2Div.textContent = 'All object blocks verified: declared length matches actual words.length metrics.';
+                } else {
+                    log2Div.className = 'error';
+                    log2Div.textContent = `Found ${lengthMismatchCount} length mismatch errors:\n\n` + lengthLogMessages.join('\n');
+                }
+
+                // Output formatted JSON mutations to view frame
+                outputTextarea.value = JSON.stringify(e3000Data, null, 2);
+
+            } catch (error) {
+                logDiv.className = 'error';
+                logDiv.textContent = `Error during processing: ${error.message}`;
+                log2Div.className = 'error';
+                log2Div.textContent = 'Processing halted due to execution failure.';
+            }
+        }
+
+        processJsonFiles();
+    </script>
+</body>
+</html>

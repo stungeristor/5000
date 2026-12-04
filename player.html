@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player Grid</title>
+    <style>
+        :root {
+            --control-display: block;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #111;
+            color: #fff;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .player {
+            position: relative;
+            min-width: 150px;
+            min-height: 150px;
+            background: #000;
+            overflow: hidden;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .vertical>* {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .horizontal>* {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .horizontal>*:not(:first-child) {
+            border-top: 1px solid #222;
+        }
+
+
+        .vertical>*:not(:first-child) {
+            border-left: 1px solid #222;
+        }
+
+
+
+        .player video,
+        .player img {
+            position: absolute;
+            height: 100%;
+            width: auto;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .control {
+            display: var(--control-display);
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: transparent;
+            padding: 5px;
+            z-index: 10;
+            opacity: 0.25;
+        }
+
+        .control[style*="none"] {
+            display: none !important;
+        }
+
+        .control button {
+            width: 30px;
+            height: 30px;
+            background: #222;
+            color: #fff;
+            border: 1px solid #555;
+            margin: 0;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+
+        .control button:hover {
+            background: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="file" id="global-file-input" accept="video/*,image/*" style="display: none;">
+
+    <div class="container vertical">
+        <div class="player" style="flex: 5;">
+            <video loop muted></video>
+            <div class="control">
+                <button class="btn-add" title="Add Player">+</button>
+                <button class="btn-remove" title="Remove Player">-</button>
+                <button class="btn-file" title="Open File">=</button>
+            </div>
+        </div>
+        <div class="player" style="flex: 5;">
+            <video loop muted></video>
+            <div class="control">
+                <button class="btn-add" title="Add Player">+</button>
+                <button class="btn-remove" title="Remove Player">-</button>
+                <button class="btn-file" title="Open File">=</button>
+            </div>
+        </div>
+        <div class="container horizontal" style="flex: 5;">
+            <div class="player" style="flex: 5;">
+                <video loop muted></video>
+                <div class="control">
+                    <button class="btn-add" title="Add Player">+</button>
+                    <button class="btn-remove" title="Remove Player">-</button>
+                    <button class="btn-file" title="Open File">=</button>
+                </div>
+            </div>
+            <div class="player" style="flex: 5;">
+                <video loop muted></video>
+                <div class="control">
+                    <button class="btn-add" title="Add Player">+</button>
+                    <button class="btn-remove" title="Remove Player">-</button>
+                    <button class="btn-file" title="Open File">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const fileInput = document.getElementById('global-file-input');
+        let activePlayerForFile = null;
+        let keyboardTargetPlayer = null; // Tracks the currently controllable player
+
+        // Keyboard Controls Handler
+        window.addEventListener('keydown', (e) => {
+            if (!keyboardTargetPlayer) return;
+
+            const media = keyboardTargetPlayer.querySelector('video, img');
+            const isVideo = media?.tagName === 'VIDEO' && media.src;
+
+            // Helper for seeking video playback safely
+            const seek = (seconds) => {
+                if (isVideo) media.currentTime = Math.max(0, media.currentTime + seconds);
+            };
+
+            // Key map table for clean lookup
+            const actions = {
+                'ArrowUp': () => seek(20),
+                'ArrowDown': () => seek(-20),
+                'ArrowLeft': () => seek(-5),
+                'ArrowRight': () => seek(5),
+
+                '0': () => controlToggle(),
+                '.': () => fullscreenToggle(),
+                'c': () => controlToggle(),
+                'f': () => fullscreenToggle(),
+
+                's': () => triggerFileSelect(keyboardTargetPlayer),
+                'r': () => safeRemovePlayer(keyboardTargetPlayer),
+
+                'a': () => createNewPlayer(keyboardTargetPlayer),
+                'e': () => createNewPlayer(keyboardTargetPlayer, true),
+                'w': () => createNewPlayer(keyboardTargetPlayer, false, true),
+
+                '1': () => adjustFlex(keyboardTargetPlayer, -1),
+                '3': () => adjustFlex(keyboardTargetPlayer, 1),
+
+                '2': () => moveVideoY(media, 2),
+                '8': () => moveVideoY(media, -2),
+                '4': () => moveVideoX(media, -2),
+                '6': () => moveVideoX(media, 2),
+                '5': () => { resetVideoX(media); resetVideoY(media); },
+
+                '7': () => flipVertical(media),
+                '9': () => flipHorizontal(media),
+                '/': () => rotateTransform(media, 90),
+                '*': () => resetRotateAndFlip(media),
+
+                '+': () => adjustVideoHeight(media, 5),
+                '-': () => adjustVideoHeight(media, -5),
+                'Enter': () => media.style.height = '100%',
+
+                'm': () => { if (isVideo) media.muted = !media.muted; },
+                ' ': () => { if (isVideo) media.paused ? media.play() : media.pause(); }
+            };
+
+            actions[e.key]?.();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (!activePlayerForFile || !e.target.files.length) return;
+
+            const file = e.target.files[0];
+            const fileUrl = URL.createObjectURL(file);
+            const isImage = file.type.startsWith('image/');
+
+            // Remove existing media elements within the container
+            const oldVideo = activePlayerForFile.querySelector('video');
+            const oldImg = activePlayerForFile.querySelector('img');
+            if (oldVideo) oldVideo.remove();
+            if (oldImg) oldImg.remove();
+
+            if (isImage) {
+                const img = document.createElement('img');
+                img.src = fileUrl;
+                // Copy existing styles/classes from container if needed
+                activePlayerForFile.appendChild(img);
+            } else {
+                const video = document.createElement('video');
+                video.loop = true;
+                video.muted = true;
+                video.src = fileUrl;
+                activePlayerForFile.appendChild(video);
+                video.play().catch(err => console.log(err));
+            }
+
+            fileInput.value = '';
+            activePlayerForFile = null;
+        });
+
+        // Event delegation inside container
+        document.querySelector('.container').addEventListener('click', (e) => {
+            const player = e.target.closest('.player');
+            if (!player) return;
+
+            // Set current player as the active keyboard target
+            keyboardTargetPlayer = player;
+
+            // Modifier Key Shortcuts (override any child element clicks)
+            if (e.ctrlKey) {
+                e.stopPropagation();
+                triggerFileSelect(player);
+                return;
+            }
+
+            // Standard Button Clicks
+            if (e.target.tagName === 'BUTTON') {
+                e.stopPropagation();
+
+                if (e.target.classList.contains('btn-add')) {
+                    createNewPlayer(player);
+                } else if (e.target.classList.contains('btn-remove')) {
+                    safeRemovePlayer(player);
+                } else if (e.target.classList.contains('btn-file')) {
+                    triggerFileSelect(player);
+                }
+                return;
+            }
+
+            // Default Click on Player container, Video, Image, or non-interactive child elements
+            const media = player.querySelector('video, img');
+
+            if (!media?.src || media.src === window.location.href) {
+                triggerFileSelect(player);
+            }
+        });
+
+
+
+
+
+
+
+
+
+
+        // Universal helper to update or insert a CSS transform function while preserving all existing transforms
+        function setTransformValue(element, fnName, fnValue) {
+            let currentTransform = element.style.transform || '';
+            const regex = new RegExp(`${fnName}\\([^)]+\\)`);
+
+            if (regex.test(currentTransform)) {
+                element.style.transform = currentTransform.replace(regex, `${fnName}(${fnValue})`);
+            } else {
+                element.style.transform = `${currentTransform} ${fnName}(${fnValue})`.trim();
+            }
+        }
+
+        // Helper to ensure default translate(-50%, -50%) is present
+        function ensureDefaultTranslate(element) {
+            if (!element.style.transform || !element.style.transform.includes('translate(')) {
+                element.style.transform = `translate(-50%, -50%) ${element.style.transform || ''}`.trim();
+            }
+        }
+
+        function rotateTransform(media, degreeChange = 90) {
+            // Ensure translate(-50%, -50%) exists without overwriting existing transforms
+            if (!media.style.transform || !media.style.transform.includes('translate(')) {
+                media.style.transform = `translate(-50%, -50%) ${media.style.transform || ''}`.trim();
+            }
+
+            let currentRotation = 0;
+            if (media.style.transform.includes('rotate(')) {
+                const match = media.style.transform.match(/rotate\(([^)]+)deg\)/);
+                if (match) {
+                    currentRotation = parseFloat(match[1]);
+                }
+            }
+
+            // Calculate new rotation clamped strictly to 0, 90, 180, or 270 degrees
+            let rawRotation = currentRotation + degreeChange;
+            let newRotation = ((Math.round(rawRotation / 90) * 90) % 360 + 360) % 360;
+
+            // Update 'rotate' value while preserving translate, scaleX, and scaleY
+            if (/rotate\([^)]+\)/.test(media.style.transform)) {
+                media.style.transform = media.style.transform.replace(/rotate\([^)]+\)/, `rotate(${newRotation}deg)`);
+            } else {
+                media.style.transform = `${media.style.transform} rotate(${newRotation}deg)`.trim();
+            }
+        }
+
+        function flipHorizontal(media) {
+            ensureDefaultTranslate(media);
+            let currentScaleX = 1;
+
+            if (media.style.transform.includes('scaleX(')) {
+                const match = media.style.transform.match(/scaleX\(([^)]+)\)/);
+                if (match) {
+                    currentScaleX = parseFloat(match[1]);
+                }
+            }
+
+            let newScaleX = currentScaleX * -1;
+            setTransformValue(media, 'scaleX', newScaleX);
+        }
+
+        function flipVertical(media) {
+            ensureDefaultTranslate(media);
+            let currentScaleY = 1;
+
+            if (media.style.transform.includes('scaleY(')) {
+                const match = media.style.transform.match(/scaleY\(([^)]+)\)/);
+                if (match) {
+                    currentScaleY = parseFloat(match[1]);
+                }
+            }
+
+            let newScaleY = currentScaleY * -1;
+            setTransformValue(media, 'scaleY', newScaleY);
+        }
+
+        function resetRotateAndFlip(media) {
+            // Reset height and width style adjustments
+            media.style.height = '';
+            media.style.width = '';
+
+            // If no transform string exists, ensure base default translation
+            if (!media.style.transform) {
+                media.style.transform = 'translate(-50%, -50%)';
+                return;
+            }
+
+            // Strip out rotate, scaleX, and scaleY operations
+            let updatedTransform = media.style.transform
+                .replace(/rotate\([^)]+\)/g, '')
+                .replace(/scaleX\([^)]+\)/g, '')
+                .replace(/scaleY\([^)]+\)/g, '')
+                .trim();
+
+            // Ensure translate(-50%, -50%) remains intact
+            if (!updatedTransform.includes('translate(')) {
+                updatedTransform = `translate(-50%, -50%) ${updatedTransform}`.trim();
+            }
+
+            media.style.transform = updatedTransform;
+        }
+
+
+
+
+
+
+        function moveVideoX(media, percentChange) {
+            let currentLeft = 50;
+            if (media.style.left) {
+                currentLeft = parseFloat(media.style.left);
+            }
+            let newLeft = currentLeft + percentChange;
+            media.style.left = `${newLeft}%`;
+        }
+
+        function resetVideoX(media) {
+            media.style.left = '50%';
+        }
+
+        function moveVideoY(media, percentChange) {
+            let currentTop = 50;
+            if (media.style.top) {
+                currentTop = parseFloat(media.style.top);
+            }
+            let newTop = currentTop + percentChange;
+            media.style.top = `${newTop}%`;
+        }
+
+        function resetVideoY(media) {
+            media.style.top = '50%';
+        }
+
+
+
+
+
+
+
+        function adjustVideoHeight(media, percentChange) {
+            let currentHeight = 100;
+            if (media.style.height) {
+                currentHeight = parseFloat(media.style.height);
+            }
+            let newHeight = Math.max(5, currentHeight + percentChange); // Keep it above 5%
+            media.style.height = `${newHeight}%`;
+        }
+
+        // Dynamically applies translate values to match changing top/left percentages
+
+        function adjustFlex(player, amount) {
+            let currentFlex = 2;
+            if (player.style.flex) {
+                currentFlex = parseInt(player.style.flex, 10) || 2;
+            }
+            let newFlex = Math.max(1, currentFlex + amount);
+            player.style.flex = `${newFlex}`;
+        }
+
+
+
+
+
+
+
+        function createNewPlayer(currentElement, isAddAtEndOfContainer = false, isHorizontal = false) {
+            if (!currentElement) {
+                currentElement = document.querySelector('.player');
+            }
+
+            const template = currentElement.cloneNode(true);
+
+            // Remove any existing media (img or video) elements
+            template.querySelectorAll('video, img').forEach(media => media.remove());
+
+            // Create a fresh empty video element
+            const newVideo = document.createElement('video');
+            newVideo.autoplay = true;
+            newVideo.loop = true;
+            newVideo.muted = true;
+            newVideo.playsInline = true;
+
+            // Reset position structures to baseline
+            newVideo.style.top = '50%';
+            newVideo.style.left = '50%';
+            newVideo.style.height = '100%';
+            newVideo.style.transform = 'translate(-50%, -50%)';
+
+
+            template.appendChild(newVideo);
+            template.style.flex = '5';
+            
+            if (isHorizontal) {
+                const newHor = document.createElement('div');
+                newHor.classList.add('container', 'horizontal');
+                newHor.style.flex = '5';
+                newHor.append(template, template.cloneNode(true));
+                const container = document.querySelector('.container');
+                container.appendChild(newHor);
+            } else if (isAddAtEndOfContainer) {
+                const container = currentElement.closest('.container');
+                container.appendChild(template);
+            } else {
+                currentElement.insertAdjacentElement('afterend', template);
+            }
+        }
+
+
+        // Helper to safely remove player if it's not the last remaining one
+        function safeRemovePlayer(targetPlayer) {
+            const totalPlayers = document.querySelectorAll('.player').length;
+
+            if (totalPlayers > 1) {
+                if (keyboardTargetPlayer === targetPlayer) {
+                    keyboardTargetPlayer = null;
+                }
+
+                const parent = targetPlayer.parentElement;
+
+                targetPlayer.remove();
+
+                if (parent && !parent.querySelector('.player')) {
+                    parent.remove();
+                }
+            }
+        }
+
+
+        function controlToggle() {
+            const rootStyle = document.documentElement.style;
+            const currentDisplay = getComputedStyle(document.documentElement).getPropertyValue('--control-display').trim();
+            const newDisplay = currentDisplay === 'block' ? 'none' : 'block';
+
+            rootStyle.setProperty('--control-display', newDisplay);
+            document.querySelectorAll('.control').forEach(ctrl => ctrl.style.display = newDisplay);
+        }
+
+
+        function fullscreenToggle() {
+            const isFullscreen = document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.msFullscreenElement;
+
+            if (!isFullscreen) {
+                const element = document.documentElement;
+                if (element.requestFullscreen) {
+                    element.requestFullscreen();
+                } else if (element.webkitRequestFullscreen) { /* Safari */
+                    element.webkitRequestFullscreen();
+                } else if (element.msRequestFullscreen) { /* IE11 */
+                    element.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) { /* IE11 */
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        function triggerFileSelect(playerDiv) {
+            activePlayerForFile = playerDiv;
+            fileInput.click();
+        }
+    </script>
+</body>
+
+</html>

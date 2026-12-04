@@ -1,0 +1,598 @@
+const IS_ONLINE = !isOffline();
+const PRJ_ROOT = IS_ONLINE ? 'https://thamwtomw.github.io/quanbwa/' : '/';
+
+const AUDIO_PREFIX = PRJ_ROOT + 'asset/0/';
+const AUDIO_FILE_TYPE = '.ogg';
+const ASSET_PREFIX = PRJ_ROOT + 'asset/';
+const ENTRY_PREFIX = PRJ_ROOT + 'entry/';
+const VIDEO_PREFIX = '/asset/video/';
+const VIDEO_FILE_TYPE = '.webm';
+var HIDDEN_AUDIO_PLAYER;
+
+const IS_IOS = isIOS();
+
+/**
+ * 
+ * Helpers
+ * 
+ */
+
+
+
+
+
+function createHiddenElements() {
+    let dictTemplate = '';
+    // Helper function to generate identical synth controller templates
+    if (!isIOS()) {
+        const buildSynthController = (prefix) => `
+        <div class="syn-select" id="${prefix}-syn-select">
+            <select class="form-select" id="${prefix}-synSelect">
+                <option value="">Loading voices...</option>
+            </select>
+            <div>
+                <label for="${prefix}-rate">Rate</label>
+                <input type="range" min="0.5" max="2" value="0.8" step="0.1" id="${prefix}-rate">
+                <div class="rate-value">0.8</div>
+                <div class="clearfix"></div>
+            </div>
+            <div>
+                <label for="${prefix}-pitch">Pitch</label>
+                <input type="range" min="0" max="2" value="1" step="0.1" id="${prefix}-pitch">
+                <div class="pitch-value">1</div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    `;
+
+        dictTemplate = `
+        <div class="dict-details un-active">
+            <div class="dict-header">Synth</div>
+            <div class="dict-content">
+                ${['a', 'b', 'c'].map(buildSynthController).join('')}
+            </div>
+        </div>
+    `;
+        initVoiceSelectors(); // Set up voice loading & cookied preferences
+    }
+
+    document.body.insertAdjacentHTML('beforeend', dictTemplate);
+    HIDDEN_AUDIO_PLAYER = createMediaCaching('audio', 'hidden-audio');
+}
+// Automatically populate the dropdowns with system voices & bind change behaviors
+function initVoiceSelectors() {
+    const prefixes = ['a', 'b', 'c'];
+
+    // 1. Instantly restore saved Rate and Pitch sliders from cookies (before voices are loaded)
+    prefixes.forEach(prefix => {
+        const savedRate = CookieManager.get(`syn_${prefix}_rate`);
+        const savedPitch = CookieManager.get(`syn_${prefix}_pitch`);
+
+        if (savedRate) {
+            const rateInput = document.getElementById(`${prefix}-rate`);
+            if (rateInput) {
+                rateInput.value = savedRate;
+                const valueDisplay = rateInput.nextElementSibling;
+                if (valueDisplay) valueDisplay.textContent = savedRate;
+            }
+        }
+
+        if (savedPitch) {
+            const pitchInput = document.getElementById(`${prefix}-pitch`);
+            if (pitchInput) {
+                pitchInput.value = savedPitch;
+                const valueDisplay = pitchInput.nextElementSibling;
+                if (valueDisplay) valueDisplay.textContent = savedPitch;
+            }
+        }
+    });
+
+    const populateVoices = () => {
+        // Retrieve and filter voices to only include English codes (e.g., en-US, en-GB)
+        const englishVoices = window.speechSynthesis.getVoices().filter(voice =>
+            voice.lang.toLowerCase().startsWith('en-us')
+        );
+
+        prefixes.forEach(prefix => {
+            const select = document.getElementById(`${prefix}-synSelect`);
+            if (!select) return;
+
+            // Find either a previous selection or retrieve the saved voice from cookies
+            const savedVoiceCookie = CookieManager.get(`syn_${prefix}_voice`);
+            const targetSelection = select.value || savedVoiceCookie;
+
+            select.innerHTML = '';
+
+            if (englishVoices.length === 0) {
+                select.innerHTML = '<option value="">No English voices found</option>';
+                return;
+            }
+
+            // Fill select dropdown with English voices
+            englishVoices.forEach(voice => {
+                const option = document.createElement('option');
+                option.value = voice.name;
+                option.textContent = `${voice.name} (${voice.lang})`;
+
+                if (voice.name === targetSelection) {
+                    option.selected = true;
+                }
+                select.appendChild(option);
+            });
+        });
+    };
+
+    // Run population sequence
+    populateVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    // 2. Global event delegation to handle UI changes, update label displays, and save to cookies
+    document.body.addEventListener('input', (e) => {
+        const target = e.target;
+        if (!target) return;
+
+        // Matches 'a-rate', 'b-pitch', etc.
+        const match = target.id.match(/^([abc])-(rate|pitch)$/);
+        if (match) {
+            const [, prefix, setting] = match;
+            const val = target.value;
+
+            // Sync UI text label adjacent to the range slider
+            const valDisplay = target.nextElementSibling;
+            if (valDisplay && valDisplay.classList.contains(`${setting}-value`)) {
+                valDisplay.textContent = val;
+            }
+
+            // Save slider settings to cookie
+            CookieManager.set(`syn_${prefix}_${setting}`, val);
+        }
+    });
+
+    // Handle voice dropdown updates
+    document.body.addEventListener('change', (e) => {
+        const target = e.target;
+        if (!target) return;
+
+        const match = target.id.match(/^([abc])-synSelect$/);
+        if (match) {
+            const prefix = match[1];
+            // Save dropdown voice selections to cookie
+            CookieManager.set(`syn_${prefix}_voice`, target.value);
+        }
+    });
+}
+
+
+
+
+
+
+
+
+
+
+/**
+ * Creates an Audio or Video HTML element with built-in IndexedDB caching.
+ *
+ * @param {'audio'|'video'} type - The media element type ('audio' or 'video').
+ * @param {string} [id=''] - The ID attribute for the element.
+ * @param {string} [className=''] - The class attribute for the element.
+ * @param {string} [src=''] - The initial source URL.
+ * @param {HTMLElement|string} [parentElement=document.body] - Parent element or query selector.
+ * @param {string} [dbName='MediaCacheDB'] - IndexedDB database name.
+ * @param {string} [storeName='mediaBlobs'] - IndexedDB object store name.
+ * @returns {HTMLMediaElement} The created media element extended with loadAndPending and loadAndPlay.
+ */
+function createMediaCaching(
+    type,
+    id = '',
+    className = '',
+    src = '',
+    parentElement = null,
+    dbName = 'MediaCacheDB',
+    storeName = 'mediaBlobs'
+) {
+    if (type !== 'audio' && type !== 'video') {
+        throw new Error("Invalid type parameter. Must be 'audio' or 'video'.");
+    }
+
+    // 1. Create and configure HTML element
+    const mediaElement = document.createElement(type);
+    mediaElement.setAttribute('playsinline', '');
+    mediaElement.setAttribute('webkit-playsinline', '');
+    if (id) mediaElement.id = id;
+    if (className) mediaElement.className = className;
+
+    // 2. Resolve parent element and append
+    const parent = typeof parentElement === 'string'
+        ? document.querySelector(parentElement)
+        : parentElement;
+
+    if (parent) {
+        parent.appendChild(mediaElement);
+    } else {
+        document.body.appendChild(mediaElement);
+    }
+
+    // 3. IndexedDB Helpers
+    const openDB = () => new Promise((resolve, reject) => {
+        const request = indexedDB.open(dbName, 1);
+        request.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(storeName)) {
+                db.createObjectStore(storeName);
+            }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+
+    const getBlob = async (key) => {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readonly');
+            const request = tx.objectStore(storeName).get(key);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    };
+
+    const saveBlob = async (key, blob) => {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const request = tx.objectStore(storeName).put(blob, key);
+            request.onsuccess = () => resolve();
+            request.onerror = () => reject(request.error);
+        });
+    };
+
+    // Internal helper to retrieve cached Blob or download from network
+    const resolveMediaBlobUrl = async (href) => {
+        let blob = await getBlob(href);
+        if (!blob) {
+            const response = await fetch(href);
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            blob = await response.blob();
+            await saveBlob(href, blob);
+        }
+
+        if (mediaElement._currentBlobUrl) {
+            URL.revokeObjectURL(mediaElement._currentBlobUrl);
+        }
+
+        mediaElement._currentBlobUrl = URL.createObjectURL(blob);
+        return mediaElement._currentBlobUrl;
+    };
+
+    // 4. Attach methods to element instance
+
+    /**
+     * Loads the media from cache/network and prepares it without playing.
+     * 
+     * @param {string} href - Target media URL.
+     * @returns {Promise<void>}
+     */
+    mediaElement.loadAndPending = async function (href) {
+        if (!href) return;
+
+        // Skip if already loaded
+        if (this.dataset.originalSrc === href && this.src) return;
+
+        this.pause();
+        this.removeAttribute('src');
+        this.dataset.originalSrc = href;
+
+        try {
+            const blobUrl = await resolveMediaBlobUrl(href);
+            this.src = blobUrl;
+            this.load();
+        } catch (error) {
+            console.error('Failed to load media in loadAndPending:', error);
+            this.src = href;
+            this.load();
+        }
+    };
+
+    /**
+     * Loads the media from cache/network and plays it immediately.
+     * Replays from beginning if the same URL is provided while already loaded.
+     * 
+     * @param {string} href - Target media URL.
+     * @returns {Promise<void>}
+     */
+    mediaElement.loadAndPlay = async function (href) {
+        if (!href) return;
+
+        // Replay if exact same source is requested
+        if (this.dataset.originalSrc === href && this.src) {
+            this.currentTime = 0;
+            return this.play().catch(err => console.error("Playback failed:", err));
+        }
+
+        await this.loadAndPending(href);
+        return this.play().catch(err => console.error("Playback failed:", err));
+    };
+
+    // 5. Load initial src if provided
+    if (src) {
+        mediaElement.loadAndPending(src);
+    }
+
+    return mediaElement;
+}
+
+
+
+
+
+
+
+
+
+
+// --- Helper Functions for Cookie Storage ---
+const CookieManager = {
+    set(name, value, days = 365) {
+        const d = new Date();
+        d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+        document.cookie = `${name}=${encodeURIComponent(value)};expires=${d.toUTCString()};path=/;SameSite=Strict`;
+    },
+    get(name) {
+        const matches = document.cookie.match(new RegExp(`(?:^|; )${name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1')}=([^;]*)`));
+        return matches ? decodeURIComponent(matches[1]) : null;
+    }
+};
+
+
+function makeDraggable(el) {
+    if (isPhone()) return;
+    let isDragging = false;
+    let startX, startY;           // rename for clarity
+    let initialLeft, initialTop;
+
+    el.addEventListener('pointerdown', (e) => {
+        // Only allow main/left-click (button === 0)
+        if (e.button !== 0) return;
+
+        if (e.target.closest('a, button, input, textarea, select')) {
+            return;
+        }
+
+        e.preventDefault(); // ← helps prevent iOS touch weirdness
+
+        startX = e.clientX;
+        startY = e.clientY;
+
+        // Read current position right at pointerdown — this is critical
+        const style = getComputedStyle(el);
+        initialLeft = parseFloat(style.left) || 0;
+        initialTop = parseFloat(style.top) || 0;
+
+        isDragging = true;
+        el.style.userSelect = 'none';
+        el.style.cursor = 'grabbing';
+        // Optional: el.classList.add('dragging'); for visual feedback
+
+        document.addEventListener('pointermove', onMove, { passive: false });
+        document.addEventListener('pointerup', onUp, { passive: false });
+        document.addEventListener('pointercancel', onUp, { passive: false });
+    });
+
+    function onMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+
+        const deltaX = e.clientX - startX;
+        const deltaY = e.clientY - startY;
+
+        const newLeft = initialLeft + deltaX;
+        const newTop = initialTop + deltaY;
+
+        /* el.style.left = `${newLeft}px`;
+        el.style.top = `${newTop}px`; */
+
+        //Optional: simple viewport clamp during drag(uncomment if needed)
+        const rect = el.getBoundingClientRect();
+        const minL = window.scrollX + 7;
+        const minT = window.scrollY + 7;
+        const maxL = window.innerWidth + window.scrollX - rect.width - 7;
+
+        // Clamp Left and Right
+        const clampedLeft = Math.max(minL, Math.min(maxL, newLeft));
+
+        // Clamp Top only (allow moving downward infinitely)
+        const clampedTop = Math.max(minT, newTop);
+
+        el.style.left = `${clampedLeft}px`;
+        el.style.top = `${clampedTop}px`;
+
+    }
+
+    function onUp() {
+        isDragging = false;
+        el.style.userSelect = '';
+        el.style.cursor = '';
+        // el.classList.remove('dragging');
+
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        document.removeEventListener('pointercancel', onUp);
+    }
+}
+
+function isPhone() {
+    return /Mobi|Android|iPhone|iPad|iPod|Windows Phone|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || ('ontouchstart' in window && window.innerWidth <= 1024);
+}
+
+function isIOS() {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    return isIOS;
+}
+
+function isOffline() {
+    const hostname = window.location.hostname;
+
+    // Regular expression matching IPv4 addresses (e.g., 192.168.1.1)
+    const ipv4Regex = /^(\d{1,3}\.){3}\d{1,3}$/;
+
+    // Regular expression matching standard IPv6 addresses (e.g., ::1 or 2001:db8::)
+    const ipv6Regex = /^([0-9a-fA-F]{1,4}:){1,7}[0-9a-fA-F]{1,4}$|^\s*((?=.*::)(?!.*::.*::)([0-9a-fA-F]{1,4}:?){0,7}|([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4})\s*$/;
+
+    return hostname === 'localhost' || ipv4Regex.test(hostname) || ipv6Regex.test(hostname);
+}
+
+
+function ttsSpeak(prefix, textToSpeak) {
+    window.speechSynthesis.cancel(); // Terminate existing speech
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+
+    const voiceSelect = document.getElementById(`${prefix}-synSelect`);
+    const rateInput = document.getElementById(`${prefix}-rate`);
+    const pitchInput = document.getElementById(`${prefix}-pitch`);
+
+    // Find and bind selected Voice object
+    if (voiceSelect?.value) {
+        const selectedVoice = window.speechSynthesis.getVoices().find(
+            v => v.name === voiceSelect.value
+        );
+        if (selectedVoice) utterance.voice = selectedVoice;
+    }
+
+    // Bind speed (Rate) and Pitch
+    if (rateInput) utterance.rate = parseFloat(rateInput.value) || 1.0;
+    if (pitchInput) utterance.pitch = parseFloat(pitchInput.value) || 1.0;
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function accentText(text) {
+    return `${text}? ${text}! ${text}, ${text}.`
+}
+
+function googleTTSLink(word) {
+    const encodedWord = encodeURIComponent(word);
+    return `google-tts://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodedWord}`;
+}
+
+function ttsLink(prefix, word) {
+    const encodedWord = encodeURIComponent(word);
+    return `${prefix}-tts://${encodedWord}`;
+}
+
+function iosShareTTS(shortcutName, word) {
+    const encodedShortcutName = encodeURIComponent(shortcutName);
+    const encodedWord = encodeURIComponent(word);
+    return `shortcuts://run-shortcut?name=${encodedShortcutName}&input=${encodedWord}&silent=1`;
+}
+
+
+function removeElementByClass(className) {
+    const element = document.querySelector(`.${className}`);
+    if (element) {
+        element.remove();
+    }
+}
+
+
+function shuffleArray(array) {
+    // Clone to avoid mutating original array (optional)
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        // Swap elements at index i and index j
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
+
+function IPAtoNOAD(ipaString) {
+    if (ipaString === null || ipaString === undefined) return '';
+
+    // Fix: Normalize regular colons ':' to IPA length marks 'ː' 
+    // so they match your translationMap perfectly.
+    let normalizedIpa = ipaString.replace(/:/g, 'ː');
+
+    const translationMap = [
+        { ipa: "aɪər", noad: "ī(ə)r" },
+        { ipa: "ɛər", noad: "er" },
+        { ipa: "ɑːr", noad: "är" },
+        { ipa: "ɪər", noad: "ir" },
+        { ipa: "ɔːr", noad: "ôr" },
+        { ipa: "ʊər", noad: "o͝or" },
+        { ipa: "ɜːr", noad: "ər" },
+        { ipa: "juː", noad: "yo͞o" },
+        { ipa: "ɑ̃ː", noad: "än" },
+
+
+
+        { ipa: "ɜː", noad: "ər" },
+        { ipa: "ɪə", noad: "ir" },
+        { ipa: "əʊ", noad: "ō" },
+        { ipa: "ʊə", noad: "o͝or" },
+        { ipa: "ɛə", noad: "er" },
+        { ipa: "eə", noad: "er" },
+
+
+
+        { ipa: "tʃ", noad: "ᴄʜ" },
+        { ipa: "dʒ", noad: "j" },
+        { ipa: "eɪ", noad: "ā" },
+        { ipa: "ɑː", noad: "ä" },
+        { ipa: "ɑ̃", noad: "ä" },
+        { ipa: "t̬", noad: "d" },
+        { ipa: "iː", noad: "ē" },
+        { ipa: "i", noad: "ē" },
+        { ipa: "aɪ", noad: "ī" },
+        { ipa: "oʊ", noad: "ō" },
+        { ipa: "ɔː", noad: "ô" },
+        { ipa: "ɔɪ", noad: "oi" },
+        { ipa: "uː", noad: "o͞o" },
+        { ipa: "u", noad: "o͞o" },
+        { ipa: "aʊ", noad: "ou" },
+        { ipa: "hw", noad: "hw" },
+        { ipa: "ʃ", noad: "ꜱʜ" },
+        { ipa: "ʒ", noad: "ᴢʜ" },
+        { ipa: "θ", noad: "ᴛʜ" },
+        { ipa: "ð", noad: "ᴛ͟ʜ" },
+        { ipa: "ŋ", noad: "ɴɢ" },
+        { ipa: "j", noad: "y" },
+        { ipa: "æ", noad: "a" },
+        { ipa: "ɑ", noad: "ä" },
+        { ipa: "ɛ", noad: "e" },
+        { ipa: "ɪ", i: "i", noad: "i" },
+        { ipa: "ɒ", noad: "ä" },
+        { ipa: "ɔ", noad: "ô" },
+        { ipa: "ʊ", noad: "o͝o" },
+        { ipa: "ʌ", noad: "ə" },
+        { ipa: "ə", noad: "ə" },
+        { ipa: "x", noad: "ᴋʜ" },
+        { ipa: "ɡ", noad: "g" }
+    ];
+
+    let result = '';
+    let i = 0;
+
+    while (i < normalizedIpa.length) {
+        let matched = false;
+
+        for (const { ipa, noad } of translationMap) {
+            if (normalizedIpa.startsWith(ipa, i)) {
+                result += noad;
+                i += ipa.length;
+                matched = true;
+                break;
+            }
+        }
+
+        if (!matched) {
+            result += normalizedIpa[i];
+            i++;
+        }
+    }
+
+    return result;
+}

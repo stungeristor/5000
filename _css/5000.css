@@ -1,0 +1,571 @@
+*::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(120, 120, 120, 0.7);
+    border-radius: 3px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+img,
+summary,
+button,
+.dict-header,
+.post-nav-container,
+a[href$=".mp3"],
+a[href$=".ogg"] {
+    -webkit-user-select: none;
+    /* Safari */
+    -ms-user-select: none;
+    /* IE 10 and 11 */
+    user-select: none;
+    /* Standard syntax */
+}
+
+
+html {
+    font-size: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+body {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 770px;
+    min-height: 100%;
+    padding: 5px;
+    background-color: #eee;
+}
+
+.dict-details {
+    width: 100%;
+    padding: 0;
+    margin: 0.5rem auto;
+    border-radius: 5px;
+}
+
+.dict-details .dict-header {
+    font-weight: bold;
+    font-size: 0.75rem;
+    background: #ddd;
+    margin: 0.5rem auto;
+    padding: 0.25rem;
+    color: #000;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.dict-details .dict-header::before,
+.topic-details .topic-header span::before {
+    content: "\a0▾";
+    margin-right: 0.5rem;
+}
+
+.dict-details.un-active .dict-header::before,
+.topic-details.un-active .topic-header span::before {
+    content: "\a0▸";
+}
+
+.topic-details.un-active .topic-header {
+    border: 0;
+}
+
+.dict-details.un-active> :not(.dict-header),
+.topic-details.un-active> :not(.topic-header) {
+    display: none;
+}
+
+
+
+/* Synthesis */
+.syn-select {
+    max-width: 700px;
+    padding: 15px;
+    margin: 5px auto;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Dropdown select menu */
+.form-select {
+    width: 100%;
+    padding: 8px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Row wrappers for range sliders */
+.syn-select>div {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Row labels */
+.syn-select label {
+    width: 60px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Range input sliders */
+.syn-select input[type="range"] {
+    flex-grow: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #dee2e6;
+    outline: none;
+    accent-color: #0d6efd;
+    /* Changes slider color in modern browsers */
+}
+
+/* Numeric value readouts */
+.rate-value,
+.pitch-value {
+    width: 35px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #0d6efd;
+    text-align: right;
+}
+
+/* Clearfix fallback for floated elements if used */
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+
+/* Audio */
+
+#hidden-audio {
+    display: none;
+}
+
+
+
+
+.define-selection-btn,
+.tts-selection-btn {
+    position: absolute;
+    display: none;
+    margin: 0;
+    z-index: 9999;
+    width: 32px;
+    height: 32px;
+    background-color: #333;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+    align-items: center;
+    justify-content: center;
+
+    transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete;
+    opacity: 0;
+    transform: translateY(5px);
+}
+
+.define-selection-btn[style*="display: flex"],
+.tts-selection-btn[style*="display: flex"] {
+    opacity: 1;
+    transform: translateY(0);
+
+    @starting-style {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+}
+
+.define-selection-btn::before,
+.tts-selection-btn::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.define-selection-btn:hover,
+.tts-selection-btn:hover {
+    background-color: #777;
+}
+
+.define-selection-btn::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z' /%3E%3C/svg%3E");
+}
+
+.tts-selection-btn::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M15.75 5.25v13.5m-7.5-3H3.75a.75.75 0 01-.75-.75V9a.75.75 0 01.75-.75h4.5l5.25-4.5V20.25l-5.25-4.5z' /%3E%3C/svg%3E")
+}
+
+
+.define-popup {
+    position: absolute;
+    z-index: 9998;
+    box-sizing: border-box;
+
+    width: calc(100vw - 14px);
+    max-width: 700px;
+    height: 95vh;
+    max-height: 900px;
+
+    overflow-y: auto;
+
+    background-color: #aaa;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    padding: 30px 0 0 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    transform: none !important;
+
+    cursor: default;
+    user-select: text;
+    -webkit-user-select: text;
+    -ms-user-select: text;
+    -webkit-user-drag: none;
+    -webkit-user-drag: none;
+}
+
+
+.close-popup {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-popup::before {
+    content: "×";
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    color: #777;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.close-popup:hover::before {
+    color: #ff4d4d;
+}
+
+
+.define-popup iframe {
+    display: none;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    border: none;
+    background: #eee;
+}
+
+.define-popup .fetch-word-html {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    margin: 0;
+    background: #eee;
+}
+
+.query-popup-btn {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    background-color: #777;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px;
+    transition: background-color 0.2s;
+    z-index: 9998;
+}
+
+.query-popup-btn:hover {
+    background-color: #555;
+}
+
+/* Search input at top-left */
+.query-popup-input {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 24px;
+    padding: 0 5px;
+    font-size: 16px;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    outline: none;
+    box-sizing: border-box;
+    background: #aaa;
+    z-index: 9998;
+}
+
+.query-popup-input:focus {
+    background-color: #ccc;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+
+.dict-content>.top-g,
+.topic-details>.top-g {
+    margin: 0;
+    padding: 0;
+}
+
+.dict-content>.top-g>li[data-hw],
+.topic-details>.top-g>li[data-hw] {
+    padding: 0.25rem;
+    list-style-type: none;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.dict-content>.top-g>li[data-hw] .word-text,
+.topic-details>.top-g>li[data-hw] .word-text {
+    font-size: 2rem;
+}
+
+.dict-content>.top-g>li[data-hw] .pos,
+.topic-details>.top-g>li[data-hw] .pos {
+    font-size: 1rem;
+}
+
+.dict-content>.top-g>li[data-hw]:nth-child(even),
+.topic-details>.top-g>li[data-hw]:nth-child(even) {
+    background-color: #eee;
+}
+
+.dict-content>.top-g>li[data-hw]:hover,
+.topic-details>.top-g>li[data-hw]:hover {
+    border-color: #ff4d4d;
+    border-radius: 3px;
+}
+
+.dict-content>.top-g>li[data-hw]>*,
+.topic-details>.top-g>li[data-hw]>* {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-content: center;
+}
+
+.topic-details .sound.audio_play_button.pron-uk.icon-audio,
+.topic-details .sound.audio_play_button.pron-us.icon-audio,
+.topic-details .sound.audio_play_button.define-word {
+    height: 2.5rem;
+    width: 2.5rem;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: left top !important;
+    background-size: 80%;
+    vertical-align: -6px;
+    margin-bottom: -8px;
+    font-size: unset;
+}
+
+.pron-google-tts {
+    filter: hue-rotate(120deg);
+}
+
+.pron-a-tts {
+    filter: hue-rotate(275deg);
+}
+
+.pron-b-tts {
+    filter: hue-rotate(310deg);
+}
+
+.define-word {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='grey'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z' /%3E%3C/svg%3E");
+}
+
+/* .oald-define {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+} */
+
+.topic-details {
+    width: 100%;
+    height: auto;
+    margin: 0.5rem auto;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    background-color: #fcfcfc;
+    position: relative;
+}
+
+
+.topic-header {
+    padding: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #bbb;
+    border-radius: 5px 5px 0 0;
+    position: -webkit-sticky;
+    /* For older Safari support */
+    position: sticky;
+    top: 0;
+    top: 0;
+    z-index: 100;
+    background-color: #fff;
+}
+
+
+.topic-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.symbols a .icon,
+.symbols>.icon {
+    display: inline-block;
+    background-repeat: no-repeat;
+    line-height: 1.5rem;
+    min-width: 3rem;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.hidden-topicwords-btn,
+.shuffle-topics-btn {
+    width: 24px;
+    height: 24px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.shuffle-topics-btn {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3h5v5M4 20l7.1-7.1M21 3L14 10M16 21h5v-5M4 4l17 17'/%3E%3C/svg%3E");
+}
+
+.hidden-topicwords-btn {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.hidden-topicwords .hidden-topicwords-btn {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.578 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.444-5.104'/%3E%3Cline x1='2' x2='22' y1='2' y2='22'/%3E%3C/svg%3E");
+}
+
+.hidden-topicwords .word-text,
+.hidden-topicwords .word-text-hyphen,
+.hidden-topicwords .phon {
+    opacity: 0;
+}
+
+.hidden-topicwords .word-text.re-activate,
+.hidden-topicwords .word-text-hyphen.re-activate,
+.hidden-topicwords .phon.re-activate {
+    opacity: 1;
+}
+
+.show-define .entry-define {
+    z-index: unset;
+    width: 100%;
+    height: auto;
+    border-top: 1px solid #bbb;
+    margin-top: 0.25em;
+    padding-top: 0.5em;
+}
+
+.entry-define {
+    z-index: -1;
+    height: 0;
+    overflow: hidden;
+}
+
+.show-define .oald {
+    width: 100%;
+    max-width: 770px;
+    margin: 0 auto;
+    padding: 0.25em;
+}
+
+
+
+
+
+
+
+
+
+/* Container positioning context */
+li.word-info {
+    position: relative;
+}
+
+/* Base bookmark button style */
+li.word-info .bookmark-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 42px;
+    background-color: #404244;
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    z-index: 10;
+
+    /* Scaled down to 80% size */
+    clip-path: polygon(20% 0, 80% 0, 80% 60%, 50% 48%, 20% 60%);
+}
+
+/* Active bookmark state */
+li.word-info .bookmark-btn.is-active {
+    background-color: #886425;
+}

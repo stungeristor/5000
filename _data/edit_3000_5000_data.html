@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit sounds_data.json</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90vh;
+            resize: none;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        #check {
+            margin-top: 15px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <button onclick="processJSON()">Process & Edit sounds_data.json</button>
+    <textarea placeholder="JSON sounds_data..." id="jsonOutput"></textarea>
+    <div id="check"></div>
+
+    <script>
+        async function processJSON() {
+            try {
+                const res3000 = await fetch('oxford-3000.json');
+                const res5000 = await fetch('oxford-5000.json');
+                let data3000 = await res3000.json();
+                let data5000 = await res5000.json();
+
+                // 1. Gộp hai mảng lại làm một
+                let combinedData = [...data3000, ...data5000];
+
+                // Tạo object để đếm số lượng theo độ dài của "level"
+                const levelLengthCounts = {};
+
+                // 2. Duyệt qua từng item để xóa wordId và đếm độ dài level
+                let dataOutline = [];
+                const groupMap = {};
+
+                // 1. Phân nhóm và xử lý dữ liệu
+                combinedData.forEach(item => {
+                    if (item.level && Array.isArray(item.level) && item.level.length > 0) {
+                        const levelGroup = item.level[0]; // Chỉ lấy level[0] để phân nhóm
+                        const len = item.level.length;
+
+                        // Định nghĩa đối tượng mới (Xóa wordId và level)
+                        const { wordId, level, ...cleanedItem } = item;
+
+                        // Nếu level.length > 1, thu thập thông tin cho dataOutline
+                        if (len > 1) {
+                            dataOutline.push({
+                                word: cleanedItem.name || '',
+                                lvl: levelGroup,
+                                len: len
+                            });
+                        }
+
+                        // Khởi tạo nhóm nếu chưa tồn tại
+                        if (!groupMap[levelGroup]) {
+                            groupMap[levelGroup] = [];
+                        }
+                        groupMap[levelGroup].push(cleanedItem);
+                    }
+                });
+
+                // 2. Chuyển đổi map thành mảng newData và thêm key len
+                let newData = Object.keys(groupMap).map(lvl => {
+                    const items = groupMap[lvl];
+
+                    // Sắp xếp "item" trong từng "lvl" theo độ dài của pronunciation
+                    items.sort((a, b) => {
+                        const lenA = a.pronunciation ? a.pronunciation.length : 0;
+                        const lenB = b.pronunciation ? b.pronunciation.length : 0;
+                        return lenA - lenB;
+                    });
+
+                    return {
+                        lvl: lvl,
+                        len: items.length,
+                        item: items
+                    };
+                });
+
+                // 3. Sắp xếp newData theo giá trị của "lvl" (ví dụ: a1, a2, b1...)
+                newData.sort((a, b) => a.lvl.localeCompare(b.lvl));
+
+                // Hiển thị kết quả JSON đã xử lý
+                document.getElementById('jsonOutput').value = JSON.stringify(newData, null, 2);
+
+                // 3. Tạo chuỗi hiển thị thống kê số lượng độ dài level
+                let statsHTML = '<ul>';
+                newData.forEach(item => {
+                    statsHTML += `<li>Level length ${item.len}: <strong>${item.lvl}</strong> objects</li>`;
+                })
+
+                statsHTML += '</ul>';
+
+                document.getElementById('check').innerHTML = `
+            <p style="color:green;">✅ Processing completed successfully!</p>
+            <h3>Thống kê độ dài Level:</h3>
+            ${statsHTML}
+        `;
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('check').innerHTML = `<p style="color:red;">Error: ${err.message}</p>`;
+            }
+        }
+
+        function IPAtoNOAD(ipaString) {
+            // Ordered strictly from longest/most specific to shortest string length 
+            // to ensure multi-character symbols are processed first.
+            const translationMap = [
+                // --- 4-character clusters ---
+                { ipa: "aɪər", noad: "ī(ə)r" },
+
+                // --- 3-character clusters ---
+                { ipa: "ɛər", noad: "er" },
+                { ipa: "ɑːr", noad: "är" },
+                { ipa: "ɪər", noad: "ir" },
+                { ipa: "ɔːr", noad: "ôr" },
+                { ipa: "ʊər", noad: "o͝or" },
+                { ipa: "ɜːr", noad: "ər" },
+                { ipa: "juː", noad: "yo͞o" },
+
+                // --- 2-character clusters ---
+                { ipa: "tʃ", noad: "ᴄʜ" },
+                { ipa: "dʒ", noad: "j" },
+                { ipa: "eɪ", noad: "ā" },
+                { ipa: "ɑː", noad: "ä" },
+                { ipa: "iː", noad: "ē" },
+                { ipa: "aɪ", noad: "ī" },
+                { ipa: "oʊ", noad: "ō" },
+                { ipa: "ɔː", noad: "ô" },
+                { ipa: "ɔɪ", noad: "oi" },
+                { ipa: "uː", noad: "o͞o" },
+                { ipa: "aʊ", noad: "ow" },
+                { ipa: "ər", noad: "ər" },
+                { ipa: "hw", noad: "hw" },
+
+                // --- Single characters ---
+                { ipa: "ʃ", noad: "ꜱʜ" },
+                { ipa: "ʒ", noad: "ᴢʜ" },
+                { ipa: "θ", noad: "ᴛʜ" },
+                { ipa: "ð", noad: "ᴛ͟ʜ" },
+                { ipa: "ŋ", noad: "ɴɢ" },
+                { ipa: "j", noad: "y" },
+                { ipa: "æ", noad: "a" },
+                { ipa: "ɑ", noad: "ä" },
+                { ipa: "ɛ", noad: "e" },
+                { ipa: "ɪ", noad: "i" },
+                { ipa: "ɒ", noad: "ä" },
+                { ipa: "ɔ", noad: "ô" },
+                { ipa: "ʊ", noad: "o͝o" },
+                { ipa: "ʌ", noad: "ə" },
+                { ipa: "ə", noad: "ə" },
+                { ipa: "x", noad: "ᴋʜ" },
+                { ipa: "ɡ", noad: "g" }  // normalizes script ɡ
+            ];
+
+            let result = ipaString;
+
+            translationMap.forEach(({ ipa, noad }) => {
+                // Safely escape characters for RegExp execution
+                const escapedIpa = ipa.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+                const regex = new RegExp(escapedIpa, 'g');
+                result = result.replace(regex, noad);
+            });
+
+            return result;
+        }
+
+    </script>
+</body>
+
+</html>

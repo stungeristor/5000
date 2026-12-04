@@ -1,0 +1,241 @@
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=contain, minimal-ui">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="ico/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="ico/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+  <link rel="manifest" href="ico/site.webmanifest">
+
+  <!-- Mobie webapp -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="RP vs GAm">
+  <meta name="theme-color" content="#000">
+
+  <title>RP vs GAm (NOAD)</title>
+  <link rel="stylesheet" href="_css/root.css">
+  <link rel="stylesheet" href="_css/english_phoneme.css">
+  <script src="/_js/helpers.js"></script>
+  <script type="module" src="_js/english_phoneme.js"></script>
+
+  <link rel="stylesheet" href="_css/menu.css">
+  <script type="module" src="_js/menu.js"></script>
+
+</head>
+
+<body>
+  <div class="container">
+    <div id="english-phoneme-table" class="table-container">
+
+      <!-- Consonants -->
+      <div class="content active" id="consonant-container">
+        <p class="data-tittle"><span>Consonants</span></p>
+        <div id="consonant-content"></div>
+      </div>
+
+      <!-- Vowels -->
+      <div class="content active" id="vowel-container">
+        <div class="content" id="vowel-mono-container">
+          <p class="data-tittle"><span>Monophthongs</span></p>
+          <div id="vowel-mono-content"></div>
+        </div>
+
+        <div class="content" id="vowel-dip-container">
+          <p class="data-tittle"><span>Diphthongs</span></p>
+          <div id="vowel-dip-content"></div>
+        </div>
+      </div>
+
+
+      <!-- Random IPA -->
+      <div class="content" id="random-ipa-consonant-container">
+        <p class="data-tittle"><span>IPA Consonants</span></p>
+        <div id="random-ipa-consonant-content"></div>
+      </div>
+      <div class="content" id="random-ipa-vowel-container">
+        <p class="data-tittle"><span>IPA Vowels</span></p>
+        <div id="random-ipa-vowel-content"></div>
+      </div>
+
+      <!-- Random NOAD -->
+      <div class="content" id="random-noad-consonant-container">
+        <p class="data-tittle"><span>NOAD Consonants</span></p>
+        <div id="random-noad-consonant-content"></div>
+      </div>
+      <div class="content" id="random-noad-vowel-container">
+        <p class="data-tittle"><span>NOAD Vowels</span></p>
+        <div id="random-noad-vowel-content"></div>
+      </div>
+
+      <!-- Checkboxs -->
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="quickplayCheckbox" checked required>
+          Quickplay
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="randomIPACheckbox" required>
+          Random IPA
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="randomNOADCheckbox" required>
+          Random NOAD
+        </label>
+      </div>
+    </div>
+
+
+
+    <!-- Player -->
+    <div id="phoneme-quick-player" class="active phoneme-player">
+      <p></p>
+    </div>
+
+
+    <div class="monophthong-chart-container">
+      <!-- RP English -->
+      <div class="chart-wrapper">
+        <h3>RP</h3>
+        <div class="ipa-container">
+          <svg viewBox="0 0 1000 748" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="var(--border-color-base)" stroke-width="1" fill="none" stroke-linejoin="round"
+              stroke-linecap="round">
+              <polygon points="34,34 964,34 964,724 500,724" />
+              <line x1="193" y1="272" x2="964" y2="272" />
+              <line x1="352" y1="510" x2="964" y2="510" />
+              <line x1="499" y1="34" x2="732" y2="724" />
+            </g>
+            <g fill="var(--color-base)">
+              <circle cx="88" cy="61" r="19" />
+              <circle cx="351" cy="161" r="19" />
+              <circle cx="825" cy="61" r="19" />
+              <circle cx="730" cy="184" r="19" />
+              <circle cx="934" cy="323" r="19" />
+              <circle cx="617" cy="388" r="19" />
+              <circle cx="300" cy="422" r="19" />
+              <circle cx="681" cy="590" r="19" />
+              <circle cx="452" cy="633" r="19" />
+              <circle cx="943" cy="643" r="19" />
+              <circle cx="890" cy="695" r="19" />
+            </g>
+          </svg>
+
+          <span class="ipa-symbol" style="top: 8%; left: 14%;">iː</span>
+          <span class="ipa-symbol" style="top: 21%; left: 31%;">ɪ</span>
+          <span class="ipa-symbol" style="top: 8%; left: 87.8%;">uː</span>
+          <span class="ipa-symbol" style="top: 24%; left: 77.0%;">ʊ</span>
+          <span class="ipa-symbol" style="top: 42.6%; left: 89%;">ɔː</span>
+          <span class="ipa-symbol" style="top: 51.5%; left: 55.5%;">ə,ɜː</span>
+          <span class="ipa-symbol" style="top: 51.5%; left: 65.7%;">ə</span>
+          <span class="ipa-symbol" style="top: 56%; left: 34.8%;">e</span>
+          <span class="ipa-symbol" style="top: 78.5%; left: 64.2%;">ʌ</span>
+          <span class="ipa-symbol" style="top: 84%; left: 50%;">æ</span>
+          <span class="ipa-symbol" style="top: 85.5%; left: 90.2%;">ɒ</span>
+          <span class="ipa-symbol" style="top: 92.5%; left: 84.5%;">ɑː</span>
+        </div>
+      </div>
+
+
+      <!-- General American -->
+      <div class="chart-wrapper">
+        <h3>GAm</h3>
+        <div class="ipa-container">
+          <svg viewBox="0 0 1000 748" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="var(--border-color-base)" stroke-width="1" fill="none" stroke-linejoin="round"
+              stroke-linecap="round">
+              <polygon points="34,34 964,34 964,724 500,724" />
+              <line x1="193" y1="272" x2="964" y2="272" />
+              <line x1="352" y1="510" x2="964" y2="510" />
+              <line x1="499" y1="34" x2="732" y2="724" />
+            </g>
+            <g fill="var(--color-base)">
+              <circle cx="84" cy="62" r="20" />
+              <circle cx="324" cy="214" r="20" />
+              <circle cx="865" cy="62" r="20" />
+              <circle cx="779" cy="197" r="20" />
+              <circle cx="253" cy="316" r="20" />
+              <circle cx="618" cy="384" r="20" />
+              <circle cx="904" cy="374" r="20" />
+              <circle cx="365" cy="471" r="20" />
+              <circle cx="443" cy="605" r="20" />
+              <circle cx="727" cy="572" r="20" />
+              <circle cx="937" cy="536" r="20" />
+              <circle cx="738" cy="703" r="20" />
+            </g>
+          </svg>
+
+          <span class="ipa-symbol" style="top: 9%; left: 15.4%;">i⟨ē⟩</span>
+          <span class="ipa-symbol" style="top: 28.5%; left: 25.6%;">ɪ⟨i⟩</span>
+          <span class="ipa-symbol" style="top: 9%; left: 77.2%;">u⟨o͞o⟩</span>
+          <span class="ipa-symbol" style="top: 26.0%; left: 88.6%;">ʊ⟨o͝o⟩</span>
+          <span class="ipa-symbol" style="top: 42%; left: 33%;">e⟨ā⟩</span>
+          <span class="ipa-symbol" style="top: 51.5%; left: 53.5%;">ɜ⟨ər⟩</span>
+          <span class="ipa-symbol" style="top: 51.5%; left: 65.7%;">ə</span>
+          <span class="ipa-symbol" style="top: 50%; left: 82.4%;">o⟨ō⟩</span>
+          <span class="ipa-symbol" style="top: 62.5%; left: 44.4%;">ɛ⟨e⟩</span>
+          <span class="ipa-symbol" style="top: 80.5%; left: 53.2%;">æ⟨a⟩</span>
+          <span class="ipa-symbol" style="top: 76%; left: 80.3%;">ʌ⟨ə⟩</span>
+          <span class="ipa-symbol" style="top: 79%; left: 91%;">ɔ⟨ô⟩</span>
+          <span class="ipa-symbol" style="top: 92%; left: 66.0%;">ɑ⟨ä⟩</span>
+        </div>
+      </div>
+
+
+      <!-- Hanoi Vietnamese -->
+      <div class="chart-wrapper">
+        <h3>HnV</h3>
+        <div class="ipa-container">
+          <svg viewBox="0 0 1000 748" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="var(--border-color-base)" stroke-width="1" fill="none" stroke-linejoin="round"
+              stroke-linecap="round">
+              <polygon points="34,34 964,34 964,724 500,724" />
+              <line x1="193" y1="272" x2="964" y2="272" />
+              <line x1="352" y1="510" x2="964" y2="510" />
+              <line x1="499" y1="34" x2="732" y2="724" />
+            </g>
+            <g fill="var(--color-base)">
+              <circle cx="34" cy="34" r="19" />
+              <circle cx="964" cy="34" r="19" />
+              <circle cx="854" cy="34" r="19" />
+              <circle cx="193" cy="272" r="19" />
+              <circle cx="964" cy="272" r="19" />
+              <circle cx="854" cy="355" r="19" />
+              <circle cx="854" cy="555" r="19" />
+              <circle cx="352" cy="510" r="19" />
+              <circle cx="964" cy="510" r="19" />
+              <circle cx="695" cy="612" r="19" />
+              <circle cx="500" cy="722" r="19" />
+            </g>
+          </svg>
+
+          <span class="ipa-symbol" style="top: 10.5%; left: 12.5%;">i⟨i⟩</span>
+          <span class="ipa-symbol" style="top: 10.5%; left: 90.2%;">u⟨u⟩</span>
+          <span class="ipa-symbol" style="top: 10.5%; left: 76.5%;">ɯ⟨ư⟩</span>
+          <span class="ipa-symbol" style="top: 31.0%; left: 25.5%;">e⟨ê⟩</span>
+          <span class="ipa-symbol" style="top: 31.0%; left: 90.2%;">o⟨ô⟩</span>
+          <span class="ipa-symbol" style="top: 47%; left: 77.5%;">ɤ⟨ơ⟩</span>
+          <span class="ipa-symbol" style="top: 73.5%; left: 77.5%;">ʌ⟨â⟩</span>
+          <span class="ipa-symbol" style="top: 62.5%; left: 39.5%;">ɛ⟨e⟩</span>
+          <span class="ipa-symbol" style="top: 62.5%; left: 90.2%;">ɔ⟨o⟩</span>
+          <span class="ipa-symbol" style="top: 91.5%; left: 56.5%;">a⟨a⟩</span>
+          <span class="ipa-symbol" style="top: 81.5%; left: 61.5%;">ɐ⟨ă⟩</span>
+        </div>
+      </div>
+
+
+
+    </div>
+
+
+  </div>
+
+</body>
+
+</html>
