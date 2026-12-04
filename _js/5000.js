@@ -82,7 +82,7 @@ window.addEventListener('error', function (e) {
     target.dataset.fallbackAttempted = "true";
 
     const appendIndexToPath = (originalPath) => {
-        if (originalPath.includes('/asset/')) {
+        if (originalPath.includes('asset/')) {
             return originalPath;
         }
         return `${ASSET_PREFIX}${dictIndex}/${originalPath}`;
@@ -165,7 +165,7 @@ function processDictDetail(dictDetail) {
 }
 function prependAssetPath(element, attribute, dictIndex) {
     const currentValue = element.getAttribute(attribute);
-    if (currentValue && !currentValue.includes('/asset/')) {
+    if (currentValue && !currentValue.includes('asset/')) {
         element.setAttribute(attribute, `${ASSET_PREFIX}${dictIndex}/${currentValue}`);
     }
 }
@@ -833,11 +833,11 @@ function handleLinkClick(e) {
 
 
     // Handle Audio links
-    if (rawSrc.startsWith('sound://') || rawSrc.includes('/asset/')) {
+    if (rawSrc.startsWith('sound://') || rawSrc.includes('asset/')) {
         e.preventDefault();
 
         const dictIndex = aTag.closest('.dict-details')?.getAttribute('dict-index') || '';
-        const newSrc = rawSrc.replace('sound://', `/asset/${dictIndex}/`);
+        const newSrc = rawSrc.replace('sound://', `asset/${dictIndex}/`);
         HIDDEN_AUDIO_PLAYER.loadAndPlay(newSrc);
 
         return true;
