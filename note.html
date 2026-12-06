@@ -429,29 +429,18 @@
     <script>
         const dailyContainer = document.querySelector("#daily");
         const DB_NAME = "AppDatabase";
-        const DB_VERSION = 5; // Incremented version for schema consistency
+        const DB_VERSION = 5;
         const STORE_SECTIONS = "ForAfricaTable";
         const STORE_APP_STATE = "AppState";
         const FIRST_ROWTINE_TABLE = "FirstRowtineTable";
         const SECOND_ROWTINE_TABLE = "SecondRowtineTable";
 
         let db = null;
+        let isEditingTitle = false;
 
-        // Default configurations
-        const FirstRowtineDefaults = [
-            /* { index: 0, key: "A_TRI", warnDays: 26, dangerDays: 28, value: new Date().toISOString(), isReset: true },
-            { index: 1, key: "H_TRI", warnDays: 26, dangerDays: 28, value: new Date().toISOString(), isReset: true },
-            { index: 2, key: "T_CU", warnDays: 26, dangerDays: 27, value: new Date().toISOString(), isReset: true },
-            { index: 3, key: "D_CU", warnDays: 8, dangerDays: 9, value: new Date().toISOString(), isReset: true } */
-        ];
+        const FirstRowtineDefaults = [];
+        const SecondRowtineDefaults = [];
 
-        const SecondRowtineDefaults = [
-            /* { index: 0, key: "EXE", warnDays: [0, 4] },
-            { index: 1, key: "BUT", warnDays: [2, 6] },
-            { index: 2, key: "SHAKE", warnDays: [0, 2, 4] } */
-        ];
-
-        // --- Date Helpers ---
         function getStartOfWeekSunday(date) {
             const d = new Date(date);
             const day = d.getDay();
@@ -469,7 +458,30 @@
             return Math.floor(diffTime / (1000 * 60 * 60 * 24));
         }
 
-        // --- IndexedDB Setup ---
+        function getButtonTitleText(btn) {
+            const textNodes = Array.from(btn.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
+            if (textNodes.length > 0) {
+                return textNodes.map(n => n.nodeValue).join("").trim();
+            }
+            const delBtn = btn.querySelector(".del-collapsible");
+            if (!delBtn) return btn.textContent.trim();
+            const clone = btn.cloneNode(true);
+            clone.querySelector(".del-collapsible")?.remove();
+            return clone.textContent.trim();
+        }
+
+        function setButtonTitleText(btn, newTitle) {
+            const textNodes = Array.from(btn.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
+            if (textNodes.length > 0) {
+                textNodes[0].nodeValue = newTitle;
+                for (let i = 1; i < textNodes.length; i++) {
+                    textNodes[i].nodeValue = "";
+                }
+            } else {
+                btn.insertBefore(document.createTextNode(newTitle), btn.firstChild);
+            }
+        }
+
         function initDB() {
             return new Promise((resolve, reject) => {
                 const request = indexedDB.open(DB_NAME, DB_VERSION);
@@ -581,17 +593,15 @@
 
             const data = {
                 index: sectionIndex,
-                sectionName: btn.firstChild ? btn.firstChild.nodeValue.trim() : btn.textContent.trim(),
+                sectionName: getButtonTitleText(btn),
                 "section-total": btn.getAttribute("data-total") || "0",
                 "section-text": paragraphs.map(p => p.innerText.replace(/\n/g, "")),
                 "is-activated": section.classList.contains("active")
             };
 
             const tx = db.transaction([STORE_SECTIONS, STORE_APP_STATE], "readwrite");
-
             tx.objectStore(STORE_SECTIONS).put(data);
             tx.objectStore(STORE_APP_STATE).put({ key: "currentEditing", value: sectionIndex });
-            // tx.objectStore(STORE_APP_STATE).put({ key: `section_${sectionIndex}_total`, value: data["section-total"] });
         }
 
         function loadAllDataFromDB() {
@@ -636,7 +646,7 @@
 
                 const data = {
                     index: index,
-                    sectionName: btn.firstChild ? btn.firstChild.nodeValue.trim() : btn.textContent.trim(),
+                    sectionName: getButtonTitleText(btn),
                     "section-total": btn.getAttribute("data-total") || "0",
                     "section-text": paragraphs.map(p => p.innerText.replace(/\n/g, "")),
                     "is-activated": section.classList.contains("active")
@@ -724,7 +734,6 @@
             }
         }
 
-        // --- Weekly UI Rendering ---
         async function renderWeeklyUI() {
             const today = new Date();
             const dayOfWeek = today.getDay();
@@ -734,11 +743,9 @@
             weeklyRows[0].innerHTML = "";
             weeklyRows[1].innerHTML = "";
 
-            // Fetch dynamic items directly from DB
             const firstRowtineItems = await getAllItemsFromStore(FIRST_ROWTINE_TABLE);
             firstRowtineItems.sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
 
-            // Row 1: Dynamically render all keys from FirstRowtineTable
             for (const config of firstRowtineItems) {
                 const key = config.key;
                 const warnDays = config.warnDays ?? 999;
@@ -788,11 +795,9 @@
                 weeklyRows[0].appendChild(col);
             }
 
-            // Fetch dynamic items directly from DB
             const secondRowtineItems = await getAllItemsFromStore(SECOND_ROWTINE_TABLE);
             secondRowtineItems.sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
 
-            // Row 2: Dynamically render all keys from SecondRowtineTable
             for (const config of secondRowtineItems) {
                 const key = config.key;
                 const warnDaysArr = config.warnDays || [];
@@ -843,14 +848,11 @@
                 }
             }
 
-
-
             const alP = document.querySelectorAll('p');
             const toP = alP[alP.length - 34 + new Date().getDate()];
             toP?.classList.add('active-p');
         }
 
-        // --- Core Section Functions ---
         function createCollapsibleSection(index, savedData = null) {
             const container = document.createElement("div");
             container.className = "collapsible";
@@ -864,7 +866,9 @@
             btn.type = "button";
             btn.className = "btn-collapsible";
             btn.setAttribute("data-total", savedData ? savedData["section-total"] : "0");
-            btn.textContent = defaultTitle;
+
+            const titleNode = document.createTextNode(defaultTitle);
+            btn.appendChild(titleNode);
 
             const delBtn = document.createElement("div");
             delBtn.className = "del-collapsible";
@@ -882,13 +886,7 @@
 
             for (let i = 0; i < lineCount; i++) {
                 const p = document.createElement("p");
-                let lineText = "";
-
-                if (savedTextArray[i] !== undefined) {
-                    lineText = savedTextArray[i];
-                } else if (i === 0) {
-                    lineText = defaultTitle;
-                }
+                const lineText = savedTextArray[i] !== undefined ? savedTextArray[i] : "";
 
                 if (lineText.trim() === "") {
                     p.appendChild(document.createElement("br"));
@@ -915,19 +913,13 @@
 
                 if (paragraphs.length === 0) return;
 
-                const firstPText = paragraphs[0].textContent.trim();
-                const titleText = firstPText || `Section ${idx + 1}`;
-
-                if (btn.firstChild && btn.firstChild.nodeType === Node.TEXT_NODE) {
-                    btn.firstChild.nodeValue = titleText;
-                } else if (btn.childNodes.length > 0) {
-                    btn.childNodes[0].nodeValue = titleText;
-                } else {
-                    btn.textContent = titleText;
+                if (!btn.querySelector(".title-editor")) {
+                    const currentTitle = getButtonTitleText(btn) || `Section ${idx + 1}`;
+                    setButtonTitleText(btn, currentTitle);
                 }
 
                 let totalValue = 0;
-                for (let i = 1; i < paragraphs.length; i++) {
+                for (let i = 0; i < paragraphs.length; i++) {
                     const pText = paragraphs[i].textContent || "";
                     const cleanedText = pText.trim();
                     if (!cleanedText) continue;
@@ -984,12 +976,61 @@
                 `;
             }
 
-            // saveStateToDB("grandTotal", grandTotal);
-            // saveStateToDB("averageValue", avgValue);
             saveStateToDB("lastUpdated", new Date().toISOString());
         }
 
-        // --- Application Initialization ---
+        function startEditingButtonTitle(btn) {
+            if (btn.querySelector(".title-editor")) return;
+
+            const currentTitle = getButtonTitleText(btn);
+            setButtonTitleText(btn, "");
+
+            const editor = document.createElement("span");
+            editor.className = "title-editor";
+            editor.contentEditable = "true";
+            editor.textContent = currentTitle;
+
+            btn.insertBefore(editor, btn.firstChild);
+            isEditingTitle = true;
+
+            const finishEdit = () => {
+                if (!editor.isConnected) return;
+                const finalTitle = editor.textContent.trim() || currentTitle;
+                editor.remove();
+                setButtonTitleText(btn, finalTitle);
+                isEditingTitle = false;
+
+                const parentCollapsible = btn.closest(".collapsible");
+                if (parentCollapsible) {
+                    const sections = Array.from(document.querySelectorAll(".collapsible"));
+                    const sectionIndex = sections.indexOf(parentCollapsible);
+                    if (sectionIndex !== -1) {
+                        saveSectionToDB(sectionIndex);
+                    }
+                }
+            };
+
+            editor.addEventListener("blur", finishEdit, { once: true });
+            editor.addEventListener("keydown", (ev) => {
+                if (ev.key === "Enter") {
+                    ev.preventDefault();
+                    editor.blur();
+                }
+                ev.stopPropagation();
+            });
+            editor.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+            });
+
+            editor.focus();
+            const range = document.createRange();
+            range.selectNodeContents(editor);
+            range.collapse(false);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+
         async function initApp() {
             await initDB();
             await renderWeeklyUI();
@@ -998,7 +1039,6 @@
 
         initApp();
 
-        // --- Click Checking Helper ---
         let preventToggle = false;
 
         function isClickOnAfter(e, btn) {
@@ -1011,7 +1051,6 @@
             return clickX >= (rect.width - afterWidth - 10);
         }
 
-        // --- Event Listeners ---
         document.querySelector("#weekly").addEventListener("dblclick", function (e) {
             const col = e.target.closest(".weekly-col");
             if (!col) return;
@@ -1054,6 +1093,8 @@
         });
 
         document.body.addEventListener("click", async function (e) {
+            if (e.target.closest(".title-editor")) return;
+
             const delBtn = e.target.closest("div.del-collapsible");
             if (delBtn) {
                 const parentCollapsible = delBtn.closest(".collapsible");
@@ -1068,6 +1109,15 @@
             const btnCollapsible = e.target.closest(".btn-collapsible");
             if (btnCollapsible) {
                 if (preventToggle || isClickOnAfter(e, btnCollapsible)) {
+                    return;
+                }
+
+                const rect = btnCollapsible.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const isLeftHalf = clickX <= (rect.width * 0.5);
+
+                if (isLeftHalf) {
+                    startEditingButtonTitle(btnCollapsible);
                     return;
                 }
 
@@ -1126,6 +1176,8 @@
         });
 
         document.body.addEventListener("keydown", function (e) {
+            if (isEditingTitle) return;
+
             const content = e.target.closest(".content");
             if (!content) return;
 
@@ -1141,15 +1193,10 @@
                 ? selection.anchorNode.parentElement
                 : selection.anchorNode;
 
-            const paragraphs = Array.from(content.querySelectorAll("p"));
-            const pIndex = paragraphs.indexOf(targetP);
-
-            if (pIndex > 0) {
-                const allowedKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Tab", "Home", "End", "Space"];
-                if (!allowedKeys.includes(e.key) && !e.ctrlKey && !e.metaKey && !/^[0-9xX.,\s]$/.test(e.key)) {
-                    e.preventDefault();
-                    return;
-                }
+            const allowedKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Tab", "Home", "End", "Space"];
+            if (!allowedKeys.includes(e.key) && !e.ctrlKey && !e.metaKey && !/^[0-9xX.,\s]$/.test(e.key)) {
+                e.preventDefault();
+                return;
             }
 
             if (e.key === "Backspace" || e.key === "Delete") {
@@ -1178,16 +1225,16 @@
         });
 
         document.body.addEventListener("input", function (e) {
+            if (isEditingTitle) return;
+
             const content = e.target.closest(".content");
             if (!content) return;
 
             const paragraphs = Array.from(content.querySelectorAll("p"));
-            paragraphs.forEach((p, index) => {
-                if (index > 0) {
-                    const cleaned = p.textContent.replace(/[^0-9xX.,\s]/g, "");
-                    if (p.textContent !== cleaned) {
-                        p.textContent = cleaned;
-                    }
+            paragraphs.forEach((p) => {
+                const cleaned = p.textContent.replace(/[^0-9xX.,\s]/g, "");
+                if (p.textContent !== cleaned) {
+                    p.textContent = cleaned;
                 }
 
                 if (p.textContent.trim() === "" && !p.querySelector("br")) {
@@ -1195,21 +1242,15 @@
                 }
             });
 
-            const lastP = paragraphs[paragraphs.length - 1];
-            if (lastP && lastP.textContent.trim() !== "") {
-                const newP = document.createElement("p");
-                newP.appendChild(document.createElement("br"));
-                content.appendChild(newP);
-            }
-
             updateSectionTotals();
 
-            const sections = Array.from(document.querySelectorAll(".collapsible"));
-            const currentSection = content.closest(".collapsible");
-            const sectionIndex = sections.indexOf(currentSection);
-
-            if (sectionIndex !== -1) {
-                saveSectionToDB(sectionIndex);
+            const section = content.closest(".collapsible");
+            if (section) {
+                const sections = Array.from(document.querySelectorAll(".collapsible"));
+                const sectionIndex = sections.indexOf(section);
+                if (sectionIndex !== -1) {
+                    saveSectionToDB(sectionIndex);
+                }
             }
         });
     </script>
