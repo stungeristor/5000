@@ -1,4 +1,5 @@
-const IS_ONLINE = !isOffline();
+let IS_ONLINE = !isOffline();
+//IS_ONLINE = true;
 const PRJ_ROOT = IS_ONLINE ? 'https://stungeristor.github.io/5000/' : '/';
 
 const AUDIO_PREFIX = PRJ_ROOT + 'asset/0/';

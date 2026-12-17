@@ -196,8 +196,8 @@ async function quickPlay(dataKeyName, dataKeyNameIndex) {
 
     let targetSrc;
     IS_ONLINE
-            ? targetSrc = `${PRJ_ROOT}${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`
-            : targetSrc = `${window.location.origin}${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`;
+        ? targetSrc = `${PRJ_ROOT}${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`
+        : targetSrc = `${window.location.origin}${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`;
 
     // Handle audio state transitions seamlessly
     HIDDEN_VIDEO_PLAYER.loadAndPlay(targetSrc);
@@ -229,22 +229,29 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
         const topPlayersContainer = document.createElement('div');
         topPlayersContainer.className = 'popup-players-grid';
 
+
+        let TARGET_SRC;
+        IS_ONLINE
+            ? TARGET_SRC = `${PRJ_ROOT}${VIDEO_PREFIX}`
+            : TARGET_SRC = `${VIDEO_PREFIX}`;
+
+
         const topPlayerConfigs = [];
         if (a?.link) {
             topPlayerConfigs.push({
-                src: `${VIDEO_PREFIX}${a.link}${VIDEO_FILE_TYPE}`,
+                src: `${TARGET_SRC}${a.link}${VIDEO_FILE_TYPE}`,
                 text: `/ ${aPhoneme} /`
             });
         }
         if (b?.link) {
             topPlayerConfigs.push({
-                src: `${VIDEO_PREFIX}${b.link}${VIDEO_FILE_TYPE}`,
+                src: `${TARGET_SRC}${b.link}${VIDEO_FILE_TYPE}`,
                 text: `/ ${bPhoneme} /`
             });
         }
         if (c) {
             topPlayerConfigs.push({
-                src: `${VIDEO_PREFIX}${c}${VIDEO_FILE_TYPE}`,
+                src: `${TARGET_SRC}${c}${VIDEO_FILE_TYPE}`,
                 text: ''
             });
         }
@@ -286,7 +293,7 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
                 // 1. Handle posDataA independently
                 if (posDataA) {
                     textA = posDataA?.text || '';
-                    aAudio = posDataA?.link ? `${VIDEO_PREFIX}${posDataA.link}${VIDEO_FILE_TYPE}` : '';
+                    aAudio = posDataA?.link ? `${TARGET_SRC}${posDataA.link}${VIDEO_FILE_TYPE}` : '';
                     let aPosPhoneme = posDataA?.phoneme || '';
                     const usNoadText = (aPosPhoneme && typeof IPAtoNOAD === 'function') ? IPAtoNOAD(aPosPhoneme) : '';
 
@@ -298,7 +305,7 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
                 // 2. Handle posDataB independently
                 if (posDataB) {
                     textB = textB || posDataB?.text || '';
-                    bAudio = posDataB?.link ? `${VIDEO_PREFIX}${posDataB.link}${VIDEO_FILE_TYPE}` : '';
+                    bAudio = posDataB?.link ? `${TARGET_SRC}${posDataB.link}${VIDEO_FILE_TYPE}` : '';
                     const bPosPhoneme = posDataB?.phoneme || '';
 
                     bHtml = `${textB} <span class="phoneme-subtitle">/ ${bPosPhoneme} /</span>`;
