@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=contain, minimal-ui">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="ico/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="ico/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="manifest" href="ico/site.webmanifest">
+
+    <!-- Mobie webapp -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ABC">
+    <meta name="theme-color" content="#000">
+
+    <title>ABC</title>
+
+
+
+    <link rel="stylesheet" href="https://stungeristor.github.io/ABC/_css/index.css">
+    <script src="https://stungeristor.github.io/ABC/_js/index.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div id="thumb-hover"></div>
+        <h1>ABC</h1>
+        <div id="app">
+            <div class="status">Loading...</div>
+        </div>
+
+        <details class="main-collapse settings-collapse">
+            <summary>Setting</summary>
+            <div class="main-content settings-content">
+                <label class="setting-field" for="default-audio-gap">
+                    <span>Audio Gap (ms)</span>
+                    <input id="default-audio-gap" name="default_audio_gap" type="number" min="0" step="50" value="1000">
+                </label>
+                <label class="setting-field" for="default-word-gap">
+                    <span>Word Gap (ms)</span>
+                    <input id="default-word-gap" name="default_word_gap" type="number" min="0" step="50" value="2000">
+                </label>
+            </div>
+        </details>
+
+    </div>
+    <div class="wide-audio-control">
+        <div class="audio-btn-prev" role="button" tabindex="0" aria-label="Previous audio"></div>
+        <div class="audio-btn-up" role="button" tabindex="0" aria-label="Up audio"></div>
+        <div class="audio-btn-next" role="button" tabindex="0" aria-label="Next audio"></div>
+        <div class="audio-btn-down" role="button" tabindex="0" aria-label="Down audio"></div>
+    </div>
+</body>
+
+</html>
