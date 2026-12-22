@@ -686,7 +686,7 @@ body {
 /* Container positioning context */
 li.word-info {
     position: relative;
-    scroll-margin-bottom: 10px;
+    scroll-margin-bottom: 26px;
 }
 
 /* Base bookmark button style */

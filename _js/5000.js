@@ -1099,6 +1099,9 @@ function playAudioLink(aTag) {
     const rawSrc = aTag?.getAttribute('href');
     if (!rawSrc) return false;
 
+    if (currentAudioLink) {
+        currentAudioLink.classList.remove('playing');
+    }
     currentAudioLink = aTag;
 
     if (rawSrc.startsWith('sound://') || rawSrc.includes('asset/')) {
