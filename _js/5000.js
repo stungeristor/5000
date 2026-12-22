@@ -200,7 +200,22 @@ function updateAnchorHref(anchorElement) {
  */
 
 document.addEventListener('click', (e) => {
-    handleTopicBookmarkBtnClick(e) || toggleDictHead(e) || handleTopicDetailsClick(e) || handleLinkClick(e) || handleExampleSentenceClick(e);
+
+    // Chỉ ghi nhận thông tin, không preventDefault.
+    handleAudioPlayButtonClick(e);
+
+    if (
+        handleAutoPlayLastTypeBtnClick(e) ||
+        handleAutoPlayAllBtnClick(e)
+    ) {
+        return;
+    }
+
+    handleTopicBookmarkBtnClick(e) ||
+        toggleDictHead(e) ||
+        handleTopicDetailsClick(e) ||
+        handleLinkClick(e) ||
+        handleExampleSentenceClick(e);
 });
 
 // --- Handlers ---
@@ -289,13 +304,15 @@ function renderBookmarkedGroupHtml(allWords, cat, lvl, levelIndexAttr) {
     return `
     <div class="topic-details un-active bookmarked-topic">
         <div class="topic-header">
-            <span class="topic-header-title">Bookmarked <sub>${bookmarkWords.length} words</sub></span>
+            <span class="topic-header-title">📕 <sub>${bookmarkWords.length} words</sub></span>
             <div class="topic-header-actions">
                 <div class="symbols" htag="div" hclass="symbols">
                     <a href="/entry/@ox${cat}&amp;level=${lvl}">
                         <div class="icon ox3ksym_${lvl}">&nbsp;</div>
                     </a>
                 </div>
+                <button class="auto-play-last-type-btn" type="button"></button>
+                <button class="auto-play-all-btn" type="button"></button>
                 <button class="hidden-topicwords-btn" type="button"></button>
                 <button class="shuffle-topics-btn" type="button"></button>
             </div>
@@ -381,13 +398,15 @@ function toggleDictHead(e) {
                 return `
                 <div class="topic-details un-active">
                     <div class="topic-header">
-                        <span class="topic-header-title">Group ${String(groupNumber).padStart(2, '0')} <sub>${wordsCount} words</sub></span>
+                        <span class="topic-header-title">📓 ${String(groupNumber).padStart(2, '0')} <sub>${wordsCount} words</sub></span>
                         <div class="topic-header-actions">
                             <div class="symbols" htag="div" hclass="symbols">
                                 <a href="/entry/@ox${cat}&amp;level=${lvl}">
                                     <div class="icon ox3ksym_${lvl}">&nbsp;</div>
                                 </a>
                             </div>
+                            <button class="auto-play-last-type-btn" type="button"></button>
+                            <button class="auto-play-all-btn" type="button"></button>
                             <button class="hidden-topicwords-btn" type="button"></button>
                             <button class="shuffle-topics-btn" type="button"></button>
                         </div>
@@ -801,6 +820,214 @@ function handleTopicDetailsClick(e) {
 
 
 
+
+
+
+
+let last_word_info_clicked = null;
+let last_audio_play_type = 'pron-us';
+
+function handleAudioPlayButtonClick(e) {
+    const audioButton = e.target.closest('.audio_play_button');
+    if (!audioButton) return;
+
+    const wordInfo = audioButton.closest('.word-info');
+    if (!wordInfo) return;
+
+    last_word_info_clicked = wordInfo;
+
+    const audioTypes = [
+        'pron-uk',
+        'pron-us',
+        'pron-a-tts',
+        'pron-b-tts',
+        'pron-c-tts'
+    ];
+
+    last_audio_play_type =
+        audioTypes.find(type => audioButton.classList.contains(type))
+        || 'pron-us';
+}
+
+
+let autoPlayTimer = null;
+let activeAutoPlayButton = null;
+let autoPlayToken = 0;
+
+
+// Dừng AUTO-PLAY.
+function stopAutoPlay(button = activeAutoPlayButton) {
+    if (autoPlayTimer !== null) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+    }
+
+    autoPlayToken++;
+
+    if (button) {
+        button.classList.remove('active');
+    }
+
+    if (activeAutoPlayButton && activeAutoPlayButton !== button) {
+        activeAutoPlayButton.classList.remove('active');
+    }
+
+    activeAutoPlayButton = null;
+}
+
+
+// Phát một loại âm thanh của một từ.
+// Không gọi click().
+function playWordAudio(wordInfo, audioType) {
+    if (!wordInfo) return false;
+
+    const audioButton = wordInfo.querySelector(
+        `.audio_play_button.${audioType}`
+    );
+
+    if (!audioButton) return false;
+
+    const rect = audioButton.getBoundingClientRect();
+
+    const isInViewport =
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= window.innerHeight &&
+        rect.right <= window.innerWidth;
+
+    if (!isInViewport) {
+        audioButton.closest('.word-info').scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "nearest"
+        });
+    }
+
+    return playAudioLink(audioButton);
+
+}
+
+
+// Khởi động AUTO-PLAY.
+function startAutoPlay(button, mode) {
+    stopAutoPlay();
+
+    const topicDetails = button.closest('.topic-details');
+    const topG = topicDetails?.querySelector('.top-g');
+    if (!topG) return;
+
+    const wordInfos = Array.from(topG.querySelectorAll('.word-info'));
+    if (wordInfos.length === 0) return;
+
+    let startIndex = last_word_info_clicked
+        ? wordInfos.indexOf(last_word_info_clicked)
+        : 0;
+    if (startIndex < 0) startIndex = 0;
+
+    const words = wordInfos.slice(startIndex);
+    const audioTypes = mode === 'last-type'
+        ? [last_audio_play_type]
+        : ['pron-us', 'pron-c-tts'];
+
+    activeAutoPlayButton = button;
+    button.classList.add('active');
+
+    const token = autoPlayToken;
+    let wordIndex = 0;
+    let audioIndex = 0;
+
+    function playNext() {
+        if (token !== autoPlayToken) return;
+
+        if (wordIndex >= words.length) {
+            stopAutoPlay(button);
+            return;
+        }
+
+        const currentWord = words[wordIndex];
+        const currentAudioType = audioTypes[audioIndex];
+
+        last_word_info_clicked = currentWord;
+        last_audio_play_type = currentAudioType;
+
+        playWordAudio(currentWord, currentAudioType);
+
+        audioIndex++;
+        if (audioIndex < audioTypes.length) {
+            autoPlayTimer = setTimeout(playNext, DEFAULT_AUDIO_GAP_VALUE);
+            return;
+        }
+
+        audioIndex = 0;
+        wordIndex++;
+        if (wordIndex < words.length) {
+            autoPlayTimer = setTimeout(playNext, DEFAULT_WORD_GAP_VALUE);
+        } else {
+            stopAutoPlay(button);
+        }
+    }
+
+    playNext();
+}
+
+
+
+// Handler: AUTO-PLAY last type.
+function handleAutoPlayLastTypeBtnClick(e) {
+    const button = e.target.closest('.auto-play-last-type-btn');
+    if (!button) return false;
+
+    e.preventDefault();
+
+    if (button.classList.contains('active')) {
+        stopAutoPlay(button);
+    } else {
+        startAutoPlay(button, 'last-type');
+    }
+
+    return true;
+}
+
+
+// Handler: AUTO-PLAY all.
+function handleAutoPlayAllBtnClick(e) {
+    const button = e.target.closest('.auto-play-all-btn');
+    if (!button) return false;
+
+    e.preventDefault();
+
+    if (button.classList.contains('active')) {
+        stopAutoPlay(button);
+    } else {
+        startAutoPlay(button, 'all');
+    }
+
+    return true;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function handleExampleSentenceClick(e) {
     const exampleSentence = e.target.closest('.examples .x, .examples .unx');
     if (!exampleSentence) return false;
@@ -829,45 +1056,18 @@ function handleExampleSentenceClick(e) {
 function handleLinkClick(e) {
     const aTag = e.target.closest('a');
     const rawSrc = aTag?.getAttribute('href');
+
     if (!rawSrc) return false;
 
-
-    // Handle Audio links
-    if (rawSrc.startsWith('sound://') || rawSrc.includes('asset/')) {
+    if (
+        rawSrc.startsWith('sound://') ||
+        rawSrc.includes('asset/') ||
+        rawSrc.startsWith(AUDIO_PREFIX) ||
+        rawSrc.startsWith('google-tts://') ||
+        /^[abc]-tts:\/\//.test(rawSrc)
+    ) {
         e.preventDefault();
-
-        const dictIndex = aTag.closest('.dict-details')?.getAttribute('dict-index') || '';
-        const newSrc = rawSrc.replace('sound://', `asset/${dictIndex}/`);
-        HIDDEN_AUDIO_PLAYER.loadAndPlay(newSrc);
-
-        return true;
-    } else if (rawSrc.startsWith(AUDIO_PREFIX)) {
-        e.preventDefault();
-
-        HIDDEN_AUDIO_PLAYER.loadAndPlay(rawSrc);
-
-        return true;
-    } else if (rawSrc.startsWith('google-tts://')) {
-        e.preventDefault();
-
-        const ttsSrc = rawSrc.replace('google-tts://', 'https://');
-        HIDDEN_AUDIO_PLAYER.loadAndPlay(ttsSrc);
-        return true;
-    }
-    // Handles a-tts://${word} and b-tts://${word}
-    else {
-        const match = rawSrc.match(/^([abc])-tts:\/\/(.+)$/);
-
-        if (match) {
-            e.preventDefault();
-
-            const [, prefix, rawWord] = match;
-            const textToSpeak = decodeURIComponent(accentText(rawWord));
-            if (!textToSpeak) return false;
-            ttsSpeak(prefix, textToSpeak);
-
-            return true;
-        }
+        return playAudioLink(aTag);
     }
 
     // Handle Entry / Popup links
@@ -876,7 +1076,12 @@ function handleLinkClick(e) {
 
     if (isEntryPrefix || isEntryPath) {
         e.preventDefault();
-        const word = rawSrc.replace(isEntryPrefix ? 'entry://' : '/entry/', '');
+
+        const word = rawSrc.replace(
+            isEntryPrefix ? 'entry://' : '/entry/',
+            ''
+        );
+
         createDefinePopup(aTag, word);
         return true;
     }
@@ -884,6 +1089,57 @@ function handleLinkClick(e) {
     return false;
 }
 
+
+function isIosShareTtsHref(href) {
+    if (!href) return false;
+    return /^(shortcuts|workflow|apple-shortcuts):\/\//i.test(href) || href.includes('iosShareTTS');
+}
+
+function playAudioLink(aTag) {
+    const rawSrc = aTag?.getAttribute('href');
+    if (!rawSrc) return false;
+
+    currentAudioLink = aTag;
+
+    if (rawSrc.startsWith('sound://') || rawSrc.includes('asset/')) {
+        const dictIndex = aTag.closest('.dict-details')?.getAttribute('dict-index') || '';
+        const newSrc = rawSrc.replace('sound://', `asset/${dictIndex}/`);
+
+        HIDDEN_AUDIO_PLAYER.loadAndPlay(newSrc);
+        return true;
+    }
+
+    if (rawSrc.startsWith(AUDIO_PREFIX)) {
+        HIDDEN_AUDIO_PLAYER.loadAndPlay(rawSrc);
+        return true;
+    }
+
+    if (rawSrc.startsWith('google-tts://')) {
+        const ttsSrc = rawSrc.replace('google-tts://', 'https://');
+
+        HIDDEN_AUDIO_PLAYER.loadAndPlay(ttsSrc);
+        return true;
+    }
+
+    const match = rawSrc.match(/^([abc])-tts:\/\/(.+)$/);
+    if (match) {
+        const [, , rawWord] = match;
+        const textToSpeak = decodeURIComponent(accentText(rawWord));
+        if (!textToSpeak) return false;
+
+        if (!IS_IOS) {
+            ttsSpeakWithTracking(aTag, textToSpeak);
+        }
+        return true;
+    }
+
+    if (IS_IOS && isIosShareTtsHref(rawSrc)) {
+        aTag.click();
+        return true;
+    }
+
+    return false;
+}
 
 
 

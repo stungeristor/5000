@@ -19,47 +19,52 @@ const IS_IOS = isIOS();
  */
 
 
+let currentAudioLink = null;
 
+function setAudioPlaying(aTag, isPlaying) {
+    if (!aTag) return;
 
+    aTag.classList.toggle('playing', isPlaying);
 
-function createHiddenElements() {
-    let dictTemplate = '';
-    // Helper function to generate identical synth controller templates
-    if (!isIOS()) {
-        const buildSynthController = (prefix) => `
-        <div class="syn-select" id="${prefix}-syn-select">
-            <select class="form-select" id="${prefix}-synSelect">
-                <option value="">Loading voices...</option>
-            </select>
-            <div>
-                <label for="${prefix}-rate">Rate</label>
-                <input type="range" min="0.5" max="2" value="0.8" step="0.1" id="${prefix}-rate">
-                <div class="rate-value">0.8</div>
-                <div class="clearfix"></div>
-            </div>
-            <div>
-                <label for="${prefix}-pitch">Pitch</label>
-                <input type="range" min="0" max="2" value="1" step="0.1" id="${prefix}-pitch">
-                <div class="pitch-value">1</div>
-                <div class="clearfix"></div>
-            </div>
-        </div>
-    `;
+    if (isPlaying) {
+        if (currentAudioLink && currentAudioLink !== aTag) {
+            currentAudioLink.classList.remove('playing');
+        }
 
-        dictTemplate = `
-        <div class="dict-details un-active">
-            <div class="dict-header">Synth</div>
-            <div class="dict-content">
-                ${['a', 'b', 'c'].map(buildSynthController).join('')}
-            </div>
-        </div>
-    `;
-        initVoiceSelectors(); // Set up voice loading & cookied preferences
+        currentAudioLink = aTag;
+    } else if (currentAudioLink === aTag) {
+        currentAudioLink = null;
     }
-
-    document.body.insertAdjacentHTML('beforeend', dictTemplate);
-    HIDDEN_AUDIO_PLAYER = createMediaCaching('audio', 'hidden-audio');
 }
+
+function ttsSpeakWithTracking(aTag, text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.onstart = () => {
+        setAudioPlaying(aTag, true);
+    };
+
+    utterance.onend = () => {
+        setAudioPlaying(aTag, false);
+    };
+
+    utterance.onerror = () => {
+        setAudioPlaying(aTag, false);
+    };
+
+    utterance.onpause = () => {
+        setAudioPlaying(aTag, false);
+    };
+
+    utterance.onresume = () => {
+        setAudioPlaying(aTag, true);
+    };
+
+    window.speechSynthesis.speak(utterance);
+
+    return utterance;
+}
+
 // Automatically populate the dropdowns with system voices & bind change behaviors
 function initVoiceSelectors() {
     const prefixes = ['a', 'b', 'c'];
@@ -167,10 +172,151 @@ function initVoiceSelectors() {
 
 
 
+let DEFAULT_AUDIO_GAP_VALUE = 1500;
+let DEFAULT_WORD_GAP_VALUE = 5000;
+
+function initGapValues() {
+    const settings = [
+        {
+            key: 'audioGap',
+            elementId: 'audio-gap',
+            defaultValue: 1500,
+            update: value => DEFAULT_AUDIO_GAP_VALUE = value
+        },
+        {
+            key: 'wordGap',
+            elementId: 'word-gap',
+            defaultValue: 5000,
+            update: value => DEFAULT_WORD_GAP_VALUE = value
+        }
+    ];
+
+    settings.forEach(({ key, elementId, defaultValue, update }) => {
+        const savedValue = CookieManager.get(key);
+        const parsedValue = savedValue === null ? NaN : Number(savedValue);
+
+        const value = Number.isFinite(parsedValue) && parsedValue >= 0
+            ? parsedValue
+            : defaultValue;
+
+        update(value);
+
+        const input = document.getElementById(elementId);
+        if (!input) return;
+
+        input.value = value;
+
+        input.addEventListener('input', () => {
+            const newValue = Number(input.value);
+
+            if (!Number.isFinite(newValue) || newValue < 0) return;
+
+            update(newValue);
+            CookieManager.set(key, newValue);
+        });
+    });
+}
 
 
 
 
+function createHiddenElements() {
+    let synthControllers = '';
+
+    if (!isIOS()) {
+        const buildSynthController = (prefix) => `
+            <div class="syn-select" id="${prefix}-syn-select">
+                <select class="form-select" id="${prefix}-synSelect">
+                    <option value="">Loading voices...</option>
+                </select>
+                <div>
+                    <label for="${prefix}-rate">Rate</label>
+                    <input type="range" min="0.5" max="2" value="0.8"
+                        step="0.1" id="${prefix}-rate">
+                    <div class="rate-value">0.8</div>
+                    <div class="clearfix"></div>
+                </div>
+                <div>
+                    <label for="${prefix}-pitch">Pitch</label>
+                    <input type="range" min="0" max="2" value="1"
+                        step="0.1" id="${prefix}-pitch">
+                    <div class="pitch-value">1</div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        `;
+
+        synthControllers = ['a', 'b', 'c']
+            .map(buildSynthController)
+            .join('');
+
+        initVoiceSelectors();
+    }
+
+    const dictTemplate = `
+        <div class="dict-details un-active">
+            <div class="dict-header">Setting</div>
+            <div class="dict-content">
+
+                ${synthControllers}
+
+                <div class="gap-settings">
+                    <div>
+                        <label for="audio-gap">Audio Gap:</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="audio-gap"
+                            min="0"
+                            max="10000"
+                            step="100"
+                            value="${DEFAULT_AUDIO_GAP_VALUE}"
+                        />
+                        <span>ms</span>
+                    </div>
+
+                    <div>
+                        <label for="word-gap">Word Gap:</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="word-gap"
+                            min="0"
+                            max="10000"
+                            step="100"
+                            value="${DEFAULT_WORD_GAP_VALUE}"
+                        />
+                        <span>ms</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend', dictTemplate);
+
+    // Initialize saved gap preferences
+    initGapValues();
+
+    HIDDEN_AUDIO_PLAYER = createMediaCaching('audio', 'hidden-audio');
+
+    HIDDEN_AUDIO_PLAYER.onplay = () => {
+        setAudioPlaying(currentAudioLink, true);
+    };
+
+    HIDDEN_AUDIO_PLAYER.onpause = () => {
+        setAudioPlaying(currentAudioLink, false);
+    };
+
+    HIDDEN_AUDIO_PLAYER.onended = () => {
+        setAudioPlaying(currentAudioLink, false);
+    };
+
+    HIDDEN_AUDIO_PLAYER.onerror = () => {
+        setAudioPlaying(currentAudioLink, false);
+    };
+}
 
 
 
