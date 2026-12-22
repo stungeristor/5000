@@ -24,16 +24,10 @@ let currentAudioLink = null;
 function setAudioPlaying(aTag, isPlaying) {
     if (!aTag) return;
 
-    aTag.classList.toggle('playing', isPlaying);
-
-    if (isPlaying) {
-        if (currentAudioLink && currentAudioLink !== aTag) {
-            currentAudioLink.classList.remove('playing');
-        }
-
-        currentAudioLink = aTag;
-    } else if (currentAudioLink === aTag) {
-        currentAudioLink = null;
+    if(isPlaying) {
+        aTag.classList.add('playing');
+    } else {
+        aTag.classList.remove('playing');
     }
 }
 
