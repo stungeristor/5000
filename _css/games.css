@@ -32,15 +32,25 @@ a:focus {
 }
 
 
+.container {
+    width: 100%;
+    max-width: 770px;
+    min-height: 100vh;
+    margin: 0 auto;
+    border: 0px solid var(--border-color-muted);
+    border-top: 0;
+    border-bottom: 0;
+}
 
 
 .custom-dropdown {
     position: relative;
+    margin: 2px;
     width: 250px;
     color: var(--color-base);
 }
 
-.dropdown-header {
+.custom-dropdown .dropdown-header {
     background-color: var(--background-color-base);
     border: 1px solid var(--border-color-base);
     padding: 10px;
@@ -49,6 +59,10 @@ a:focus {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.custom-dropdown.open .dropdown-header {
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
 .dropdown-list {
@@ -142,7 +156,6 @@ a:focus {
 
 .nav-links {
     background-color: var(--background-color-base);
-    border-top: 1px solid var(--border-color-muted);
     /* Maps to #d9e4e6 */
     padding-top: 16px;
 }
@@ -369,24 +382,23 @@ td {
 }
 
 /* Base bookmark button style */
-.tab-info .bookmark-btn {
+.tab-info .bookmark-btn::before {
+    content: "📓";
     position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 32px;
-    height: 42px;
-    background-color: var(--color-notice);
+    top: 0;
+    right: 0;
+    width: 52px;
+    height: 52px;
+    line-height: 2.5;
+    text-align: center;
+    font-size: 22px;
     border: none;
     cursor: pointer;
     box-sizing: border-box;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
     z-index: 10;
-    
-    /* Cutout notch at bottom using clip-path */
-    clip-path: polygon(20% 0, 80% 0, 80% 60%, 50% 48%, 20% 60%);
 }
 
 /* Active bookmark state */
-.tab-info .bookmark-btn.is-active {
-    background-color: var(--color-warning);
+.tab-info .bookmark-btn.is-active::before {
+    content: "📕";
 }
