@@ -24,40 +24,13 @@ let currentAudioLink = null;
 function setAudioPlaying(aTag, isPlaying) {
     if (!aTag) return;
 
-    if(isPlaying) {
+    if (isPlaying) {
         aTag.classList.add('playing');
     } else {
         aTag.classList.remove('playing');
     }
 }
 
-function ttsSpeakWithTracking(aTag, text) {
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    utterance.onstart = () => {
-        setAudioPlaying(aTag, true);
-    };
-
-    utterance.onend = () => {
-        setAudioPlaying(aTag, false);
-    };
-
-    utterance.onerror = () => {
-        setAudioPlaying(aTag, false);
-    };
-
-    utterance.onpause = () => {
-        setAudioPlaying(aTag, false);
-    };
-
-    utterance.onresume = () => {
-        setAudioPlaying(aTag, true);
-    };
-
-    window.speechSynthesis.speak(utterance);
-
-    return utterance;
-}
 
 // Automatically populate the dropdowns with system voices & bind change behaviors
 function initVoiceSelectors() {
@@ -641,7 +614,7 @@ function isOffline() {
 }
 
 
-function ttsSpeak(prefix, textToSpeak) {
+function ttsSpeak(aTag, prefix, textToSpeak) {
     window.speechSynthesis.cancel(); // Terminate existing speech
     const utterance = new SpeechSynthesisUtterance(textToSpeak);
 
@@ -661,8 +634,31 @@ function ttsSpeak(prefix, textToSpeak) {
     if (rateInput) utterance.rate = parseFloat(rateInput.value) || 1.0;
     if (pitchInput) utterance.pitch = parseFloat(pitchInput.value) || 1.0;
 
+
+    utterance.onstart = () => {
+        setAudioPlaying(aTag, true);
+    };
+
+    utterance.onend = () => {
+        setAudioPlaying(aTag, false);
+    };
+
+    utterance.onerror = () => {
+        setAudioPlaying(aTag, false);
+    };
+
+    utterance.onpause = () => {
+        setAudioPlaying(aTag, false);
+    };
+
+    utterance.onresume = () => {
+        setAudioPlaying(aTag, true);
+    };
+
+
     window.speechSynthesis.speak(utterance);
 }
+
 
 function accentText(text) {
     return `${text}? ${text}! ${text}, ${text}.`

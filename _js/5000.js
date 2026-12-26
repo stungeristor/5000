@@ -1126,12 +1126,13 @@ function playAudioLink(aTag) {
 
     const match = rawSrc.match(/^([abc])-tts:\/\/(.+)$/);
     if (match) {
-        const [, , rawWord] = match;
+        const [, prefix, rawWord] = match;
         const textToSpeak = decodeURIComponent(accentText(rawWord));
         if (!textToSpeak) return false;
 
         if (!IS_IOS) {
-            ttsSpeakWithTracking(aTag, textToSpeak);
+            // ttsSpeakWithTracking(aTag, textToSpeak);
+            ttsSpeak(aTag, prefix, textToSpeak);
         }
         return true;
     }
