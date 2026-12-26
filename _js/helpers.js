@@ -326,6 +326,7 @@ function createHiddenElements() {
  * @param {string} [storeName='mediaBlobs'] - IndexedDB object store name.
  * @returns {HTMLMediaElement} The created media element extended with loadAndPending and loadAndPlay.
  */
+
 function createMediaCaching(
     type,
     id = '',
@@ -341,8 +342,10 @@ function createMediaCaching(
 
     // 1. Create and configure HTML element
     const mediaElement = document.createElement(type);
+
     mediaElement.setAttribute('playsinline', '');
     mediaElement.setAttribute('webkit-playsinline', '');
+
     if (id) mediaElement.id = id;
     if (className) mediaElement.className = className;
 
@@ -351,51 +354,63 @@ function createMediaCaching(
         ? document.querySelector(parentElement)
         : parentElement;
 
-    if (parent) {
-        parent.appendChild(mediaElement);
-    } else {
-        document.body.appendChild(mediaElement);
-    }
+    (parent || document.body).appendChild(mediaElement);
 
     // 3. IndexedDB Helpers
     const openDB = () => new Promise((resolve, reject) => {
         const request = indexedDB.open(dbName, 1);
+
         request.onupgradeneeded = (e) => {
             const db = e.target.result;
+
             if (!db.objectStoreNames.contains(storeName)) {
                 db.createObjectStore(storeName);
             }
         };
+
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
     });
 
     const getBlob = async (key) => {
         const db = await openDB();
+
         return new Promise((resolve, reject) => {
             const tx = db.transaction(storeName, 'readonly');
             const request = tx.objectStore(storeName).get(key);
+
             request.onsuccess = () => resolve(request.result);
             request.onerror = () => reject(request.error);
+            tx.oncomplete = () => db.close();
+            tx.onerror = () => db.close();
         });
     };
 
     const saveBlob = async (key, blob) => {
         const db = await openDB();
+
         return new Promise((resolve, reject) => {
             const tx = db.transaction(storeName, 'readwrite');
             const request = tx.objectStore(storeName).put(blob, key);
+
             request.onsuccess = () => resolve();
             request.onerror = () => reject(request.error);
+            tx.oncomplete = () => db.close();
+            tx.onerror = () => db.close();
         });
     };
 
-    // Internal helper to retrieve cached Blob or download from network
+    // 4. Resolve Blob URL from cache/network
     const resolveMediaBlobUrl = async (href) => {
         let blob = await getBlob(href);
+
         if (!blob) {
             const response = await fetch(href);
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
             blob = await response.blob();
             await saveBlob(href, blob);
         }
@@ -405,65 +420,105 @@ function createMediaCaching(
         }
 
         mediaElement._currentBlobUrl = URL.createObjectURL(blob);
+
         return mediaElement._currentBlobUrl;
     };
 
-    // 4. Attach methods to element instance
+    // 5. OGG -> M4A fallback
+    const getFallbackAudioUrl = (href) => {
+        if (
+            type === 'audio' &&
+            /\.ogg(?=([?#]|$))/i.test(href)
+        ) {
+            return href.replace(/\.ogg(?=([?#]|$))/i, '.m4a');
+        }
+
+        return null;
+    };
+
+    // 6. Attach methods to element
 
     /**
-     * Loads the media from cache/network and prepares it without playing.
-     * 
-     * @param {string} href - Target media URL.
-     * @returns {Promise<void>}
+     * Loads media from cache/network without playing.
      */
     mediaElement.loadAndPending = async function (href) {
         if (!href) return;
 
-        // Skip if already loaded
-        if (this.dataset.originalSrc === href && this.src) return;
+        if (this.dataset.originalSrc === href && this.src) {
+            return;
+        }
 
         this.pause();
         this.removeAttribute('src');
+
         this.dataset.originalSrc = href;
 
-        try {
-            const blobUrl = await resolveMediaBlobUrl(href);
+        const loadSource = async (source) => {
+            const blobUrl = await resolveMediaBlobUrl(source);
+
             this.src = blobUrl;
             this.load();
+        };
+
+        try {
+            await loadSource(href);
+
         } catch (error) {
-            console.error('Failed to load media in loadAndPending:', error);
+            console.error('Failed to load media:', error);
+
+            const fallbackUrl = getFallbackAudioUrl(href);
+
+            if (fallbackUrl) {
+                try {
+                    await loadSource(fallbackUrl);
+
+                    this.dataset.originalSrc = href;
+                    return;
+
+                } catch (fallbackError) {
+                    console.error(
+                        'Failed to load fallback audio:',
+                        fallbackError
+                    );
+                }
+            }
+
+            // Final fallback: use original network URL
             this.src = href;
             this.load();
         }
     };
 
     /**
-     * Loads the media from cache/network and plays it immediately.
-     * Replays from beginning if the same URL is provided while already loaded.
-     * 
-     * @param {string} href - Target media URL.
-     * @returns {Promise<void>}
+     * Loads media and plays immediately.
      */
     mediaElement.loadAndPlay = async function (href) {
         if (!href) return;
 
-        // Replay if exact same source is requested
         if (this.dataset.originalSrc === href && this.src) {
             this.currentTime = 0;
-            return this.play().catch(err => console.error("Playback failed:", err));
+
+            return this.play().catch(err => {
+                console.error('Playback failed:', err);
+            });
         }
 
         await this.loadAndPending(href);
-        return this.play().catch(err => console.error("Playback failed:", err));
+
+        return this.play().catch(err => {
+            console.error('Playback failed:', err);
+        });
     };
 
-    // 5. Load initial src if provided
+    // 7. Load initial source
     if (src) {
         mediaElement.loadAndPending(src);
     }
 
     return mediaElement;
 }
+
+
 
 
 
