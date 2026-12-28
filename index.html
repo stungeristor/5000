@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=contain, minimal-ui">
+
+    <!-- Generic Web App & Theme -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="icon/5000-manifest.json">
+
+    <!-- Apple / iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Generic Web App & iOS Dynamic Theme Color -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#0f172a">
+    <meta name="apple-mobile-web-app-title" content="5000">
+    <link rel="apple-touch-icon" href="icon/5000-icon-192.png">
+
+    <!-- Windows / Microsoft Support -->
+    <meta name="msapplication-TileColor" content="#f8fafc" media="(prefers-color-scheme: light)">
+    <meta name="msapplication-TileColor" content="#0f172a" media="(prefers-color-scheme: dark)">
+    <meta name="msapplication-TileImage" content="icon/5000-icon-192.png">
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <!-- Standard Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icon/5000-icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icon/5000-icon-16.png">
+
+    <title>OLAD</title>
+    <style>
+        .container {
+            width: 100%;
+            max-width: 880px;
+            min-height: 100vh;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        a,
+        input {
+            font-size: 2.5em;
+            text-decoration: none;
+            font-family: inherit;
+            color: var(--color-link);
+        }
+
+        a:hover {
+            color: var(--color-link--hover);
+        }
+
+        a:active {
+            color: var(--color-link--active);
+        }
+
+        a:focus-visible {
+            color: var(--color-link--focus);
+        }
+
+        #search-container input {
+            padding: 5px;
+            text-align: center;
+            border: 1px solid var(--border-color-base);
+            border-radius: var(--border-radius);
+            outline: 0;
+            font-size: 2em;
+            color: var(--color-base);
+            background-color: var(--background-color-base);
+        }
+
+        #search-container input:hover {
+            border-color: var(--border-color-input--hover);
+        }
+
+        #search-container input:focus {
+            border: 1px solid var(--border-color-progressive--focus);
+            box-shadow: 0 0 0 1px var(--box-shadow-color-progressive--focus);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <p id="search-container"><input type="text" placeholder="Search..."></p>
+        <p><a href="ipa.html">IPA</a></p>
+        <p><a href="english_phonene.html">English Phoneme</a></p>
+        <p><a href="games.html">Games</a></p>
+        <p><a href="abc.html">ABC</a></p>
+        <p><a href="5000.html">5000</a></p>
+        <p><a href="https://stungeristor.github.io/Tool/note.html">Note</a></p>
+    </div>
+
+    <script>
+        document.querySelector('#search-container input').addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                const value = this.value.trim();
+                if (value !== '') {
+                    window.location.href = `/entry/${encodeURIComponent(value)}`;
+                }
+            }
+        });
+    </script>
+    <script src="./service-worker-register.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1010 @@
+[
+    {
+        "symbol": "m̥",
+        "audio": "c/c3/Voiceless_Bilabial_Nasal.ogg/Voiceless_Bilabial_Nasal.ogg.mp3"
+    },
+    {
+        "symbol": "m",
+        "audio": "a/a9/Bilabial_nasal.ogg/Bilabial_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ɱ̊",
+        "audio": "7/76/Voiceless_labiodental_nasal.ogg/Voiceless_labiodental_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ɱ",
+        "audio": "1/18/Labiodental_nasal.ogg/Labiodental_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "n̼",
+        "audio": "8/82/Linguolabial_nasal.ogg/Linguolabial_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "n̪̊",
+        "audio": null
+    },
+    {
+        "symbol": "n̪",
+        "audio": "e/eb/Voiced_Dental_Nasal.ogg/Voiced_Dental_Nasal.ogg.mp3"
+    },
+    {
+        "symbol": "n̥",
+        "audio": "8/82/Voiceless_Alveolar_Nasal.ogg/Voiceless_Alveolar_Nasal.ogg.mp3"
+    },
+    {
+        "symbol": "n",
+        "audio": "2/29/Alveolar_nasal.ogg/Alveolar_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "n̠̊",
+        "audio": null
+    },
+    {
+        "symbol": "n̠",
+        "audio": "f/f3/Voiced_postalveolar_nasal.ogg/Voiced_postalveolar_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ɳ̊",
+        "audio": "d/d0/Voiceless_retroflex_nasal.wav/Voiceless_retroflex_nasal.wav.mp3"
+    },
+    {
+        "symbol": "ɳ",
+        "audio": "a/af/Retroflex_nasal.ogg/Retroflex_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ɲ̊",
+        "audio": "b/bc/Voiceless_palatal_nasal.ogg/Voiceless_palatal_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ɲ",
+        "audio": "4/46/Palatal_nasal.ogg/Palatal_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ŋ̊",
+        "audio": "c/c7/Voiceless_velar_nasal.wav/Voiceless_velar_nasal.wav.mp3"
+    },
+    {
+        "symbol": "ŋ",
+        "audio": "3/39/Velar_nasal.ogg/Velar_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ɴ̥",
+        "audio": "f/f4/Voiceless_uvular_nasal.ogg/Voiceless_uvular_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "ɴ",
+        "audio": "3/3e/Uvular_nasal.ogg/Uvular_nasal.ogg.mp3"
+    },
+    {
+        "symbol": "p",
+        "audio": "5/51/Voiceless_bilabial_plosive.ogg/Voiceless_bilabial_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "b",
+        "audio": "2/2c/Voiced_bilabial_plosive.ogg/Voiced_bilabial_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "p̪",
+        "audio": "1/1d/Voiceless_labiodental_plosive.ogg/Voiceless_labiodental_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "b̪",
+        "audio": "6/6e/Voiced_labiodental_plosive.wav/Voiced_labiodental_plosive.wav.mp3"
+    },
+    {
+        "symbol": "t̼",
+        "audio": "0/0f/Voiceless_linguolabial_stop.ogg/Voiceless_linguolabial_stop.ogg.mp3"
+    },
+    {
+        "symbol": "d̼",
+        "audio": "9/95/Voiced_linguolabial_stop.ogg/Voiced_linguolabial_stop.ogg.mp3"
+    },
+    {
+        "symbol": "t̪",
+        "audio": "d/dc/Voiceless_dental_stop.ogg/Voiceless_dental_stop.ogg.mp3"
+    },
+    {
+        "symbol": "d̪",
+        "audio": "1/1c/Voiced_dental_stop.ogg/Voiced_dental_stop.ogg.mp3"
+    },
+    {
+        "symbol": "t",
+        "audio": "0/02/Voiceless_alveolar_plosive.ogg/Voiceless_alveolar_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "d",
+        "audio": "0/01/Voiced_alveolar_plosive.ogg/Voiced_alveolar_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "ʈ",
+        "audio": "b/b0/Voiceless_retroflex_stop.oga/Voiceless_retroflex_stop.oga.mp3"
+    },
+    {
+        "symbol": "ɖ",
+        "audio": "2/27/Voiced_retroflex_stop.oga/Voiced_retroflex_stop.oga.mp3"
+    },
+    {
+        "symbol": "c",
+        "audio": "5/5d/Voiceless_palatal_plosive.ogg/Voiceless_palatal_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɟ",
+        "audio": "1/1d/Voiced_palatal_plosive.ogg/Voiced_palatal_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "k",
+        "audio": "e/e3/Voiceless_velar_plosive.ogg/Voiceless_velar_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɡ",
+        "audio": "1/12/Voiced_velar_plosive_02.ogg/Voiced_velar_plosive_02.ogg.mp3"
+    },
+    {
+        "symbol": "q",
+        "audio": "1/19/Voiceless_uvular_plosive.ogg/Voiceless_uvular_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɢ",
+        "audio": "b/b6/Voiced_uvular_stop.oga/Voiced_uvular_stop.oga.mp3"
+    },
+    {
+        "symbol": "ʡ",
+        "audio": "b/b2/Epiglottal_stop.ogg/Epiglottal_stop.ogg.mp3"
+    },
+    {
+        "symbol": "ʔ",
+        "audio": "4/4d/Glottal_stop.ogg/Glottal_stop.ogg.mp3"
+    },
+    {
+        "symbol": "t̪s̪",
+        "audio": "b/b5/Voiceless_dental_sibilant_affricate.oga/Voiceless_dental_sibilant_affricate.oga.mp3"
+    },
+    {
+        "symbol": "d̪z̪",
+        "audio": "1/16/Voiced_dental_sibilant_affricate.oga/Voiced_dental_sibilant_affricate.oga.mp3"
+    },
+    {
+        "symbol": "ts",
+        "audio": "9/9d/Voiceless_alveolar_sibilant_affricate.oga/Voiceless_alveolar_sibilant_affricate.oga.mp3"
+    },
+    {
+        "symbol": "dz",
+        "audio": "d/d8/Voiced_alveolar_sibilant_affricate.oga/Voiced_alveolar_sibilant_affricate.oga.mp3"
+    },
+    {
+        "symbol": "t̠ʃ",
+        "audio": "9/97/Voiceless_palato-alveolar_affricate.ogg/Voiceless_palato-alveolar_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "d̠ʒ",
+        "audio": "e/e6/Voiced_palato-alveolar_affricate.ogg/Voiced_palato-alveolar_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "tʂ",
+        "audio": "e/e9/Voiceless_retroflex_affricate.ogg/Voiceless_retroflex_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "dʐ",
+        "audio": "5/58/Voiced_retroflex_affricate.ogg/Voiced_retroflex_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "tɕ",
+        "audio": "c/c4/Voiceless_alveolo-palatal_affricate.ogg/Voiceless_alveolo-palatal_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "dʑ",
+        "audio": "c/c1/Voiced_alveolo-palatal_affricate.ogg/Voiced_alveolo-palatal_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "pɸ",
+        "audio": "4/4a/Voiceless_bilabial_affricate.ogg/Voiceless_bilabial_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "bβ",
+        "audio": "b/b4/Voiced_bilabial_affricate.wav/Voiced_bilabial_affricate.wav.mp3"
+    },
+    {
+        "symbol": "p̪f",
+        "audio": "8/83/Voiceless_labiodental_affricate.ogg/Voiceless_labiodental_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "b̪v",
+        "audio": "3/33/Voiced_labiodental_affricate.ogg/Voiced_labiodental_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "t̪θ",
+        "audio": "b/ba/Voiceless_dental_non-sibilant_affricate.oga/Voiceless_dental_non-sibilant_affricate.oga.mp3"
+    },
+    {
+        "symbol": "d̪ð",
+        "audio": "2/27/Voiced_dental_non-sibilant_affricate.oga/Voiced_dental_non-sibilant_affricate.oga.mp3"
+    },
+    {
+        "symbol": "tɹ̝̊",
+        "audio": null
+    },
+    {
+        "symbol": "dɹ̝",
+        "audio": null
+    },
+    {
+        "symbol": "t̠ɹ̠̊˔",
+        "audio": "f/f4/Voiceless_postalveolar_non-sibilant_affricate.ogg/Voiceless_postalveolar_non-sibilant_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "d̠ɹ̠˔",
+        "audio": "d/d7/Voiced_postalveolar_non-sibilant_affricate.ogg/Voiced_postalveolar_non-sibilant_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "cç",
+        "audio": "f/fd/Voiceless_palatal_affricate.ogg/Voiceless_palatal_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ɟʝ",
+        "audio": "a/aa/Voiced_palatal_affricate.ogg/Voiced_palatal_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "kx",
+        "audio": "e/e5/Voiceless_velar_affricate.ogg/Voiceless_velar_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ɡɣ",
+        "audio": "7/75/Voiced_velar_affricate.ogg/Voiced_velar_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "qχ",
+        "audio": "4/43/Voiceless_uvular_affricate.ogg/Voiceless_uvular_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ɢʁ",
+        "audio": "3/35/Voiced_uvular_affricate.ogg/Voiced_uvular_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ʡʜ",
+        "audio": "e/ea/Voiceless_epiglottal_affricate.ogg/Voiceless_epiglottal_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ʡʢ",
+        "audio": "e/e4/Voiced_epiglottal_affricate.ogg/Voiced_epiglottal_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ʔh",
+        "audio": "4/44/Voiceless_glottal_affricate.ogg/Voiceless_glottal_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "s̪",
+        "audio": "7/7d/Voiceless_dental_sibilant_fricative.ogg/Voiceless_dental_sibilant_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "z̪",
+        "audio": null
+    },
+    {
+        "symbol": "s",
+        "audio": "a/ac/Voiceless_alveolar_sibilant.ogg/Voiceless_alveolar_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "z",
+        "audio": "c/c0/Voiced_alveolar_sibilant.ogg/Voiced_alveolar_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "ʃ",
+        "audio": "c/cc/Voiceless_palato-alveolar_sibilant.ogg/Voiceless_palato-alveolar_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "ʒ",
+        "audio": "3/30/Voiced_palato-alveolar_sibilant.ogg/Voiced_palato-alveolar_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "ʂ",
+        "audio": "b/b1/Voiceless_retroflex_sibilant.ogg/Voiceless_retroflex_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "ʐ",
+        "audio": "7/7f/Voiced_retroflex_sibilant.ogg/Voiced_retroflex_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "ɕ",
+        "audio": "0/0b/Voiceless_alveolo-palatal_sibilant.ogg/Voiceless_alveolo-palatal_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "ʑ",
+        "audio": "1/15/Voiced_alveolo-palatal_sibilant.ogg/Voiced_alveolo-palatal_sibilant.ogg.mp3"
+    },
+    {
+        "symbol": "ɸ",
+        "audio": "4/41/Voiceless_bilabial_fricative.ogg/Voiceless_bilabial_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "β",
+        "audio": "3/37/Voiced_bilabial_fricative.ogg/Voiced_bilabial_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "f",
+        "audio": "c/c7/Voiceless_labio-dental_fricative.ogg/Voiceless_labio-dental_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "v",
+        "audio": "4/42/Voiced_labio-dental_fricative.ogg/Voiced_labio-dental_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "θ̼",
+        "audio": "a/a0/Voiceless_linguolabial_fricative.ogg/Voiceless_linguolabial_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ð̼",
+        "audio": "7/7e/Voiced_linguolabial_fricative.wav/Voiced_linguolabial_fricative.wav.mp3"
+    },
+    {
+        "symbol": "θ",
+        "audio": "8/80/Voiceless_dental_fricative.ogg/Voiceless_dental_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ð",
+        "audio": "6/6a/Voiced_dental_fricative.ogg/Voiced_dental_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "θ̠",
+        "audio": null
+    },
+    {
+        "symbol": "ð̠",
+        "audio": null
+    },
+    {
+        "symbol": "ɹ̠̊˔",
+        "audio": "a/ab/Voiceless_postalveolar_non-sibilant_fricative.ogg/Voiceless_postalveolar_non-sibilant_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɹ̠˔",
+        "audio": "0/0a/Voiced_postalveolar_non-sibilant_fricative.ogg/Voiced_postalveolar_non-sibilant_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɻ̊˔",
+        "audio": "9/9f/Voiceless_retroflex_non-sibilant_fricative.ogg/Voiceless_retroflex_non-sibilant_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɻ˔",
+        "audio": "5/59/Voiced_retroflex_non-sibilant_fricative.ogg/Voiced_retroflex_non-sibilant_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ç",
+        "audio": "a/ab/Voiceless_palatal_fricative.ogg/Voiceless_palatal_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ʝ",
+        "audio": "a/ac/Voiced_palatal_fricative.ogg/Voiced_palatal_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "x",
+        "audio": "0/0f/Voiceless_velar_fricative.ogg/Voiceless_velar_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɣ",
+        "audio": "4/47/Voiced_velar_fricative.ogg/Voiced_velar_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "χ",
+        "audio": "c/c8/Voiceless_uvular_fricative.ogg/Voiceless_uvular_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ʁ",
+        "audio": "a/af/Voiced_uvular_fricative.ogg/Voiced_uvular_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ħ",
+        "audio": "b/b2/Voiceless_pharyngeal_fricative.ogg/Voiceless_pharyngeal_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ʕ",
+        "audio": "c/cd/Voiced_pharyngeal_fricative.ogg/Voiced_pharyngeal_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "h",
+        "audio": "d/da/Voiceless_glottal_fricative.ogg/Voiceless_glottal_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɦ",
+        "audio": "e/e2/Voiced_glottal_fricative.ogg/Voiced_glottal_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "β̞",
+        "audio": "1/11/Bilabial_approximant.ogg/Bilabial_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ʋ",
+        "audio": "e/ee/Labiodental_approximant.ogg/Labiodental_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ð̞",
+        "audio": null
+    },
+    {
+        "symbol": "ɹ",
+        "audio": "1/1f/Alveolar_approximant.ogg/Alveolar_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ɹ̠",
+        "audio": "3/33/Postalveolar_approximant.ogg/Postalveolar_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ɻ",
+        "audio": "b/bf/Retroflex_Approximant2.oga/Retroflex_Approximant2.oga.mp3"
+    },
+    {
+        "symbol": "j",
+        "audio": "e/e8/Palatal_approximant.ogg/Palatal_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ɰ",
+        "audio": "5/5c/Voiced_velar_approximant.ogg/Voiced_velar_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "˷",
+        "audio": "9/99/Creaky-voiced_glottal_approximant.wav/Creaky-voiced_glottal_approximant.wav.mp3"
+    },
+    {
+        "symbol": "ⱱ̟",
+        "audio": "7/7c/Voiced_bilabial_flap.wav/Voiced_bilabial_flap.wav.mp3"
+    },
+    {
+        "symbol": "ⱱ",
+        "audio": "2/2c/Labiodental_flap.ogg/Labiodental_flap.ogg.mp3"
+    },
+    {
+        "symbol": "ɾ̥",
+        "audio": "c/cb/Voiceless_alveolar_tap.wav/Voiceless_alveolar_tap.wav.mp3"
+    },
+    {
+        "symbol": "ɾ",
+        "audio": "a/a0/Alveolar_tap.ogg/Alveolar_tap.ogg.mp3"
+    },
+    {
+        "symbol": "ɽ̊",
+        "audio": null
+    },
+    {
+        "symbol": "ɽ",
+        "audio": "8/87/Retroflex_flap.ogg/Retroflex_flap.ogg.mp3"
+    },
+    {
+        "symbol": "ɢ̆",
+        "audio": "b/b7/Voiced_uvular_tap.wav/Voiced_uvular_tap.wav.mp3"
+    },
+    {
+        "symbol": "ʡ̮",
+        "audio": "f/f1/Epiglottal_flap.oga/Epiglottal_flap.oga.mp3"
+    },
+    {
+        "symbol": "ʙ̥",
+        "audio": "e/ec/Voiceless_bilabial_trill_with_aspiration.ogg/Voiceless_bilabial_trill_with_aspiration.ogg.mp3"
+    },
+    {
+        "symbol": "ʙ",
+        "audio": "e/e7/Bilabial_trill.ogg/Bilabial_trill.ogg.mp3"
+    },
+    {
+        "symbol": "r̥",
+        "audio": "1/1e/Voiceless_alveolar_trill.ogg/Voiceless_alveolar_trill.ogg.mp3"
+    },
+    {
+        "symbol": "r",
+        "audio": "c/ce/Alveolar_trill.ogg/Alveolar_trill.ogg.mp3"
+    },
+    {
+        "symbol": "r̠",
+        "audio": "a/ae/Voiced_postalveolar_trill.ogg/Voiced_postalveolar_trill.ogg.mp3"
+    },
+    {
+        "symbol": "ɽ̊r̥",
+        "audio": "0/01/Voiceless_retroflex_trill.ogg/Voiceless_retroflex_trill.ogg.mp3"
+    },
+    {
+        "symbol": "ɽr",
+        "audio": "2/29/Voiced_retroflex_trill.ogg/Voiced_retroflex_trill.ogg.mp3"
+    },
+    {
+        "symbol": "ʀ̥",
+        "audio": "8/8d/Voiceless_uvular_trill.ogg/Voiceless_uvular_trill.ogg.mp3"
+    },
+    {
+        "symbol": "ʀ",
+        "audio": "c/cb/Uvular_trill.ogg/Uvular_trill.ogg.mp3"
+    },
+    {
+        "symbol": "ʜ",
+        "audio": "7/7b/Voiceless_epiglottal_trill.ogg/Voiceless_epiglottal_trill.ogg.mp3"
+    },
+    {
+        "symbol": "ʢ",
+        "audio": "1/18/Voiced_epiglottal_trill_2.ogg/Voiced_epiglottal_trill_2.ogg.mp3"
+    },
+    {
+        "symbol": "tɬ",
+        "audio": "9/9f/Voiceless_alveolar_lateral_affricate.ogg/Voiceless_alveolar_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "dɮ",
+        "audio": "3/31/Voiced_alveolar_lateral_affricate.ogg/Voiced_alveolar_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "tꞎ",
+        "audio": "d/db/Voiceless_retroflex_lateral_affricate.ogg/Voiceless_retroflex_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "d𝼅",
+        "audio": "c/c5/Voiced_retroflex_lateral_affricate.ogg/Voiced_retroflex_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "c𝼆",
+        "audio": "c/ce/Voiceless_palatal_lateral_affricate.ogg/Voiceless_palatal_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ɟʎ̝",
+        "audio": "e/e6/Voiced_palatal_lateral_affricate.ogg/Voiced_palatal_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "k𝼄",
+        "audio": "0/02/Voiceless_velar_lateral_affricate.ogg/Voiceless_velar_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ɡʟ̝",
+        "audio": "9/93/Voiced_velar_lateral_affricate.ogg/Voiced_velar_lateral_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ɬ̪",
+        "audio": null
+    },
+    {
+        "symbol": "ɬ",
+        "audio": "e/ea/Voiceless_alveolar_lateral_fricative.ogg/Voiceless_alveolar_lateral_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɮ",
+        "audio": "6/6f/Voiced_alveolar_lateral_fricative.ogg/Voiced_alveolar_lateral_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ꞎ",
+        "audio": "5/54/Voiceless_retroflex_lateral_fricative.ogg/Voiceless_retroflex_lateral_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "𝼅",
+        "audio": "c/ce/Voiced_retroflex_lateral_fricative.wav/Voiced_retroflex_lateral_fricative.wav.mp3"
+    },
+    {
+        "symbol": "𝼆",
+        "audio": "f/fe/Voiceless_palatal_lateral_fricative.ogg/Voiceless_palatal_lateral_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ʎ̝",
+        "audio": "8/88/%CA%8E%CC%9D_IPA_sound.opus/%CA%8E%CC%9D_IPA_sound.opus.mp3"
+    },
+    {
+        "symbol": "𝼄",
+        "audio": "9/99/Voiceless_velar_lateral_fricative.ogg/Voiceless_velar_lateral_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ʟ̝",
+        "audio": "2/24/Voiced_velar_lateral_fricative.ogg/Voiced_velar_lateral_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "l̪",
+        "audio": "f/f8/Voiced_dental_lateral_approximant.ogg/Voiced_dental_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "l̥",
+        "audio": "e/e1/Voiceless_alveolar_lateral_approximant.ogg/Voiceless_alveolar_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "l",
+        "audio": "b/bc/Alveolar_lateral_approximant.ogg/Alveolar_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "l̠",
+        "audio": "5/5b/Voiced_postalveolar_lateral_approximant.ogg/Voiced_postalveolar_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ɭ̊",
+        "audio": null
+    },
+    {
+        "symbol": "ɭ",
+        "audio": "d/d1/Retroflex_lateral_approximant.ogg/Retroflex_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ʎ̥",
+        "audio": null
+    },
+    {
+        "symbol": "ʎ",
+        "audio": "d/d9/Palatal_lateral_approximant.ogg/Palatal_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ʟ̥",
+        "audio": null
+    },
+    {
+        "symbol": "ʟ",
+        "audio": "d/d3/Velar_lateral_approximant.ogg/Velar_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ʟ̠",
+        "audio": "7/73/Uvular_lateral_approximant.ogg/Uvular_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ɺ̥",
+        "audio": "4/4d/Voiceless_alveolar_lateral_flap.wav/Voiceless_alveolar_lateral_flap.wav.mp3"
+    },
+    {
+        "symbol": "ɺ",
+        "audio": "c/c9/Voiced_alveolar_lateral_flap.wav/Voiced_alveolar_lateral_flap.wav.mp3"
+    },
+    {
+        "symbol": "𝼈̥",
+        "audio": "5/55/Voiceless_retroflex_lateral_flap.wav/Voiceless_retroflex_lateral_flap.wav.mp3"
+    },
+    {
+        "symbol": "𝼈",
+        "audio": "3/38/Voiced_retroflex_lateral_flap_%28correct%29.wav/Voiced_retroflex_lateral_flap_%28correct%29.wav.mp3"
+    },
+    {
+        "symbol": "ʎ̮",
+        "audio": "b/bc/Voiced_palatal_lateral_flap.wav/Voiced_palatal_lateral_flap.wav.mp3"
+    },
+    {
+        "symbol": "ʟ̆",
+        "audio": "5/5a/Voiced_velar_lateral_tap.wav/Voiced_velar_lateral_tap.wav.mp3"
+    },
+    {
+        "symbol": "t͡p",
+        "audio": "b/bd/Voiceless_labial-alveolar_plosive.ogg/Voiceless_labial-alveolar_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "k͡p",
+        "audio": "5/5f/Voiceless_labial-velar_plosive.ogg/Voiceless_labial-velar_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɡ͡b",
+        "audio": "1/1f/Voiced_labial-velar_plosive.ogg/Voiced_labial-velar_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "q͡p",
+        "audio": "9/94/Voiceless_labial%E2%80%93uvular_plosive.ogg/Voiceless_labial%E2%80%93uvular_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "ŋ͡m",
+        "audio": "9/99/Labial-velar_nasal_stop.ogg/Labial-velar_nasal_stop.ogg.mp3"
+    },
+    {
+        "symbol": "ʍ",
+        "audio": "a/a7/Voiceless_labio-velar_fricative.ogg/Voiceless_labio-velar_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "w",
+        "audio": "f/f2/Voiced_labio-velar_approximant.ogg/Voiced_labio-velar_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ɥ",
+        "audio": "3/32/LL-Q150_%28fra%29-WikiLucas00-IPA_%C9%A5.wav/LL-Q150_%28fra%29-WikiLucas00-IPA_%C9%A5.wav.mp3"
+    },
+    {
+        "symbol": "ɧ",
+        "audio": "4/42/Voiceless_dorso-palatal_velar_fricative.ogg/Voiceless_dorso-palatal_velar_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɫ",
+        "audio": "d/d3/Velarized_alveolar_lateral_approximant.ogg/Velarized_alveolar_lateral_approximant.ogg.mp3"
+    },
+    {
+        "symbol": "ɠ̊͜ɓ̥",
+        "audio": "3/36/Voiceless-labial%E2%80%93velar-implosive.ogg/Voiceless-labial%E2%80%93velar-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɠ͡ɓ",
+        "audio": "3/37/Voiced-labial-velar-implosive.ogg/Voiced-labial-velar-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɓ",
+        "audio": "3/31/Voiced_bilabial_implosive.ogg/Voiced_bilabial_implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɗ",
+        "audio": "c/c3/Voiced_alveolar_implosive.ogg/Voiced_alveolar_implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ᶑ",
+        "audio": "c/c8/Voiced-retroflex-implosive.ogg/Voiced-retroflex-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ʄ",
+        "audio": "2/2c/Voiced_palatal_implosive.ogg/Voiced_palatal_implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɠ",
+        "audio": "a/a8/Voiced_velar_implosive.ogg/Voiced_velar_implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ʛ",
+        "audio": "0/00/Voiced_uvular_implosive.ogg/Voiced_uvular_implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɓ̥",
+        "audio": "e/e8/Voiceless-bilabial-implosive.ogg/Voiceless-bilabial-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɗ̥",
+        "audio": "f/f2/Voiceless-alveolar-implosive.ogg/Voiceless-alveolar-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ᶑ̥",
+        "audio": "d/d2/Voiceless-retroflex-implosive.ogg/Voiceless-retroflex-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ʄ̥",
+        "audio": "f/fc/Voiceless_palatal_implosive.ogg/Voiceless_palatal_implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ɠ̊",
+        "audio": "c/cc/Voiceless-velar-implosive.ogg/Voiceless-velar-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "ʛ̥",
+        "audio": "3/32/Voiceless-uvular-implosive.ogg/Voiceless-uvular-implosive.ogg.mp3"
+    },
+    {
+        "symbol": "pʼ",
+        "audio": "6/64/Bilabial_ejective_plosive.ogg/Bilabial_ejective_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "tʼ",
+        "audio": "d/d7/Alveolar_ejective_plosive.ogg/Alveolar_ejective_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "ʈʼ",
+        "audio": "b/bc/Retroflex_ejective.ogg/Retroflex_ejective.ogg.mp3"
+    },
+    {
+        "symbol": "cʼ",
+        "audio": "0/0f/Palatal_ejective.ogg/Palatal_ejective.ogg.mp3"
+    },
+    {
+        "symbol": "kʼ",
+        "audio": "a/a0/Velar_ejective_plosive.ogg/Velar_ejective_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "qʼ",
+        "audio": "0/08/Uvular_ejective_plosive.ogg/Uvular_ejective_plosive.ogg.mp3"
+    },
+    {
+        "symbol": "fʼ",
+        "audio": "8/81/Labiodental_ejective_fricative.ogg/Labiodental_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "sʼ",
+        "audio": "7/7c/Alveolar_ejective_fricative.ogg/Alveolar_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ʂʼ",
+        "audio": "d/d9/Retroflex_ejective_fricative.ogg/Retroflex_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɕʼ",
+        "audio": "3/37/Alveolo-palatal_ejective_fricative.ogg/Alveolo-palatal_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "xʼ",
+        "audio": "c/c6/Velar_ejective_fricative.ogg/Velar_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "χʼ",
+        "audio": "6/69/Uvular_ejective_fricative.ogg/Uvular_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ɸʼ",
+        "audio": "7/70/Bilabial_ejective_fricative.ogg/Bilabial_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "θʼ",
+        "audio": "2/22/Dental_ejective_fricative.ogg/Dental_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "ʃʼ",
+        "audio": "7/75/Palato-alveolar_ejective_fricative.ogg/Palato-alveolar_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "t̪θʼ",
+        "audio": "c/cf/Dental_ejective_affricate.ogg/Dental_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "tsʼ",
+        "audio": "4/45/Alveolar_ejective_affricate.ogg/Alveolar_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ʈʂʼ",
+        "audio": "0/09/Retroflex_ejective_affricate.ogg/Retroflex_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "t̠ʃʼ",
+        "audio": "9/91/Palato-alveolar_ejective_affricate.ogg/Palato-alveolar_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "kxʼ",
+        "audio": "b/bf/Velar_ejective_affricate.ogg/Velar_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "qχʼ",
+        "audio": "5/5b/Uvular_ejective_affricate.ogg/Uvular_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "ɬʼ",
+        "audio": "c/cf/Alveolar_lateral_ejective_fricative.ogg/Alveolar_lateral_ejective_fricative.ogg.mp3"
+    },
+    {
+        "symbol": "tɬʼ",
+        "audio": "9/91/Alveolar_lateral_ejective_affricate.ogg/Alveolar_lateral_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "c𝼆ʼ",
+        "audio": "e/e0/Palatal_lateral_ejective_affricate.ogg/Palatal_lateral_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "k𝼄ʼ",
+        "audio": "e/e2/Velar_lateral_ejective_affricate.ogg/Velar_lateral_ejective_affricate.ogg.mp3"
+    },
+    {
+        "symbol": "kʘ",
+        "audio": "2/2b/Clic_bilabial_sourd.ogg/Clic_bilabial_sourd.ogg.mp3"
+    },
+    {
+        "symbol": "kǀ",
+        "audio": "1/1f/Dental_click.ogg/Dental_click.ogg.mp3"
+    },
+    {
+        "symbol": "kǃ",
+        "audio": "3/3c/Postalveolar_click.ogg/Postalveolar_click.ogg.mp3"
+    },
+    {
+        "symbol": "kǁ",
+        "audio": "f/f4/Alveolar_lateral_click.ogg/Alveolar_lateral_click.ogg.mp3"
+    },
+    {
+        "symbol": "k𝼊",
+        "audio": "5/5a/Retrflx_click.wav/Retrflx_click.wav.mp3"
+    },
+    {
+        "symbol": "kǂ",
+        "audio": "8/89/Palatoalveolar_click.ogg/Palatoalveolar_click.ogg.mp3"
+    },
+    {
+        "symbol": "i",
+        "audio": "9/91/Close_front_unrounded_vowel.ogg/Close_front_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "y",
+        "audio": "e/ea/Close_front_rounded_vowel.ogg/Close_front_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɨ",
+        "audio": "5/53/Close_central_unrounded_vowel.ogg/Close_central_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ʉ",
+        "audio": "6/66/Close_central_rounded_vowel.ogg/Close_central_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɯ",
+        "audio": "e/e8/Close_back_unrounded_vowel.ogg/Close_back_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "u",
+        "audio": "5/5d/Close_back_rounded_vowel.ogg/Close_back_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɪ",
+        "audio": "4/4c/Near-close_near-front_unrounded_vowel.ogg/Near-close_near-front_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ʏ",
+        "audio": "e/e3/Near-close_near-front_rounded_vowel.ogg/Near-close_near-front_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ʊ",
+        "audio": "d/d5/Near-close_near-back_rounded_vowel.ogg/Near-close_near-back_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "e",
+        "audio": "6/6c/Close-mid_front_unrounded_vowel.ogg/Close-mid_front_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ø",
+        "audio": "5/53/Close-mid_front_rounded_vowel.ogg/Close-mid_front_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɘ",
+        "audio": "6/60/Close-mid_central_unrounded_vowel.ogg/Close-mid_central_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɵ",
+        "audio": "b/b5/Close-mid_central_rounded_vowel.ogg/Close-mid_central_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɤ",
+        "audio": "2/26/Close-mid_back_unrounded_vowel.ogg/Close-mid_back_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "o",
+        "audio": "8/84/Close-mid_back_rounded_vowel.ogg/Close-mid_back_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "e̞",
+        "audio": "e/e0/Mid_front_unrounded_vowel.ogg/Mid_front_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ø̞",
+        "audio": "e/ee/Mid_front_rounded_vowel.ogg/Mid_front_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ə",
+        "audio": "d/d9/Mid-central_vowel.ogg/Mid-central_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɤ̞",
+        "audio": "d/d8/%C9%A4%CC%9E_IPA_sound.opus/%C9%A4%CC%9E_IPA_sound.opus.mp3"
+    },
+    {
+        "symbol": "o̞",
+        "audio": "a/a6/Mid_back_rounded_vowel.ogg/Mid_back_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɛ",
+        "audio": "7/71/Open-mid_front_unrounded_vowel.ogg/Open-mid_front_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "œ",
+        "audio": "9/9f/Open-mid_front_rounded_vowel_%282%29.ogg/Open-mid_front_rounded_vowel_%282%29.ogg.mp3"
+    },
+    {
+        "symbol": "ɜ",
+        "audio": "0/01/Open-mid_central_unrounded_vowel.ogg/Open-mid_central_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɞ",
+        "audio": "d/d9/Open-mid_central_rounded_vowel.ogg/Open-mid_central_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ʌ",
+        "audio": "8/80/PR-open-mid_back_unrounded_vowel2.ogg/PR-open-mid_back_unrounded_vowel2.ogg.mp3"
+    },
+    {
+        "symbol": "ɔ",
+        "audio": "d/d0/PR-open-mid_back_rounded_vowel.ogg/PR-open-mid_back_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "æ",
+        "audio": "c/c9/Near-open_front_unrounded_vowel.ogg/Near-open_front_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɐ",
+        "audio": "2/22/Near-open_central_unrounded_vowel.ogg/Near-open_central_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "a",
+        "audio": "0/0e/PR-open_front_unrounded_vowel.ogg/PR-open_front_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɶ",
+        "audio": "c/c1/Open_front_rounded_vowel.ogg/Open_front_rounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ä",
+        "audio": "5/50/Open_central_unrounded_vowel.ogg/Open_central_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɑ",
+        "audio": "e/e5/Open_back_unrounded_vowel.ogg/Open_back_unrounded_vowel.ogg.mp3"
+    },
+    {
+        "symbol": "ɒ",
+        "audio": "3/31/PR-open_back_rounded_vowel.ogg/PR-open_back_rounded_vowel.ogg.mp3"
+    }
+]

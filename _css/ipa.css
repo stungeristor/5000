@@ -1,0 +1,270 @@
+body {
+    padding: 1em;
+}
+
+#hidden-audio,
+.audio-link,
+.dict-details.un-active {
+    display: none;
+}
+
+
+.IPA {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'  width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>🔊</text></svg>") 16 0, auto;
+
+}
+
+
+.wikitable {
+    background-color: var(--background-color-interactive-subtle);
+    color: var(--color-base);
+    margin: 1em 0;
+    border: 1px solid var(--border-color-base);
+    border-collapse: collapse;
+    font-size: 95%;
+}
+
+.wikitable>tr>th,
+.wikitable>*>tr>th {
+    background-color: var(--background-color-neutral);
+    color: var(--color-emphasized);
+    font-weight: bold;
+    text-align: center;
+}
+
+.wikitable>tr>th,
+.wikitable>tr>td,
+.wikitable>*>tr>th,
+.wikitable>*>tr>td {
+    border: 1px solid var(--border-color-divider);
+    padding: 0.2em 0.4em;
+}
+
+.wikitable caption {
+    font-weight: bold;
+    padding: 0.2em;
+}
+
+.wikitable,
+.mw-parser-output .IPA-common-captioned {
+    border-radius: 5px;
+}
+
+.mw-parser-output .IPA-common-captioned {
+    border: 1px solid var(--border-color-base, #a2a9b1);
+    background-color: var(--background-color-neutral-subtle, #f8f9fa);
+    color: var(--color-base, #202122);
+    padding: 0.3em
+}
+
+.mw-parser-output .IPA-common-caption {
+    padding: 0.3em;
+    text-align: center;
+    background-color: var(--box-shadow-color-transparent);
+    color: var(--color-base, #202122);
+    font-weight: bold
+}
+
+.mw-parser-output .IPA-common-table {
+    margin: auto
+}
+
+.mw-parser-output .IPA-common-table .wraplinks .selflink {
+    white-space: normal
+}
+
+.mw-parser-output .IPA-common-constable th {
+    font-weight: normal
+}
+
+.mw-parser-output .IPA-common-constable th:not(.IPA-pulmonic-mannerarrow)[scope="col"] {
+    text-align: center;
+    vertical-align: middle;
+    padding-left: 0;
+    padding-right: 0;
+    max-width: 4em
+}
+
+.mw-parser-output .IPA-common-constable th:not(.IPA-pulmonic-placearrow)[scope="row"] {
+    text-align: left;
+    vertical-align: middle
+}
+
+.mw-parser-output .IPA-common-constable td {
+    vertical-align: middle
+}
+
+.mw-parser-output .IPA-common-constable:not(.IPA-common-audiotable) td:not([colspan]) {
+    text-align: center;
+    max-width: 1.2em;
+    min-width: 1.2em;
+    padding: 0.1em 0.2em;
+    font-size: 125%;
+}
+
+.mw-parser-output .IPA-common-audiotable td {
+    padding: 0
+}
+
+.mw-parser-output .IPA-common-noleftborder {
+    border-left: none
+}
+
+.mw-parser-output .IPA-common-norightborder {
+    border-right: none
+}
+
+.mw-parser-output .IPA-common-notopborder {
+    border-top: none
+}
+
+.mw-parser-output .IPA-common-nobottomborder {
+    border-bottom: none
+}
+
+.mw-parser-output .IPA-common-shaded {
+    background-color: var(--background-color-disabled, #c8ccd1)
+}
+
+.mw-parser-output .IPA-common-notes {
+    text-align: left;
+    font-size: 85%
+}
+
+.mw-parser-output .IPA-common-notes>div ul {
+    font-weight: normal;
+    line-height: inherit
+}
+
+.mw-parser-output .IPA-common-notes>div ul li {
+    word-spacing: -0.125em
+}
+
+.mw-parser-output .IPA-audiocell {
+    width: 40px;
+    text-align: center
+}
+
+.mw-parser-output .IPA-audiocell-symbol {
+    font-size: 120%
+}
+
+.mw-parser-output .IPA-audiocell-audio {
+    height: 20px
+}
+
+.mw-parser-output .IPA-audiocell-audio .ext-phonos-attribution {
+    margin-left: 0
+}
+
+@media(min-width:640px) {
+    .mw-parser-output .IPA-common {
+        width: fit-content
+    }
+
+    .mw-parser-output .IPA-common::after {
+        content: "";
+        display: block;
+        clear: both
+    }
+
+    .mw-parser-output .IPA-common-notes>div {
+        float: right
+    }
+
+    .mw-parser-output .IPA-common-notes>div ul {
+        white-space: nowrap
+    }
+}
+
+@media screen {
+    html.skin-theme-clientpref-night .mw-parser-output .IPA-common-caption {
+        background-color: #262600
+    }
+}
+
+@media screen and (prefers-color-scheme:dark) {
+    html.skin-theme-clientpref-os .mw-parser-output .IPA-common-caption {
+        background-color: #262600
+    }
+}
+
+.mw-parser-output .IPA-pulmonic-placearrow {
+    border-bottom: none;
+    text-align: right
+}
+
+.mw-parser-output .IPA-pulmonic-mannerarrow {
+    border-top: none;
+    text-align: left;
+    vertical-align: bottom
+}
+
+.mw-parser-output .IPA-pulmonic-main td:nth-child(even),
+.mw-parser-output .IPA-pulmonic-main td:nth-child(9):not(.IPA-common-rightborder),
+.mw-parser-output .IPA-pulmonic-main td:nth-child(11):not(.IPA-common-rightborder) {
+    border-right: none
+}
+
+.mw-parser-output .IPA-pulmonic-main td:nth-child(odd),
+.mw-parser-output .IPA-pulmonic-main td:nth-child(10):not(.IPA-common-leftborder),
+.mw-parser-output .IPA-pulmonic-main td:nth-child(12):not(.IPA-common-leftborder) {
+    border-left: none
+}
+
+
+
+
+
+
+/* POPUP */
+.popup-container {
+    width: calc(100% - 14px);
+    max-width: 686px;
+    /* never wider than screen - safe margins */
+    min-width: 280px;
+    /* readable on small phones */
+    max-height: 61.8vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: absolute;
+    z-index: 2000;
+    background-color: var(--background-color-interactive--hover);
+    border: 1px solid var(--border-color-base);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    box-sizing: border-box;
+    display: block;
+    color: var(--color-base--hover);
+    font-family: 'GIUN_TAHOMA';
+    padding: 0 10px 10px 10px;
+    cursor: default;
+    /* important */
+    user-select: text;
+    -webkit-user-select: text;
+    /* allow selecting text inside */
+    touch-action: manipulation;
+    /* better mobile feel */
+    will-change: left, top;
+    /* helps iOS rendering during drag */
+    transform: translate3d(0, 0, 0);
+    /* force GPU layer – smoother drag */
+    -webkit-user-drag: none;
+    /* prevent image/text drag interference */
+}
+
+.popup-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.popup-close-btn::after {
+    content: '❌';
+}

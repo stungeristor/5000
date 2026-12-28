@@ -1,0 +1,167 @@
+[
+  {
+    "id": "International_Phonetic_Alphabet",
+    "en": "The International Phonetic Alphabet is an alphabetic system of phonetic notation based primarily on the Latin script. It was designed by the International Phonetic Association to provide a standardized, unambiguous representation of the sounds of all spoken languages.",
+    "vi": "Hệ thống ký tự dùng để ghi lại cách phát âm chuẩn của các ngôn ngữ. Hệ thống này giúp người học nhìn vào là biết chính xác cách đọc một từ mà không bị nhầm lẫn."
+  },
+  {
+    "id": "Pulmonic_consonant",
+    "en": "A pulmonic consonant is a speech sound produced by obstructing an airflow that originates entirely from the lungs. This type represents the vast majority of consonants found across the human languages of the world.",
+    "vi": "Phụ âm được tạo ra bằng cách cản trở luồng hơi đi từ phổi lên. Hầu hết các phụ âm thông thường trong các ngôn ngữ đều thuộc nhóm này."
+  },
+  {
+    "id": "Consonant",
+    "en": "A consonant is a speech sound that is articulated with a complete or partial closure of the vocal tract. It contrasts with vowels, which are produced with an open vocal tract that allows air to escape without significant friction.",
+    "vi": "Phụ âm là những âm mà khi phát ra, luồng hơi từ phổi sẽ bị chặn lại một phần hoặc hoàn toàn bởi môi, răng hoặc lưỡi. Định nghĩa này ngược lại với nguyên âm, vốn là những âm có luồng hơi đi ra tự do."
+  },
+  {
+    "id": "Voice_(phonetics)",
+    "en": "Voice refers to the articulatory process where the vocal cords vibrate during the pronunciation of a specific speech sound. It serves as a primary phonemic distinction, separating pairs of sounds that are identical in every other aspect.",
+    "vi": "Phụ âm hữu thanh, đặc trưng bởi hiện tượng dây thanh quản trong cổ họng rung lên khi phát âm. Sự rung động này là yếu tố chính để phân biệt chúng với các phụ âm vô thanh có cùng vị trí cấu âm."
+  },
+  {
+    "id": "Voicelessness",
+    "en": "Voicelessness is the production of speech sounds without any accompanying vibration of the vocal cords. During this process, the glottis remains wide open, allowing air from the lungs to pass through freely without causing tension.",
+    "vi": "Phụ âm vô thanh, tức là những âm được tạo ra chỉ bằng luồng hơi mà không làm rung dây thanh quản. Khi phát các âm này, thanh môn mở rộng để hơi thoát ra tự nhiên."
+  },
+  {
+    "id": "Place_of_articulation",
+    "en": "The place of articulation defines the exact point of contact where an obstruction occurs within the vocal tract. This involves the interaction between an active articulator, like the tongue, and a passive articulator, like the upper teeth or palate.",
+    "vi": "Vị trí cấu âm, dùng để chỉ nơi xảy ra sự cản trở luồng hơi trong đường tiếng. Đây là điểm tiếp xúc giữa một cơ quan chủ động như lưỡi và một cơ quan bị động như răng hoặc vòm miệng."
+  },
+  {
+    "id": "Manner_of_articulation",
+    "en": "The manner of articulation describes how the tongue, lips, and other speech organs modify the airflow to produce a sound. It classifies whether the air is completely blocked, restricted to create friction, or allowed to pass through the nasal cavity.",
+    "vi": "Phương thức cấu âm, mô tả cách các cơ quan như môi và lưỡi điều tiết luồng hơi để tạo âm. Khái niệm này phân loại xem luồng hơi bị chặn hoàn toàn, bị ép qua khe hẹp hay đi lên mũi."
+  },
+  {
+    "id": "Labial_consonant",
+    "en": "A labial consonant is a speech sound that is articulated using one or both lips as active or passive structures. This broad category includes both sounds made by bringing both lips together and those made by touching the lower lip to the teeth.",
+    "vi": "Phụ âm môi, thuật ngữ chung cho các âm được tạo ra bằng cách sử dụng một hoặc cả hai môi. Nhóm này bao gồm cả phụ âm hai môi và phụ âm môi-răng."
+  },
+  {
+    "id": "Coronal_consonant",
+    "en": "A coronal consonant is produced by utilizing the highly flexible front section of the tongue, specifically the tip or the blade. These consonants are incredibly common and can target various passive areas ranging from the teeth to the hard palate.",
+    "vi": "Phụ âm đầu lưỡi, được tạo ra bằng phần phía trước linh hoạt của lưỡi bao gồm đầu lưỡi hoặc phiến lưỡi. Đây là nhóm âm rất phổ biến, nơi lưỡi có thể tiếp xúc từ vùng răng cửa phía trên lên đến vòm cứng."
+  },
+  {
+    "id": "Dorsal_consonant",
+    "en": "A dorsal consonant is articulated primarily using the back or main body of the tongue, which is known as the dorsum. This part of the tongue rises or moves toward the roof of the mouth, creating sounds at the velum, uvula, or hard palate.",
+    "vi": "Phụ âm thân lưỡi hoặc mặt lưỡi, được phát âm bằng cách để lưỡi thoải mái, chạm đầu lưỡi vào vùng răng cửa phía dưới. Phần lưng hoặc mặt sau của lưỡi sẽ bị nâng lên hướng về phía trần miệng để tạo ra các âm ở vòm mềm hoặc vòm cứng."
+  },
+  {
+    "id": "Laryngeal_consonant",
+    "en": "A laryngeal consonant is a speech sound articulated inside the larynx rather than in the oral cavity. It utilizes structures like the vocal cords, aryepiglottic folds, or the epiglottis itself to modify the escaping air stream.",
+    "vi": "Phụ âm thanh quản, những âm được cấu âm trực tiếp bên trong thanh quản thay vì khoang miệng. Cơ chế này sử dụng dây thanh hoặc nắp thanh quản để điều chỉnh luồng hơi thoát ra."
+  },
+  {
+    "id": "Bilabial_consonant",
+    "en": "A bilabial consonant is articulated by bringing both the upper and lower lips together to modify or stop the airflow. Common examples found in many world languages include the English sounds represented by the letters 'p', 'b', and 'm'.",
+    "vi": "Phụ âm hai môi, được tạo ra khi mím cả môi trên và môi dưới lại với nhau để chặn hoặc điều tiết luồng hơi. Ví dụ điển hình là các âm tương đương với chữ 'm', 'p', 'b' trong nhiều ngôn ngữ."
+  },
+  {
+    "id": "Labiodental_consonant",
+    "en": "A labiodental consonant is formed by placing the lower lip into direct contact with the upper front teeth. This positioning restricts the airflow to create a buzzing or hissing sound, as heard in the English pronunciations of 'f' and 'v'.",
+    "vi": "Phụ âm môi-răng, hình thành khi để môi dưới tiếp xúc trực tiếp với phần răng cửa trên. Vị trí này giới hạn luồng hơi để tạo ra tiếng xát, giống như cách phát âm chữ 'f' hoặc 'v'."
+  },
+  {
+    "id": "Linguolabial_consonant",
+    "en": "A linguolabial consonant is produced by extended movement of the tongue tip or blade until it touches the upper lip. These unique speech sounds are globally rare, appearing primarily in a small group of languages natively spoken in Vanuatu.",
+    "vi": "Phụ âm lưỡi-môi, được tạo ra bằng cách đưa đầu lưỡi hoặc phiến lưỡi ra chạm vào môi trên. Đây là một kiểu cấu âm rất hiếm trên thế giới, chủ yếu xuất hiện ở một số ngôn ngữ tại đảo quốc Vanuatu."
+  },
+  {
+    "id": "Dental_consonant",
+    "en": "A dental consonant is articulated with the tongue placed directly against or very close to the upper teeth. English features these sounds in the words 'think' and 'that', where the tongue interacts tightly with the upper incisors.",
+    "vi": "Phụ âm răng, xuất hiện khi đặt đầu lưỡi chạm vào hoặc để rất gần với mặt sau của răng cửa trên. Ví dụ rõ nhất là tổ hợp âm 'th' trong các từ tiếng Anh như 'think' hay 'that'."
+  },
+  {
+    "id": "Alveolar_consonant",
+    "en": "An alveolar consonant is articulated by touching or approaching the tongue to the bony ridge located right behind the upper teeth. This specific area is known as the alveolar ridge, and it produces common sounds like 't', 'd', 's', and 'n' in English.",
+    "vi": "Phụ âm lợi, được cấu âm bằng cách đưa lưỡi chạm vào phần gờ xương (lợi) ngay sau răng cửa trên. Vị trí này tạo ra các âm rất quen thuộc như 't', 'd', 'n', 'l'."
+  },
+  {
+    "id": "Postalveolar_consonant",
+    "en": "A postalveolar consonant is a speech sound articulated with the tongue near or touching the back slope of the alveolar ridge. This location is slightly further back than a standard alveolar sound, creating English phonemes like the 'sh' in 'ship' or 'ch' in 'church'.",
+    "vi": "Phụ âm sau lợi, được phát âm ở vị trí lùi sâu hơn phần gờ lợi một chút. Vị trí này chịu trách nhiệm tạo ra các âm như 'sh' trong 'ship' hoặc 'ch' trong 'church' của tiếng Anh."
+  },
+  {
+    "id": "Retroflex_consonant",
+    "en": "A retroflex consonant is articulated by curling the tip of the tongue upward and backward against the hard palate. This creates a distinct acoustic quality that is widely found in Indo-Aryan languages like Hindi, as well as many dialects of Vietnamese.",
+    "vi": "Phụ âm quặt lưỡi, được tạo ra khi uốn đầu lưỡi cong ngược lên trên và hướng về phía sau vòm miệng cứng. Đây là đặc trưng phát âm của các âm như 'tr', 'r', 's' trong một số phương ngữ tiếng Việt."
+  },
+  {
+    "id": "Alveolo-palatal_consonant",
+    "en": "An alveolo-palatal consonant is made by raising the body of the tongue toward the hard palate while the blade rests behind the alveolar ridge. The resulting sounds are intermediate between postalveolar and palatal, appearing prominently in Mandarin Chinese, Polish, and Japanese.",
+    "vi": "Phụ âm lợi-vòm, hình thành bằng cách để đầu lưỡi chạm vào phần trên răng cửa phía dưới, thân lưỡi sẽ được nâng lên về phía vòm cứng, trong khi phiến lưỡi nằm ngay sau gờ lợi. Nhóm âm trung gian này xuất hiện nhiều trong tiếng Trung (các âm x, q, j), tiếng Nhật, phương ngữ Nam Bộ của tiếng việt (gi)."
+  },
+  {
+    "id": "Velar_consonant",
+    "en": "A velar consonant is articulated by elevating the back part of the tongue against the soft palate, which is also called the velum. English utilizes this location to construct everyday consonant sounds such as 'k', 'g', and the 'ng' sound at the end of 'sing'.",
+    "vi": "Phụ âm vòm mềm (hoặc ngạc mềm), được cấu âm khi để lưỡi thoải mái, chạm đầu lưỡi vào vùng răng cửa phía dưới, phần cuống lưỡi sẽ được nâng lên chạm vào vùng thịt mềm phía sâu trong vòm họng. Các âm tương ứng với chữ 'k', 'g' và 'ng' đều được tạo ra từ vị trí này."
+  },
+  {
+    "id": "Uvular_consonant",
+    "en": "A uvular consonant is articulated by raising the back of the tongue to touch or approach the uvula, the small dangling appendage at the back of the soft palate. This place of articulation is famous for producing the standard 'r' sound found in Parisian French and German.",
+    "vi": "Phụ âm lưỡi gà, được tạo ra bằng cách đẩy sâu đầu lưỡi vào vùng lợi phía dưới răng cửa phía dưới, phần sau của lưỡi sẽ được nâng lên tiếp xúc hoặc đến gần phần lưỡi gà ở cuối vòm miệng. Vị trí này tạo nên âm 'r' khàn đặc trưng trong tiếng Pháp hoặc tiếng Đức."
+  },
+  {
+    "id": "Pharyngeal_consonant",
+    "en": "A pharyngeal consonant is a speech sound formed primarily by contracting the muscles within the pharynx, which is located in the deep throat. It is an uncommon articulation globally, but it serves as a major defining feature of Afroasiatic languages like Arabic.",
+    "vi": "Phụ âm hầu, âm thanh được tạo ra chủ yếu bằng cách co các cơ trong khoang hầu ở sâu dưới cổ họng. Đây là kiểu cấu âm ít phổ biến ở các ngôn ngữ thông thường nhưng lại là đặc trưng lớn của tiếng Ả Rập."
+  },
+  {
+    "id": "Glottal_consonant",
+    "en": "A glottal consonant is articulated using the vocal cords directly as the primary restricting mechanism inside the glottis. This category includes the English 'h' sound as well as the glottal stop, which is the brief catch in the throat heard in the middle of 'uh-oh'.",
+    "vi": "Phụ âm thanh hầu, sử dụng trực tiếp các dây thanh quản làm cơ chế cản trở luồng hơi bên trong thanh môn. Nhóm này gồm âm 'h' nhẹ hoặc âm tắc thanh hầu (tiếng khựng lại ở cổ họng)."
+  },
+  {
+    "id": "Nasal_stop",
+    "en": "A nasal stop is a consonant produced by completely blocking the oral cavity while keeping the velum lowered to let air escape through the nose. Because air flows continuously through the nasal passages, these sounds lack the sudden burst of air associated with oral stops.",
+    "vi": "Phụ âm mũi, được tạo ra bằng cách đóng kín khoang miệng và hạ vòm mềm để luồng hơi thoát hoàn toàn ra đường mũi. Các âm như 'm', 'n', 'ng' là ví dụ cơ bản cho nhóm này."
+  },
+  {
+    "id": "Plosive",
+    "en": "A plosive is an oral stop consonant in which the vocal tract is blocked entirely, cutting off all airflow temporarily. When the block is suddenly opened by the articulators, a small burst of air escapes, producing a characteristic popping sound.",
+    "vi": "Phụ âm tắc (hoặc âm bật hơi), hình thành khi đường tiếng bị chặn hoàn toàn khiến luồng hơi dừng lại một nhịp, sau đó mở ra đột ngột để hơi bật mạnh ra ngoài tạo thành tiếng nổ nhẹ."
+  },
+  {
+    "id": "Implosive",
+    "en": "An implosive is a consonant sound produced by a mixed glottalic ingressive and pulmonic egressive airflow mechanism. During its production, the speaker lowers the larynx to rarefy the air in the vocal tract before releasing the closure, creating an inward gulping or sucking sound.",
+    "vi": "Phụ âm hút vào, loại âm được tạo ra bằng cách hạ thấp thanh quản để làm giảm áp suất không khí bên trong đường tiếng trước khi mở khoang miệng. Cơ chế này khiến luồng khí bên ngoài bị hút ngược vào trong một nhịp, tạo nên âm thanh giống như tiếng đớp hơi hoặc tiếng mút nhẹ."
+  },
+  {
+    "id": "Sibilant",
+    "en": "A sibilant is a specific type of fricative or affricate consonant characterized by a sharp, high-pitched hissing sound. This acoustic property is achieved by directing a jet of air through a narrow channel between the tongue and teeth.",
+    "vi": "Phụ âm xuýt, một loại âm xát hoặc âm tắc-xát có âm hưởng sắc và có tiếng xì rõ rệt. Âm thanh này được tạo ra khi ép luồng khí đi qua một khe cực hẹp giữa lưỡi và răng cửa."
+  },
+  {
+    "id": "Affricate",
+    "en": "An affricate is a complex consonant sound that begins with a complete closure of the vocal tract like a plosive, but releases into a friction-heavy sound like a fricative. A clear English example is the 'ch' sound in 'chair', which combines a 't' stop with a 'sh' friction.",
+    "vi": "Phụ âm tắc-xát, một loại âm kép bắt đầu bằng việc chặn luồng hơi hoàn toàn (giống âm tắc) nhưng khi buông ra lại giải phóng hơi từ từ qua khe hẹp để tạo tiếng cọ xát (giống âm xát)."
+  },
+  {
+    "id": "Fricative",
+    "en": "A fricative is a consonant produced by forcing an air stream through a narrow channel made by holding two articulators close together. This tight space causes the passing air to become turbulent, creating a continuous, audible friction sound like 's' or 'f'.",
+    "vi": "Phụ âm xát, được tạo ra bằng cách ép luồng hơi đi qua một khe hẹp giữa hai cơ quan cấu âm đặt gần nhau. Sự chật hẹp này khiến không khí bị xáo trộn và tạo ra tiếng ma sát liên tục như 's', 'f', 'v'."
+  },
+  {
+    "id": "Approximant",
+    "en": "An approximant is a consonant sound produced by bringing the articulators close together without narrowing the vocal tract enough to cause turbulent friction. They are highly vowel-like in nature and include familiar semi-vowels such as the English 'w' and 'y' sounds.",
+    "vi": "Phụ âm tiếp cận, được tạo ra khi các cơ quan cấu âm lại gần nhau nhưng không đủ hẹp để tạo ra tiếng ma sát lớn. Bản chất của nhóm này rất gần với nguyên âm, ví dụ như âm 'w' hoặc 'y' trong tiếng Anh."
+  },
+  {
+    "id": "Tap_and_flap_consonants",
+    "en": "Tap and flap consonants are speech sounds produced by a single, highly rapid muscular contraction that throws one articulator against another. This event is extremely brief and can be heard in the quick American pronunciation of 'tt' in the word 'butter'.",
+    "vi": "Phụ âm vỗ, âm thanh xuất hiện khi một cơ quan cấu âm (thường là lưỡi) đập nhanh một phát vào một cơ quan khác rồi rụt lại ngay. Kiểu âm này nghe thấy rõ trong cách phát âm nhanh chữ 'tt' ở từ 'butter' của tiếng Anh-Mỹ."
+  },
+  {
+    "id": "Trill_consonant",
+    "en": "A trill consonant is a sound produced by multiple rapid vibrations between an active articulator and a passive articulator. The vibration is driven completely by the passing stream of air, as seen in the rolled 'r' sound of Spanish or Italian.",
+    "vi": "Phụ âm rung, âm thanh được tạo ra bởi chuỗi rung động nhanh liên tiếp giữa cơ quan cấu âm chủ động và bị động dưới áp lực của luồng hơi. Âm này tương đương với âm 'r' uốn lưỡi rung trong tiếng Tây Ban Nha hoặc tiếng Ý."
+  },
+  {
+    "id": "Lateral_consonant",
+    "en": "A lateral consonant is a speech sound produced by directing the airstream along the sides of the tongue rather than straight down the center. This occurs because the center of the tongue contacts the roof of the mouth, blocking the middle pathway as heard in the English 'l'.",
+    "vi": "Phụ âm bên, loại âm được tạo ra bằng cách dùng phần giữa của lưỡi chặn đứng vòm miệng, buộc luồng hơi phải thoát ra bằng hai bên rìa lưỡi. Ví dụ phổ biến nhất là âm tương đương chữ 'l'."
+  }
+]
