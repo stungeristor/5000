@@ -437,6 +437,19 @@ body {
     border: 2px solid transparent;
 }
 
+.dict-content>.top-g>li[data-hw].last-play::before,
+.topic-details>.top-g>li[data-hw].last-play::before {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    transform: translate(-50%);
+    width: 10px;
+    height: 10px;
+    background-color: crimson;
+    border-radius: 50%;
+}
+
 .dict-content>.top-g>li[data-hw] .word-text,
 .topic-details>.top-g>li[data-hw] .word-text {
     font-size: 2rem;
@@ -468,7 +481,7 @@ body {
     display: inline-block;
     background-repeat: no-repeat;
     background-position: left top !important;
-    background-size: 80%;
+    background-size: 75%;
     vertical-align: -6px;
     margin-bottom: -8px;
     font-size: unset;
@@ -503,7 +516,7 @@ body {
 .audio_play_button.playing::after {
     content: "";
     position: absolute;
-    bottom: 7px;
+    bottom: 9px;
     left: 40%;
     transform: translateX(-50%);
     width: 4px;

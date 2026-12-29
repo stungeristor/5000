@@ -806,7 +806,12 @@ function handleAudioPlayButtonClick(e) {
     const wordInfo = audioButton.closest('.word-info');
     if (!wordInfo) return;
 
+
+    if (last_word_info_clicked) {
+        last_word_info_clicked.classList.remove('last-play');
+    }
     last_word_info_clicked = wordInfo;
+    last_word_info_clicked.classList.add('last-play');
 
     const audioTypes = [
         'pron-uk',
