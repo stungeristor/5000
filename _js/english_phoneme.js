@@ -98,118 +98,114 @@ function handleVideoEnded(video) {
     // label ? label.style.display = 'block' : null;
 };
 
+
+
+
+
+
+
+
+
+
+
+
+/* POPUP */
+
+
+const PHONEME_DB_NAME = '5000_Phoneme_DB';
+
+const getTargetSrc = (url) => (url ? `${VIDEO_PREFIX}${url}${VIDEO_FILE_TYPE}` : '');
+
+const escapeHtml = (str = '') =>
+    String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+const formatPhonemeHTML = (phoneme, trackClass, includeNoad = true) => {
+    if (!phoneme) return '';
+    const noad = includeNoad && typeof IPAtoNOAD === 'function' ? IPAtoNOAD(phoneme) : '';
+    const noadHtml = noad && noad !== phoneme
+        ? `<span class="phoneme-subtitle noad-phoneme">${noad}<span></span></span>`
+        : '';
+    return `<span class="phoneme-subtitle ${trackClass}-phoneme">${phoneme}<span></span></span>${noadHtml}`;
+};
+let lastPlayedCell = { key: null, index: null, trackPlayed: null };
+let HIDDEN_VIDEO_PLAYER = null;
+
 /**
  * Click on a[id] to show quickplay popup
  */
-let lastPlayedCell = { key: null, index: null, trackPlayed: null };
-let HIDDEN_VIDEO_PLAYER;
 
 async function quickPlay(dataKeyName, dataKeyNameIndex) {
-    const dataset = (typeof APP_DATA !== 'undefined' && APP_DATA.ENGLISH_PHONEME_JSON) || {};
-    const itemData = dataset[dataKeyName] && dataset[dataKeyName][dataKeyNameIndex];
-
+    const itemData = APP_DATA?.ENGLISH_PHONEME_JSON?.[dataKeyName]?.[dataKeyNameIndex];
     if (!itemData) return;
 
-    if (!HIDDEN_VIDEO_PLAYER) return;
+    if (!HIDDEN_VIDEO_PLAYER) {
+        HIDDEN_VIDEO_PLAYER = createMediaCaching(
+            'video',
+            'hidden-video',
+            '',
+            '',
+            phonemeQuickPlayer,
+            PHONEME_DB_NAME
+        );
+    }
 
-    if (!phonemeQuickPlayer.classList.contains('active')) {
+    if (typeof phonemeQuickPlayer !== 'undefined' && !phonemeQuickPlayer.classList.contains('active')) {
         phonemeQuickPlayer.classList.add('active');
     }
 
+    const label = phonemeQuickPlayer.querySelector('p');
+    const isSameCell = lastPlayedCell.key === dataKeyName && lastPlayedCell.index === dataKeyNameIndex;
 
-    const label = HIDDEN_VIDEO_PLAYER.closest('.phoneme-player')?.querySelector('p');
-    // label ? label.style.display = 'none' : null;
-
-    let selectedLink = '', selectedPhoneme = '';
-
-    const checkAorB = () => {
-        if (itemData.a.phoneme) {
-            selectedPhoneme = itemData.a.phoneme;
-            const noad = IPAtoNOAD(itemData.a.phoneme);
-            if (noad !== selectedPhoneme) selectedPhoneme = `${selectedPhoneme} / ${noad}`;
-            selectedLink = itemData.a.link;
-            lastPlayedCell.trackPlayed = 'a';
-        } else {
-            selectedPhoneme = itemData.b.phoneme;
-            selectedLink = itemData.b.link
-            lastPlayedCell.trackPlayed = 'b';
-        }
-    }
-
-
-    // Check if clicking the same cell consecutively
-    if (lastPlayedCell.key === dataKeyName && lastPlayedCell.index === dataKeyNameIndex) {
-        if (lastPlayedCell.trackPlayed === 'a' && itemData.b?.link) {
-            selectedLink = itemData.b.link;
-            selectedPhoneme = itemData.b?.phoneme;
-            lastPlayedCell.trackPlayed = 'b';
-        } else {
-            checkAorB();
-        }
+    let track;
+    if (isSameCell && lastPlayedCell.trackPlayed === 'a' && itemData.b?.link) {
+        track = 'b';
     } else {
-        // First time clicking this cell, prioritize a.link
+        track = itemData.a?.phoneme ? 'a' : 'b';
         lastPlayedCell.key = dataKeyName;
         lastPlayedCell.index = dataKeyNameIndex;
-        checkAorB();
     }
 
+    const trackData = itemData[track];
+    if (!trackData) return;
 
-    label ? label.innerHTML = `/ ${selectedPhoneme} /` : null;
+    lastPlayedCell.trackPlayed = track;
 
-    if (!selectedLink) return;
+    if (label) {
+        label.innerHTML = formatPhonemeHTML(trackData.phoneme, track, track === 'a');
+    }
 
-    let targetSrc = `${VIDEO_PREFIX}${selectedLink}${VIDEO_FILE_TYPE}`;
+    const targetSrc = getTargetSrc(trackData.link);
+    if (!targetSrc) return;
+
     // Handle audio state transitions seamlessly
     HIDDEN_VIDEO_PLAYER.loadAndPlay(targetSrc);
 }
-
 
 /**
  * Click on a[id] to show popup
  */
 function showPopup(e, dataKeyName, dataKeyNameIndex) {
-    const dataset = (typeof APP_DATA !== 'undefined' && APP_DATA.ENGLISH_PHONEME_JSON) || {};
+    const itemData = APP_DATA?.ENGLISH_PHONEME_JSON?.[dataKeyName]?.[dataKeyNameIndex];
     const popup = document.createElement('div');
-    const itemData = dataset[dataKeyName] && dataset[dataKeyName][dataKeyNameIndex];
-
-    const globalControllers = []; // Tracks references to clean up event listeners
+    const abortController = new AbortController(); // Tracks references to clean up event listeners
 
     if (dataKeyName !== undefined && dataKeyNameIndex !== undefined && itemData) {
         // Variables destructuring for cleaner code
         const { c, b, a } = itemData;
 
-        // Base main phoneme values
-        const bPhoneme = b?.phoneme || '';
-        let aPhoneme = a?.phoneme || '';
-        const noadText = (aPhoneme && typeof IPAtoNOAD === 'function') ? IPAtoNOAD(aPhoneme) : '';
-
-        if (noadText !== aPhoneme) aPhoneme = `${aPhoneme} / ${noadText}`;
-
         // Top Players Container Setup
         const topPlayersContainer = document.createElement('div');
         topPlayersContainer.className = 'popup-players-grid';
 
-
-
-        const topPlayerConfigs = [];
-        if (a?.link) {
-            topPlayerConfigs.push({
-                src: `${VIDEO_PREFIX}${a.link}${VIDEO_FILE_TYPE}`,
-                text: `/ ${aPhoneme} /`
-            });
-        }
-        if (b?.link) {
-            topPlayerConfigs.push({
-                src: `${VIDEO_PREFIX}${b.link}${VIDEO_FILE_TYPE}`,
-                text: `/ ${bPhoneme} /`
-            });
-        }
-        if (c) {
-            topPlayerConfigs.push({
-                src: `${VIDEO_PREFIX}${c}${VIDEO_FILE_TYPE}`,
-                text: ''
-            });
-        }
+        const topPlayerConfigs = [
+            a?.link && { src: getTargetSrc(a.link), html: formatPhonemeHTML(a.phoneme, 'a', true) },
+            b?.link && { src: getTargetSrc(b.link), html: formatPhonemeHTML(b.phoneme, 'b', false) },
+            c && { src: getTargetSrc(c), html: '' }
+        ].filter(Boolean);
 
         // Generate Top Players using createMediaCaching
         topPlayerConfigs.forEach(config => {
@@ -217,11 +213,11 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
             playerWrapper.className = 'phoneme-player j-top-player';
 
             // Create Video via createMediaCaching
-            const videoEl = createMediaCaching('video', '', '', config.src, playerWrapper);
+            createMediaCaching('video', '', '', config.src, playerWrapper, PHONEME_DB_NAME);
 
-            if (config.text) {
+            if (config.html) {
                 const p = document.createElement('p');
-                p.textContent = config.text;
+                p.innerHTML = config.html;
                 playerWrapper.appendChild(p);
             }
 
@@ -229,71 +225,56 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
         });
 
         // Positions Block
-        let positionRowsHTML = '';
         let firstSrc = '';
-        let firstText = '';
+        let firstHtml = '';
 
-        ['initial', 'medial', 'final', 'other'].forEach(pos => {
-            const posDataB = b?.[pos];
-            const posDataA = a?.[pos];
-            if (posDataA || posDataB) {
+        const positionRowsHTML = ['initial', 'medial', 'final', 'other']
+            .map(pos => {
+                const posDataA = a?.[pos];
+                const posDataB = b?.[pos];
+                if (!posDataA && !posDataB) return '';
 
-                let textA = '';
-                let textB = '';
-                let aAudio = '';
-                let bAudio = '';
-                let aHtml = '';
-                let bHtml = '';
+                const aAudio = getTargetSrc(posDataA?.link);
+                const bAudio = getTargetSrc(posDataB?.link);
 
-                // 1. Handle posDataA independently
-                if (posDataA) {
-                    textA = posDataA?.text || '';
-                    aAudio = posDataA?.link ? `${VIDEO_PREFIX}${posDataA.link}${VIDEO_FILE_TYPE}` : '';
-                    let aPosPhoneme = posDataA?.phoneme || '';
-                    const usNoadText = (aPosPhoneme && typeof IPAtoNOAD === 'function') ? IPAtoNOAD(aPosPhoneme) : '';
+                const highlightTargetPhoneme = (posPhoneme, basePhoneme) => {
+                    if (!posPhoneme) return '';
+                    if (!basePhoneme || !posPhoneme.includes(basePhoneme)) return posPhoneme;
+                    return posPhoneme.replace(basePhoneme, `<b>${basePhoneme}</b>`);
+                };
 
-                    if (usNoadText !== aPosPhoneme) aPosPhoneme = `${aPosPhoneme} / ${usNoadText}`;
+                const aHtml = posDataA
+                    ? `<div class="head-word">${posDataA.text || ''}</div>${formatPhonemeHTML(highlightTargetPhoneme(posDataA.phoneme, a?.phoneme), 'a', true)}`
+                    : '';
+                const bHtml = posDataB
+                    ? `<div class="head-word">${posDataB.text || ''}</div>${formatPhonemeHTML(highlightTargetPhoneme(posDataB.phoneme, b?.phoneme), 'b', false)}`
+                    : '';
 
-                    aHtml = `${textA} <span class="phoneme-subtitle">/ ${aPosPhoneme} /</span>`;
+
+
+                if (!firstSrc) {
+                    firstSrc = aAudio || bAudio || '';
+                    firstHtml = aHtml || bHtml || '';
                 }
 
-                // 2. Handle posDataB independently
-                if (posDataB) {
-                    textB = textB || posDataB?.text || '';
-                    bAudio = posDataB?.link ? `${VIDEO_PREFIX}${posDataB.link}${VIDEO_FILE_TYPE}` : '';
-                    const bPosPhoneme = posDataB?.phoneme || '';
-
-                    bHtml = `${textB} <span class="phoneme-subtitle">/ ${bPosPhoneme} /</span>`;
-                }
-
-                // 3. Construct final HTML
-                positionRowsHTML += `
+                return `
                 <div class="phoneme-position-row">
                     <span class="position-label">${pos.charAt(0).toUpperCase() + pos.slice(1)}</span>
                     <div class="position-audio-controls">
-                        ${aAudio ? `<button type="button" class="j-pos-btn a-phone-btn" data-src="${aAudio}">
+                        ${aAudio ? `<button type="button" class="j-pos-btn a-phone-btn" data-src="${escapeHtml(aAudio)}">
                             <span class="position-text">${aHtml}</span>
                         </button>` : ''}
-                        ${bAudio ? `<button type="button" class="j-pos-btn b-phone-btn" data-src="${bAudio}">
+                        ${bAudio ? `<button type="button" class="j-pos-btn b-phone-btn" data-src="${escapeHtml(bAudio)}">
                             <span class="position-text">${bHtml}</span>
                         </button>` : ''}
                     </div>
                 </div>`;
-
-                // 4. Capture first source and text
-                if (!firstSrc) {
-                    firstSrc = aAudio || bAudio || '';
-                    firstText = aHtml || bHtml || '';
-                }
-            }
-        });
+            })
+            .join('');
 
         // Assemble base Popup structure
-        popup.appendChild(topPlayersContainer);
-
         const divider = document.createElement('hr');
         divider.className = 'popup-divider';
-        popup.appendChild(divider);
 
         const positionsList = document.createElement('div');
         positionsList.className = 'popup-positions-list';
@@ -304,38 +285,40 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
         sharedPlayerWrapper.className = 'phoneme-player shared-pos-player';
 
         // Create popupSharedVideo using createMediaCaching
-        const sharedVideo = createMediaCaching('video', 'popupSharedVideo', '', firstSrc, sharedPlayerWrapper);
+        const sharedVideo = createMediaCaching(
+            'video',
+            'popupSharedVideo',
+            '',
+            firstSrc,
+            sharedPlayerWrapper,
+            PHONEME_DB_NAME
+        );
 
         const sharedText = document.createElement('p');
         sharedText.id = 'popupSharedText';
-        sharedText.innerHTML = firstText;
+        sharedText.innerHTML = firstHtml;
         sharedPlayerWrapper.appendChild(sharedText);
 
         positionsList.appendChild(sharedPlayerWrapper);
-        popup.appendChild(positionsList);
+        popup.append(topPlayersContainer, divider, positionsList);
 
         // --- Dynamic Event Listeners Setup ---
-        const posButtons = popup.querySelectorAll('.j-pos-btn');
-
-        posButtons.forEach(btn => {
-            const handlePosClick = () => {
-                const targetSrc = btn.getAttribute('data-src');
-
+        popup.querySelectorAll('.j-pos-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetSrc = btn.dataset.src;
                 if (!targetSrc) return;
-
-                const targetTxt = btn.innerHTML;
 
                 if (sharedPlayerWrapper.style.display === 'none') {
                     sharedPlayerWrapper.style.display = 'block';
                 }
 
                 sharedVideo.scrollIntoView({
-                    behavior: "smooth",
-                    block: "end",
-                    inline: "nearest"
+                    behavior: 'smooth',
+                    block: 'end',
+                    inline: 'nearest'
                 });
 
-                sharedText.innerHTML = targetTxt;
+                sharedText.innerHTML = btn.innerHTML;
 
                 // Native call using createMediaCaching extended method
                 if (typeof sharedVideo.loadAndPlay === 'function') {
@@ -349,12 +332,8 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
                     }
                     sharedVideo.play().catch(() => { });
                 }
-            };
-
-            btn.addEventListener('click', handlePosClick);
-            globalControllers.push({ element: btn, type: 'click', handler: handlePosClick });
+            }, { signal: abortController.signal });
         });
-
     } else {
         popup.innerHTML = `
             <p style="font-style: italic; font-weight: bold; align-items: center; display: flex; justify-content: center; height: 100%; padding-top: 10px">
@@ -384,9 +363,7 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
         });
 
         // Strip registered events to prevent memory leak
-        globalControllers.forEach(item => {
-            item.element.removeEventListener(item.type, item.handler);
-        });
+        abortController.abort();
 
         popup.remove();
     });
@@ -432,34 +409,26 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /**
  * Render Table
  */
 
 function renderEPTable() {
     const data = APP_DATA.ENGLISH_PHONEME_JSON;
-
-    /* const getPhonemeText = (item) => {
-        if (!item) return '';
-
-        const b = item.b?.phoneme;
-        const a = item.a?.phoneme;
-        const noadT = item.a?.noad_phoneme;
-
-        if (b && a) {
-            const noad = typeof IPAtoNOAD === 'function' ? IPAtoNOAD(a) : '';
-            const noadStr = noad ? `<br>${noad}` : '';
-            return b === a ? `<span>${b}${noadStr}<br>_${noadT}</span>` : `<span>${b} / ${a}${noadStr}<br>_${noadT}</span>`;
-        }
-
-        const fallback = b || a || '';
-        if (fallback && a && typeof IPAtoNOAD === 'function') {
-            const noad = IPAtoNOAD(a);
-            return noad ? `<span>${fallback}<br>${noad}<br>_${noadT}</span>` : `<span>${fallback}</span>`;
-        }
-
-        return `<span>${fallback}</span>`;
-    }; */
 
     const getPhonemeText = (item) => {
         if (!item) return '';
@@ -576,7 +545,6 @@ function renderEPTable() {
  */
 
 const init = () => {
-    HIDDEN_VIDEO_PLAYER = createMediaCaching('video', 'hidden-video', '', '', document.getElementById('phoneme-quick-player'), '5000_Phoneme_DB');
     createHiddenElements();
     fetchResources(resources).then(() => {
         //console.log('All resources loaded:', APP_DATA);

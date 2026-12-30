@@ -6,7 +6,6 @@ const AUDIO_PREFIX = ASSET_PREFIX + '0/';
 const AUDIO_FILE_TYPE = '.m4a';
 const VIDEO_PREFIX = ASSET_PREFIX + 'video/';
 const VIDEO_FILE_TYPE = '.webm';
-const DB_NAME = '5000_DB';
 
 const IS_IOS = isIOS();
 
@@ -283,6 +282,9 @@ function createHiddenElements() {
  * @returns {HTMLMediaElement} The created media element extended with loadAndPending and loadAndPlay.
  */
 
+const DB_NAME = '5000_DB';
+const DB_STORE = 'mediaBlobs';
+const DB_VERSION = 1;
 function createMediaCaching(
     type,
     id = '',
@@ -290,8 +292,8 @@ function createMediaCaching(
     src = '',
     parentElement = null,
     dbName = DB_NAME,
-    storeName = 'mediaBlobs',
-    dbVer = 1
+    storeName = DB_STORE,
+    dbVer = DB_VERSION
 ) {
     if (type !== 'audio' && type !== 'video') {
         throw new Error("Invalid type parameter. Must be 'audio' or 'video'.");

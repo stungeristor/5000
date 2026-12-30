@@ -51,7 +51,7 @@
     display: flex;
     align-items: center;
     position: absolute;
-    top: 0.125em;
+    top: 0;
     right: 10px;
     gap: 4px;
 }
@@ -196,7 +196,7 @@
     overflow-x: hidden;
     position: absolute;
     z-index: 2000;
-    background-color: var(--background-color-interactive--hover);
+    background-color: var(--background-color-interactive);
     border: 0;
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
@@ -258,16 +258,25 @@
 .phoneme-player p {
     width: 98%;
     text-align: center;
-    font-size: 2em;
-    padding: 0.5em 0;
-    margin: 0 1%;
     position: absolute;
-    bottom: 5%;
+    left: 50%;
+    transform: translate(-50%);
+    bottom: 0;
     border-radius: var(--border-radius);
-    color: var(--color-inverted);
     background: var(--background-color-backdrop-dark);
+    color: var(--color-inverted);
+    color: var(--background-color-backdrop-light);
+    padding: 0 0 1em 0;
 }
 
+button .head-word {
+    margin-bottom: 0.2em;
+}
+
+p div.head-word {
+    font-size: 2em;
+    margin: 0.05em auto -0.35em auto;
+}
 
 .position-audio-controls {
     text-align: center;
@@ -286,12 +295,12 @@ button.j-pos-btn,
 
 button.j-pos-btn {
     border-radius: var(--border-radius);
-    border: 1px solid var(--border-color-base);
+    border: 1px solid var(--border-color-interactive);
     background-color: var(--background-color-interactive);
     width: 45%;
     padding: 0.5em 0.25em;
     margin: 0.25em 0.05em;
-    font-size: 1.25em;
+    font-size: 1.45em;
     cursor: pointer;
     transition: background-color 0.1s, border-color 0.1s;
     position: relative;
@@ -301,7 +310,15 @@ button.j-pos-btn {
 
 button.j-pos-btn:hover {
     background-color: var(--background-color-interactive--hover);
-    border-color: var(--border-color-interactive--hover);
+}
+
+
+button.j-pos-btn b {
+    color: var(--color-base);
+}
+
+button .phoneme-subtitle {
+    color: var(--color-placeholder);
 }
 
 button.b-phone-btn::before {
@@ -314,40 +331,119 @@ button.a-phone-btn::before {
 
 button.a-phone-btn::before,
 button.b-phone-btn::before {
-    font-size: 0.7em;
+    font-size: 1em;
     color: var(--color-subtle);
     position: absolute;
-    left: 0.35em;
+    left: 0.1em;
     top: 0;
 }
 
-button .phoneme-subtitle {
-    color: var(--color-placeholder);
-}
-
-button.j-pos-btn b {
-    color: var(--color-base);
-}
-
-
-
 
 p .phoneme-subtitle {
-    color: var(--background-color-backdrop-light);
+    position: relative;
+    font-size: 3em;
+    font-weight: bold;
+    padding: 0 0.5em;
 }
+
+p#popupSharedText {
+    padding-bottom: 0.25em;
+}
+
+p#popupSharedText .phoneme-subtitle {
+    font-weight: normal;
+}
+
+
+:is(button) .phoneme-subtitle:first-of-type::before,
+:is(button) .phoneme-subtitle:last-of-type::before {
+    content: '⧸';
+}
+
+:is(button) .phoneme-subtitle:last-of-type::after {
+    content: '⧸';
+}
+
+:is(button) .phoneme-subtitle:first-of-type:last-of-type::before {
+    content: '⧸';
+}
+
+p .phoneme-subtitle:first-of-type::before,
+p .phoneme-subtitle:last-of-type::before,
+p .phoneme-subtitle:last-of-type::after {
+    display: inline-block;
+    padding: 0 0.5em;
+}
+
+button .phoneme-subtitle:first-of-type::before,
+button .phoneme-subtitle:last-of-type::before,
+button .phoneme-subtitle:last-of-type::after {
+    display: inline-block;
+    padding: 0 0.15em;
+}
+
+
+p .phoneme-subtitle>span {
+    position: absolute;
+    top: 75%;
+    width: 0.5em;
+    height: 0.5em;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border-radius: 2px;
+}
+
+
+p .phoneme-subtitle.a-phoneme>span {
+    background-color: var(--color-accent-a, #c91352);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='20' font-weight='700'%3ENAmE%3C/text%3E%3C/svg%3E");
+}
+
+p .phoneme-subtitle.b-phoneme>span {
+    background-color: var(--color-accent-b, #283583);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='20' font-weight='700'%3EBrE%3C/text%3E%3C/svg%3E");
+}
+
+p .phoneme-subtitle.noad-phoneme>span {
+    background-color: var(--color-accent-noad, #c91352);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='20' font-weight='700'%3ENOAD%3C/text%3E%3C/svg%3E");
+}
+
+
+
+
+
 
 
 /* ====================== RESPONSIVE ====================== */
 
 @media (max-width: 640px) {
-
-
     .phoneme-player p {
-        font-size: 0.75em;
+        padding: 0 0 0.25em 0;
+        bottom: -2%;
+    }
+
+
+    p#popupSharedText {
+        padding-bottom: 0.05em;
+    }
+
+    p .phoneme-subtitle {
+        font-size: 2em;
+    }
+
+    button .head-word {
+        margin-bottom: 0.2em;
+    }
+
+    p div.head-word {
+        font-size: 1.25em;
+        margin: 0 auto -0.75em auto;
     }
 
     .content p.data-tittle span {
-        font-size: 0.7em;
+        font-size: 0.6em;
     }
 
     span.position-label {
@@ -355,12 +451,12 @@ p .phoneme-subtitle {
     }
 
     button.j-pos-btn {
-        width: 60%;
-        font-size: 0.5em;
+        width: 90%;
+        font-size: 1em;
     }
 
     .checkbox-label {
-        font-size: 0.5em;
+        font-size: 0.55em;
     }
 }
 
