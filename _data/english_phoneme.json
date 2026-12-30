@@ -951,7 +951,7 @@
           "link": "OALD_US_Pron_L_3_H264_big"
         },
         "medial": {
-          "text": "co<b>l</b>our",
+          "text": "co<b>l</b>or",
           "phoneme": "'kʌlər",
           "link": "OALD_US_Pron_L_4_H264_big"
         },
@@ -1232,7 +1232,7 @@
       },
       "a": {
         "noad_phoneme": "ər",
-        "phoneme": "ɜ:r",
+        "phoneme": "ɜːr",
         "link": "OALD_US_Pron_er_2_H264_big",
         "initial": {
           "text": "<b>ear</b>th",

@@ -239,9 +239,22 @@ function showPopup(e, dataKeyName, dataKeyNameIndex) {
 
                 const highlightTargetPhoneme = (posPhoneme, basePhoneme) => {
                     if (!posPhoneme) return '';
-                    if (!basePhoneme || !posPhoneme.includes(basePhoneme)) return posPhoneme;
-                    return posPhoneme.replace(basePhoneme, `<b>${basePhoneme}</b>`);
+                    if (!basePhoneme) return posPhoneme;
+
+                    const norm = (s) => s.replace(/:/g, 'ː').trim();
+                    const target = norm(basePhoneme);
+                    const source = norm(posPhoneme);
+                    const idx = source.indexOf(target);
+
+                    if (idx === -1) return posPhoneme;
+
+                    const before = posPhoneme.slice(0, idx);
+                    const match = posPhoneme.slice(idx, idx + basePhoneme.length);
+                    const after = posPhoneme.slice(idx + basePhoneme.length);
+                    return `${before}<b>${match}</b>${after}`.replace(/:/g, 'ː');
                 };
+
+
 
                 const aHtml = posDataA
                     ? `<div class="head-word">${posDataA.text || ''}</div>${formatPhonemeHTML(highlightTargetPhoneme(posDataA.phoneme, a?.phoneme), 'a', true)}`
